@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Standalone, zero-dependency Obesity-Metabolic Risk Composite Index (OMRI) calculator.
+
+Frozen parameters derived from NHANES Aug 2021-Aug 2023 (n = 5,898 US adults >= 18 y)
+and externally validated on NHANES 2017-March 2020 (n = 8,338).
+
+Requires Python standard library only (no numpy, pandas, scipy, or patsy).
+"""
+from __future__ import annotations
+
+import argparse
+import math
+from typing import Literal
+
+KNOTS = (18.0, 33.5, 49.0, 64.5, 80.0)
+
+# Piecewise cubic polynomial coefficients (t = age - a) for centered 4-df natural cubic spline
+SPLINE_SEGMENTS = (
+    (
+        18.0,
+        33.5,
+        (
+            (-0.45885707601875014, -0.40071270752942584, -0.7319900690492045, -0.24879049550869764),
+            (0.12512424953826706, -0.008928636938502089, 0.04111071692387787, 0.010471315743461707),
+            (1.457167719820518e-16, -1.8973538018496328e-17, 2.6020852139652106e-17, 5.421010862427522e-18),
+            (-0.00017710652916953784, 0.00010280394457115767, -5.121047623835723e-05, -2.831172940344351e-06),
+        ),
+    ),
+    (
+        33.5,
+        49.0,
+        (
+            (0.821046215513136, -0.1562775409862903, -0.2854753689312262, -0.09702803561827275),
+            (-0.0025252813606843044, 0.06516730611116046, 0.004200766175079728, 0.008430747846707595),
+            (-0.008235453606383876, 0.004780383422558911, -0.0023812871450837377, -0.00013164954172606642),
+            (0.0002793825876338243, -0.0003058044518737951, 0.00014586057674879742, -2.32963833376211e-05),
+        ),
+    ),
+    (
+        49.0,
+        64.5,
+        (
+            (-0.15627754098628735, 0.8635252677849132, -0.24930117458343312, -0.08473306589538306),
+            (-0.05645934312150573, -0.0070493664775560655, 0.03550987536917969, -0.01244125623739209),
+            (0.0047558367185889325, -0.009439523589572679, 0.004401229673735354, -0.0012149313669255334),
+            (-0.00010652016547349485, 0.0003395077118401157, -0.00021856288380364686, 0.0001113560955229298),
+        ),
+    ),
+    (
+        64.5,
+        80.0,
+        (
+            (-0.28547536893122155, -0.24930117458344866, 0.5445964638294587, -0.15478361826335146),
+            (0.014197185889732178, -0.05497441444554682, 0.014418796753496192, 0.030155777236070172),
+            (-0.00019735097592857602, 0.006347585010992786, -0.005761944423134248, 0.003963127074890711),
+            (4.244107009216194e-06, -0.00013650720453747822, 0.00012391278329321187, -8.522853924496088e-05),
+        ),
+    ),
+)
+
+# Frozen regression parameters: [Intercept, b0..b3, female, b0*f..b3*f, ln_H, (ln_W)]
+EQ_LN_W = (
+    -5.403837528647273,
+    (0.05501369669691769, 0.08424950072986093, 0.08442036571806, 0.005771068259889489),
+    0.0006435188565774297,
+    (0.02281806860295177, -0.0043115459481768426, 0.02380407911304161, -0.03594159109214701),
+    1.912181339745075,
+)
+
+EQ_LN_WC = (
+    5.735496514083934,
+    (-0.003464454732750255, 0.01864644363181256, 0.07146693255465664, 0.06998016152277842),
+    -0.017755110461393997,
+    (0.0005116127195705644, -0.005486989486438887, -0.0069463095872634995, -0.008925284931358135),
+    -0.790150422761144,
+    0.664794164798252,
+)
+
+EQ_LN_HC = (
+    4.25300828726904,
+    (-0.007362352186078169, -0.014354547014459484, -0.02192648207177683, 0.0062334935673789005),
+    0.0860602033469604,
+    (0.007391868553995096, 0.012067383333786097, 0.02682383548923184, 0.008083187920462365),
+    -0.3586720798721217,
+    0.5032120169950076,
+)
+
+STD_MEANS_SDS = {
+    "eps_W": (2.0281149739793182e-11, 0.22477801919449514),
+    "eps_WC_W": (1.1430287746600277e-11, 0.05153027666284761),
+    "eps_HC_W": (-1.1953348846736944e-11, 0.03643570613705612),
+}
+
+OMRI_WEIGHTS = (0.8498601845878264, 0.43975113689015527, -0.2904420841685332)
+OMRI_RAW_MU = -1.2657841387285929e-16
+OMRI_RAW_SD = 1.002439473743563
+
+OMRI_CLINICAL_LOGIT = (
+    0.4320410853671007,
+    (-0.3138389819332594, 0.8929208353170849, 2.1671679487001714, 1.733916652366827),
+    -0.4999862728470963,
+    (-0.03928922385254362, -0.11491325987870353, 0.4422972316961059, 0.6547199142337606),
+    0.9784220438193053,
+)
+
+
+def _eval_age_spline(age: float) -> tuple[float, float, float, float]:
+    """Evaluate centered 4-df natural cubic spline basis for age."""
+    if age <= KNOTS[0]:
+        a, _, c = SPLINE_SEGMENTS[0]
+        dx = age - a
+        return tuple(c[0][j] + c[1][j] * dx for j in range(4))  # type: ignore[return-value]
+    if age >= KNOTS[-1]:
+        a, b, c = SPLINE_SEGMENTS[-1]
+        dx_end = b - a
+        dx_ext = age - b
+        out = []
+        for j in range(4):
+            val_end = c[0][j] + c[1][j] * dx_end + c[2][j] * dx_end**2 + c[3][j] * dx_end**3
+            slope_end = c[1][j] + 2.0 * c[2][j] * dx_end + 3.0 * c[3][j] * dx_end**2
+            out.append(val_end + slope_end * dx_ext)
+        return tuple(out)  # type: ignore[return-value]
+    for a, b, c in SPLINE_SEGMENTS:
+        if a <= age <= b:
+            dx = age - a
+            return tuple(
+                c[0][j] + c[1][j] * dx + c[2][j] * dx**2 + c[3][j] * dx**3 for j in range(4)
+            )  # type: ignore[return-value]
+    raise RuntimeError(f"Age {age} fell outside spline segments")
+
+
+def _norm_cdf(z: float) -> float:
+    return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+
+def _sigmoid(eta: float) -> float:
+    if eta >= 0:
+        z = math.exp(-eta)
+        return 1.0 / (1.0 + z)
+    z = math.exp(eta)
+    return z / (1.0 + z)
+
+
+def _eval_age_sex_block(
+    intercept: float,
+    b_age: tuple[float, float, float, float],
+    b_female: float,
+    b_int: tuple[float, float, float, float],
+    spline_vals: tuple[float, float, float, float],
+    female: float,
+) -> float:
+    return (
+        intercept
+        + sum(b_age[j] * spline_vals[j] for j in range(4))
+        + b_female * female
+        + female * sum(b_int[j] * spline_vals[j] for j in range(4))
+    )
+
+
+def compute_omri(
+    age: float,
+    sex: Literal["M", "F", "male", "female", 1, 2],
+    weight_kg: float,
+    height_cm: float,
+    waist_cm: float,
+    hip_cm: float,
+) -> dict[str, float | str]:
+    """Compute OMRI-Anthro (0-100), OMRI-Clinical (0-100), residual z-scores, and comparators.
+
+    Note: NHANES RIDAGEYR is top-coded at 80; ages > 80 are evaluated at 80 (NHANES reference cap)
+    with linear extrapolation if passed unclipped, so we cap age at 80.0 for NHANES consistency
+    while accepting adults >= 18.
+    """
+    if age < 18:
+        raise ValueError("OMRI is calibrated for adults aged >= 18 years.")
+    if min(weight_kg, height_cm, waist_cm, hip_cm) <= 0:
+        raise ValueError("All anthropometric measurements must be positive.")
+
+    if isinstance(sex, str):
+        s_norm = sex.strip().lower()
+        if s_norm in ("f", "female", "2"):
+            female = 1.0
+        elif s_norm in ("m", "male", "1"):
+            female = 0.0
+        else:
+            raise ValueError(f"Unrecognized sex: {sex}")
+    elif sex in (1, 2):
+        female = 1.0 if sex == 2 else 0.0
+    else:
+        raise ValueError(f"Unrecognized sex code: {sex}")
+
+    age_eval = min(float(age), 80.0)  # NHANES RIDAGEYR is top-coded at 80
+    sp = _eval_age_spline(age_eval)
+
+    ln_w = math.log(weight_kg)
+    ln_h = math.log(height_cm)
+    ln_wc = math.log(waist_cm)
+    ln_hc = math.log(hip_cm)
+
+    # 1. Expected log anthropometrics & residuals
+    pred_ln_w = _eval_age_sex_block(*EQ_LN_W[:4], sp, female) + EQ_LN_W[4] * ln_h
+    pred_ln_wc = _eval_age_sex_block(*EQ_LN_WC[:4], sp, female) + EQ_LN_WC[4] * ln_h + EQ_LN_WC[5] * ln_w
+    pred_ln_hc = _eval_age_sex_block(*EQ_LN_HC[:4], sp, female) + EQ_LN_HC[4] * ln_h + EQ_LN_HC[5] * ln_w
+
+    eps_w = ln_w - pred_ln_w
+    eps_wc = ln_wc - pred_ln_wc
+    eps_hc = ln_hc - pred_ln_hc
+
+    z_eps_w = (eps_w - STD_MEANS_SDS["eps_W"][0]) / STD_MEANS_SDS["eps_W"][1]
+    z_eps_wc = (eps_wc - STD_MEANS_SDS["eps_WC_W"][0]) / STD_MEANS_SDS["eps_WC_W"][1]
+    z_eps_hc = (eps_hc - STD_MEANS_SDS["eps_HC_W"][0]) / STD_MEANS_SDS["eps_HC_W"][1]
+
+    # 2. Composite OMRI-Anthro
+    raw_lin = OMRI_WEIGHTS[0] * z_eps_w + OMRI_WEIGHTS[1] * z_eps_wc + OMRI_WEIGHTS[2] * z_eps_hc
+    z_omri = (raw_lin - OMRI_RAW_MU) / OMRI_RAW_SD
+    omri_anthro = 100.0 * _norm_cdf(z_omri)
+
+    # 3. Composite OMRI-Clinical (predicted % probability of >=2 non-waist MetS traits)
+    eta_clin = _eval_age_sex_block(*OMRI_CLINICAL_LOGIT[:4], sp, female) + OMRI_CLINICAL_LOGIT[4] * z_omri
+    omri_clinical = 100.0 * _sigmoid(eta_clin)
+
+    if omri_anthro < 25.0:
+        tier = "Low (<25)"
+    elif omri_anthro < 50.0:
+        tier = "Moderate (25-50)"
+    elif omri_anthro < 75.0:
+        tier = "Elevated (50-75)"
+    else:
+        tier = "High (>=75)"
+
+    # 4. Traditional comparators
+    h_m = height_cm / 100.0
+    wc_m = waist_cm / 100.0
+    bmi = weight_kg / (h_m**2)
+    whtr = waist_cm / height_cm
+    whr = waist_cm / hip_cm
+    absi = wc_m / ((bmi ** (2.0 / 3.0)) * (h_m**0.5))
+    hi = hip_cm * ((height_cm / 166.0) ** 0.310) * ((weight_kg / 73.0) ** -0.482)
+
+    return {
+        "z_eps_W": z_eps_w,
+        "z_eps_WC_W": z_eps_wc,
+        "z_eps_HC_W": z_eps_hc,
+        "Z_OMRI": z_omri,
+        "OMRI_Anthro_0_100": omri_anthro,
+        "OMRI_Clinical_0_100": omri_clinical,
+        "OMRI_Tier": tier,
+        "expected_weight_kg": math.exp(pred_ln_w),
+        "expected_waist_cm": math.exp(pred_ln_wc),
+        "expected_hip_cm": math.exp(pred_ln_hc),
+        "BMI": bmi,
+        "WHtR": whtr,
+        "WHR": whr,
+        "ABSI": absi,
+        "Hip_Index": hi,
+    }
+
+
+def main():
+    p = argparse.ArgumentParser(description="Compute OMRI-Anthro & OMRI-Clinical scores.")
+    p.add_argument("--age", type=float, required=True, help="Age in years (>=18)")
+    p.add_argument("--sex", type=str, required=True, help="Sex: M/F")
+    p.add_argument("--weight", type=float, required=True, help="Weight in kg")
+    p.add_argument("--height", type=float, required=True, help="Height in cm")
+    p.add_argument("--waist", type=float, required=True, help="Waist circumference in cm")
+    p.add_argument("--hip", type=float, required=True, help="Hip circumference in cm")
+    args = p.parse_args()
+    res = compute_omri(args.age, args.sex, args.weight, args.height, args.waist, args.hip)
+    for k, v in res.items():
+        print(f"{k}: {v:.4f}" if isinstance(v, float) else f"{k}: {v}")
+
+
+if __name__ == "__main__":
+    main()
