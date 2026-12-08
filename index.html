@@ -4,693 +4,838 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OMRI Clinical Calculator — Obesity–Metabolic Risk Composite Index</title>
+  <meta name="description" content="OMRI: peer-standardized allometric residuals for body mass, central waist and gluteofemoral hip, giving OMRI-Anthro (0–100) and OMRI-Clinical (absolute %) risk. Derived from NHANES 2021–2023, validated on NHANES 2017–2020." />
+  <meta name="author" content="Dr. Raouf Roshdy" />
+  <meta name="theme-color" content="#1a5c8a" />
+  <meta property="og:title" content="OMRI — Obesity–Metabolic Risk Composite Index" />
+  <meta property="og:description" content="Allometric residual composite of weight, waist and hip, derived from NHANES 2021–2023 (n = 5,898) and externally validated on NHANES 2017–2020 (n = 8,338)." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <script>
+    // Apply saved/system theme before paint to avoid a flash
+    (function () {
+      try {
+        var t = localStorage.getItem("omri-theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = "light"; }
+    })();
+  </script>
   <style>
     :root {
-      --color-bg-page: #f6f7f9;
-      --color-bg-card: #ffffff;
-      --color-bg-subtle: #f0f2f6;
-      --color-border: #dde2ea;
-      --color-text-primary: #111827;
-      --color-text-secondary: #4b5563;
-      --color-text-muted: #6b7280;
-      --color-accent-solid: #0f5c7a;
-      --color-accent-hover: #0c4a63;
-      --color-accent-soft: #e6f2f6;
-      --color-low: #157347;
-      --color-low-bg: #eaf6ef;
-      --color-mod: #0f5c7a;
-      --color-mod-bg: #e6f2f6;
-      --color-elev: #b45309;
-      --color-elev-bg: #fef3c7;
-      --color-high: #b91c1c;
-      --color-high-bg: #fee2e2;
-      --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 4px 12px rgb(17 24 39 / 0.06);
+      --color-primary: #1a5c8a;
+      --color-primary-dark: #144a70;
+      --color-primary-light: #e8f1f8;
+      --color-accent: #d4a017;
+      --color-bg: #fafbfc;
+      --color-surface: #ffffff;
+      --color-subtle: #f1f5f9;
+      --color-text: #1d2328;
+      --color-text-muted: #5a6a78;
+      --color-border: #e1e8ed;
+      --color-track: #dde4ea;
+      --color-low: #157347;   --color-low-bg: #e7f5ec;
+      --color-mod: #1a5c8a;   --color-mod-bg: #e8f1f8;
+      --color-elev: #9a4a05;  --color-elev-bg: #fdf1d8;
+      --color-high: #b42318;  --color-high-bg: #fde8e7;
+      --shadow-sm: 0 1px 2px rgb(17 24 39 / 0.05);
+      --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 6px 16px rgb(17 24 39 / 0.06);
       --radius-card: 16px;
-      --radius-inner: 10px;
-      --radius-control: 8px;
+      --radius-inner: 12px;
+      --radius-control: 9px;
+      --max-width: 1120px;
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --color-primary: #4da8da;
+      --color-primary-dark: #3a9bd8;
+      --color-primary-light: #183044;
+      --color-accent: #e8c547;
+      --color-bg: #0f1720;
+      --color-surface: #172030;
+      --color-subtle: #1d2838;
+      --color-text: #e8edf2;
+      --color-text-muted: #9aabc0;
+      --color-border: #2a3d4f;
+      --color-track: #2a3a4c;
+      --color-low: #5fd08f;   --color-low-bg: #143426;
+      --color-mod: #6bbbe6;   --color-mod-bg: #183044;
+      --color-elev: #f0b44c;  --color-elev-bg: #3a2a10;
+      --color-high: #ff8a80;  --color-high-bg: #401c1c;
+      --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+      --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.25);
+      color-scheme: dark;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--color-bg-page);
-      color: var(--color-text-primary);
-      line-height: 1.5;
-      padding: 24px 16px 48px;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 24px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--color-accent-solid);
-      background: var(--color-accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--color-text-secondary);
-      max-width: 68ch;
-      text-wrap: pretty;
-      font-size: 0.95rem;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(300px, 380px) 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--color-bg-card);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-      padding: 20px;
-    }
-
-    .card h2 {
-      margin: 0 0 14px;
-      font-size: 1.05rem;
-      font-weight: 650;
-      color: var(--color-text-primary);
-    }
-
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .preset-btn {
-      appearance: none;
-      border: 1px solid var(--color-border);
-      background: var(--color-bg-subtle);
-      color: var(--color-text-primary);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      padding: 6px 11px;
-      border-radius: var(--radius-control);
-      cursor: pointer;
-      min-height: 34px;
-      transition: background-color 120ms ease, border-color 120ms ease, scale 150ms ease-out;
-    }
-
-    @media (hover: hover) {
-      .preset-btn:hover {
-        background: var(--color-accent-soft);
-        border-color: var(--color-accent-solid);
-      }
-    }
-
-    .preset-btn:active { scale: 0.97; }
-    .preset-btn:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--color-accent-solid);
-      outline-offset: 2px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field {
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.5;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    a { color: var(--color-primary); }
+    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 16px; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; left: 12px; top: -48px; z-index: 100;
+      background: var(--color-primary); color: #fff; padding: 8px 14px; border-radius: 8px;
+      font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+      backdrop-filter: saturate(1.4) blur(8px);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-content {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-top: 10px; padding-bottom: 10px;
+    }
+    .logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--color-text); }
+    .logo-link img { width: 40px; height: 40px; border-radius: 12px; box-shadow: var(--shadow-sm); transition: transform 0.15s; }
+    .logo-link:hover img { transform: scale(1.05); }
+    .logo-title { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+    .version-pill {
+      font-size: 0.7rem; font-weight: 600; padding: 0 6px; border-radius: 5px;
+      background: var(--color-primary-light); color: var(--color-primary);
+    }
+    .logo-sub { font-size: 0.75rem; color: var(--color-text-muted); font-weight: 500; }
+    .header-center {
+      display: none; align-items: center; gap: 8px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--color-primary); background: var(--color-primary-light);
+      padding: 4px 12px; border-radius: 999px; border: 1px solid var(--color-border); white-space: nowrap;
+    }
+    .header-center .soft { opacity: 0.75; font-weight: 500; text-transform: none; letter-spacing: 0; }
+    @media (min-width: 1000px) { .header-center { display: inline-flex; } }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .nav-link {
+      display: none; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 8px; border: 1px solid transparent;
+      font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); text-decoration: none;
+      transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+    }
+    .nav-link:hover { color: var(--color-text); background: var(--color-bg); border-color: var(--color-border); }
+    .nav-link svg { width: 15px; height: 15px; }
+    @media (min-width: 640px) { .nav-link { display: inline-flex; } }
+    .icon-btn {
+      width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 9px; border: 1px solid var(--color-border); background: var(--color-surface);
+      color: var(--color-text); cursor: pointer; transition: background-color 0.15s;
+    }
+    .icon-btn:hover { background: var(--color-primary-light); }
+    .icon-btn svg { width: 17px; height: 17px; }
+    .header-avatar {
+      display: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
+      margin-left: 4px; box-shadow: 0 0 0 1px var(--color-border);
+    }
+    @media (min-width: 640px) { .header-avatar { display: block; } }
+    [data-theme="dark"] .icon-moon, [data-theme="light"] .icon-sun { display: none; }
+
+    /* ---------- Hero ---------- */
+    main { flex: 1; padding-top: 24px; padding-bottom: 40px; }
+    .hero {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 20px;
+      padding: 24px; margin-bottom: 22px;
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-card); box-shadow: var(--shadow-sm);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; opacity: 0.85;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-primary));
+    }
+    @media (min-width: 860px) {
+      .hero { flex-direction: row; align-items: center; justify-content: space-between; padding: 30px; }
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+      background: var(--color-primary-light); color: var(--color-primary);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800;
+      letter-spacing: -0.025em; line-height: 1.15; text-wrap: balance;
+    }
+    .hero-lead { margin: 0; max-width: 64ch; color: var(--color-text-muted); font-size: 0.97rem; text-wrap: pretty; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 7px; font-size: 0.76rem; font-weight: 500;
+      color: var(--color-text-muted); background: var(--color-bg); border: 1px solid var(--color-border);
+    }
+    .tag svg { width: 14px; height: 14px; flex: none; }
+    .author-card {
+      display: flex; align-items: center; gap: 16px; flex-shrink: 0;
+      padding: 16px 18px; border-radius: var(--radius-card);
+      background: var(--color-bg); border: 1px solid var(--color-border);
+    }
+    .author-card img {
+      width: 76px; height: 76px; border-radius: 50%; object-fit: cover;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 40%, transparent);
+    }
+    .author-name { margin: 0; font-weight: 700; font-size: 0.92rem; letter-spacing: -0.01em; }
+    .author-role { margin: 2px 0 0; font-size: 0.85rem; color: var(--color-text-muted); }
+    .author-badge {
+      display: inline-flex; margin-top: 8px; padding: 2px 8px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 600;
+      background: var(--color-primary-light); color: var(--color-primary);
+      border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
     }
 
+    /* ---------- Layout & cards ---------- */
+    .layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    @media (min-width: 880px) { .layout { grid-template-columns: minmax(320px, 380px) 1fr; } }
+    .card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 22px;
+    }
+    @media (min-width: 880px) { .card-sticky { position: sticky; top: 84px; } }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card h2 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .card-step {
+      display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center;
+      border-radius: 50%; margin-right: 8px; font-size: 0.72rem; font-weight: 700;
+      background: var(--color-primary); color: #fff; vertical-align: 2px;
+    }
+    [data-theme="dark"] .card-step { color: #0f1720; }
+
+    .preset-label { font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); margin: 0 0 6px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .btn {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 34px; padding: 6px 11px; border-radius: var(--radius-control);
+      border: 1px solid var(--color-border); background: var(--color-subtle); color: var(--color-text);
+      font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: background-color 0.12s, border-color 0.12s, transform 0.12s;
+    }
+    .btn:hover { background: var(--color-primary-light); border-color: var(--color-primary); }
+    .btn:active { transform: scale(0.97); }
+    .btn[aria-pressed="true"] { background: var(--color-primary-light); border-color: var(--color-primary); color: var(--color-primary); }
+    .btn svg { width: 15px; height: 15px; }
+    .btn-ghost { background: transparent; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
     .field-full { grid-column: 1 / -1; }
-
-    label {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--color-text-secondary);
+    label, .field-label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); }
+    .input-wrap { position: relative; }
+    .input-wrap .unit {
+      position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+      font-size: 0.78rem; color: var(--color-text-muted); pointer-events: none;
     }
-
-    input, select {
-      width: 100%;
-      min-height: 40px;
-      padding: 8px 11px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      font-variant-numeric: tabular-nums;
-      color: var(--color-text-primary);
-      background: var(--color-bg-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-control);
+    input[type="number"] {
+      width: 100%; min-height: 42px; padding: 8px 40px 8px 12px;
+      font: inherit; font-size: 0.97rem; font-variant-numeric: tabular-nums;
+      color: var(--color-text); background: var(--color-surface);
+      border: 1px solid var(--color-border); border-radius: var(--radius-control);
+      transition: border-color 0.12s, box-shadow 0.12s;
     }
-
-    input[aria-invalid="true"] {
-      border-color: var(--color-high);
+    input[type="number"]:hover { border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border)); }
+    input[type="number"]:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); outline: none; }
+    input[aria-invalid="true"] { border-color: var(--color-high); }
+    .segmented {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px;
+      border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-subtle);
     }
-
-    .error-msg {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--color-high);
-      min-height: 1.2em;
+    .segmented label {
+      display: flex; align-items: center; justify-content: center; min-height: 34px;
+      border-radius: 7px; cursor: pointer; font-size: 0.88rem; color: var(--color-text-muted);
+      transition: background-color 0.12s, color 0.12s;
     }
+    .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+    .segmented input:checked + span { color: var(--color-primary); }
+    .segmented label:has(input:checked) { background: var(--color-surface); box-shadow: var(--shadow-sm); color: var(--color-primary); }
+    .segmented label:has(input:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+    .hint { font-size: 0.75rem; color: var(--color-text-muted); margin: 14px 0 0; }
+    .messages { margin-top: 12px; display: grid; gap: 8px; }
+    .msg { font-size: 0.82rem; padding: 8px 11px; border-radius: 9px; display: flex; gap: 8px; align-items: flex-start; }
+    .msg-error { color: var(--color-high); background: var(--color-high-bg); }
+    .msg-warn { color: var(--color-elev); background: var(--color-elev-bg); }
+    .msg:empty { display: none; }
 
-    .scores-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 540px) {
-      .scores-grid { grid-template-columns: 1fr; }
-    }
-
+    /* ---------- Results ---------- */
+    .result-actions { display: flex; gap: 6px; }
+    .scores-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 8px; }
+    @media (min-width: 560px) { .scores-grid { grid-template-columns: 1fr 1fr; } }
     .score-panel {
-      background: var(--color-bg-subtle);
-      border-radius: var(--radius-inner);
-      padding: 16px;
+      background: var(--color-subtle); border: 1px solid var(--color-border);
+      border-radius: var(--radius-inner); padding: 16px 16px 14px;
     }
-
-    .score-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--color-text-secondary);
-      margin-bottom: 4px;
-    }
-
-    .score-value-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .score-value {
-      font-size: 2.15rem;
-      font-weight: 750;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-
+    .score-label { font-size: 0.78rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .score-value-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .score-value { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .score-unit { font-size: 1.1rem; font-weight: 700; color: var(--color-text-muted); margin-left: 1px; }
     .tier-badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 650;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; white-space: nowrap;
     }
-
     .tier-low { color: var(--color-low); background: var(--color-low-bg); }
     .tier-mod { color: var(--color-mod); background: var(--color-mod-bg); }
     .tier-elev { color: var(--color-elev); background: var(--color-elev-bg); }
     .tier-high { color: var(--color-high); background: var(--color-high-bg); }
-
-    .score-desc {
-      margin: 8px 0 0;
-      font-size: 0.8125rem;
-      color: var(--color-text-secondary);
-    }
-
+    .gauge { position: relative; margin-top: 14px; }
     .gauge-track {
-      height: 8px;
-      border-radius: 999px;
-      background: #dce1e8;
-      margin-top: 12px;
-      overflow: hidden;
+      height: 10px; border-radius: 999px; overflow: hidden; position: relative;
+      background: var(--color-track);
     }
-
-    .gauge-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--color-accent-solid);
-      transition: width 180ms ease-out;
+    .gauge-track.banded {
+      background: linear-gradient(90deg,
+        var(--color-low-bg) 0 25%, var(--color-mod-bg) 25% 50%, var(--color-elev-bg) 50% 75%, var(--color-high-bg) 75% 100%);
     }
-
-    .section-title {
-      font-size: 0.9rem;
-      font-weight: 650;
-      margin: 18px 0 10px;
-      color: var(--color-text-primary);
+    .gauge-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--color-primary); transition: width 0.25s ease-out; }
+    .gauge-marker {
+      position: absolute; top: -4px; width: 4px; height: 18px; border-radius: 3px; margin-left: -2px;
+      background: var(--color-text); box-shadow: 0 0 0 2px var(--color-surface); transition: left 0.25s ease-out;
     }
+    .gauge-ref { position: absolute; top: -2px; left: 50%; width: 1px; height: 14px; background: var(--color-text-muted); opacity: 0.6; }
+    .gauge-scale { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--color-text-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .score-desc { margin: 10px 0 0; font-size: 0.8rem; color: var(--color-text-muted); }
 
-    .residuals-list {
-      display: grid;
-      gap: 10px;
-    }
-
+    .section-title { font-size: 0.92rem; font-weight: 700; margin: 22px 0 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .section-title small { font-size: 0.74rem; font-weight: 500; color: var(--color-text-muted); }
+    .residuals-list { display: grid; gap: 10px; }
     .res-item {
-      background: var(--color-bg-subtle);
-      border-radius: var(--radius-inner);
-      padding: 11px 14px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 4px 12px;
-      align-items: center;
+      display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center;
+      padding: 12px 14px; border-radius: var(--radius-inner);
+      background: var(--color-subtle); border: 1px solid var(--color-border);
     }
+    .res-name { font-size: 0.88rem; font-weight: 650; }
+    .res-dir { font-weight: 500; color: var(--color-text-muted); }
+    .res-z { font-size: 0.95rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .res-z.risk { color: var(--color-high); }
+    .res-z.prot { color: var(--color-low); }
+    .res-sub { grid-column: 1 / -1; font-size: 0.78rem; color: var(--color-text-muted); }
+    .zbar { grid-column: 1 / -1; position: relative; height: 8px; border-radius: 999px; background: var(--color-track); }
+    .zbar::after { content: ""; position: absolute; left: 50%; top: -3px; width: 1px; height: 14px; background: var(--color-text-muted); opacity: 0.6; }
+    .zbar-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; transition: left 0.25s, width 0.25s; }
+    .zbar-fill.risk { background: var(--color-high); opacity: 0.75; }
+    .zbar-fill.prot { background: var(--color-low); opacity: 0.75; }
+    .zbar-fill.neutral { background: var(--color-text-muted); opacity: 0.6; }
 
-    .res-name {
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-
-    .res-sub {
-      font-size: 0.78rem;
-      color: var(--color-text-secondary);
-      grid-column: 1 / -1;
-    }
-
-    .res-z {
-      font-size: 0.95rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    th {
-      color: var(--color-text-secondary);
-      font-weight: 600;
-    }
-
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--color-border); }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); font-weight: 700; }
     td.num, th.num { text-align: right; }
+    td.note { color: var(--color-text-muted); }
+    tbody tr:last-child td { border-bottom: none; }
+    .flag { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-left: 6px; color: var(--color-elev); background: var(--color-elev-bg); }
 
-    .footnote {
-      margin-top: 16px;
-      font-size: 0.78rem;
-      color: var(--color-text-muted);
-      max-width: 74ch;
+    /* ---------- Info cards ---------- */
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
+    @media (min-width: 760px) { .info-grid { grid-template-columns: repeat(3, 1fr); } }
+    .info-card h3 { margin: 0 0 8px; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .info-card h3 svg { width: 18px; height: 18px; color: var(--color-primary); }
+    .info-card p, .info-card li { font-size: 0.84rem; color: var(--color-text-muted); }
+    .info-card p { margin: 0 0 8px; }
+    .info-card ul { margin: 0; padding-left: 18px; }
+    .info-card li + li { margin-top: 4px; }
+    .info-card strong { color: var(--color-text); }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      background: var(--color-surface); border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted); font-size: 0.8rem; text-align: center; padding: 22px 0 26px;
+    }
+    .footer p { margin: 0 auto; max-width: 78ch; }
+    .footer p + p { margin-top: 8px; }
+    .footer a { font-weight: 600; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .credit { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--color-text); }
+    .credit img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--color-border); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0;
+      padding: 9px 16px; border-radius: 10px; background: var(--color-text); color: var(--color-surface);
+      font-size: 0.85rem; font-weight: 600; box-shadow: var(--shadow-card);
+      transition: opacity 0.2s, transform 0.2s; pointer-events: none; z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+    @media print {
+      .header, .footer .src, .preset-row, .preset-label, .result-actions, .skip-link, .toast, .author-card { display: none !important; }
+      body { background: #fff; }
+      .card, .hero { box-shadow: none; }
+      .layout { grid-template-columns: 1fr 1.4fr; }
+      .card-sticky { position: static; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="eyebrow">NHANES 2021–2023 Derived · 2017–2020 Validated</span>
-      <h1>Obesity–Metabolic Risk Composite Index (OMRI)</h1>
-      <p class="subtitle">
-        Computes peer-standardized allometric residuals for body mass, central waist, and gluteofemoral hip,
-        yielding both peer-relative <strong>OMRI-Anthro (0–100)</strong> and absolute <strong>OMRI-Clinical (0–100)</strong> risk.
-      </p>
-    </header>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
 
-    <main class="layout">
-      <section class="card" aria-labelledby="input-heading">
-        <h2 id="input-heading">Patient measurements</h2>
+  <header class="header" role="banner">
+    <div class="container header-content">
+      <a class="logo-link" href="./" aria-label="OMRI home, Obesity–Metabolic Risk Composite Index">
+        <img src="assets/icon.svg" alt="" width="40" height="40" />
+        <span>
+          <span class="logo-title">OMRI <span class="version-pill">v1.0</span></span>
+          <span class="logo-sub">Obesity–metabolic risk index</span>
+        </span>
+      </a>
 
-        <div class="preset-row" aria-label="Example clinical profiles">
-          <button type="button" class="preset-btn" data-preset="munw">Normal-BMI central adiposity</button>
-          <button type="button" class="preset-btn" data-preset="pear">High-BMI gluteofemoral</button>
-          <button type="button" class="preset-btn" data-preset="typical">US adult reference</button>
+      <div class="header-center" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        <span>NHANES-derived</span>
+        <span class="soft">· runs in your browser</span>
+      </div>
+
+      <div class="header-actions">
+        <a class="nav-link" href="#methods">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          <span>Methods</span>
+        </a>
+        <a class="nav-link" href="https://github.com/roroleaks/OMRI" target="_blank" rel="noopener noreferrer" title="GitHub repository">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          <span>Code</span>
+        </a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="#e8c547" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <img class="header-avatar" src="assets/dr-raouf-roshdy.jpg" alt="Dr. Raouf Roshdy" width="32" height="32" />
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <span class="eyebrow">Derived NHANES 2021–2023 · Validated 2017–2020</span>
+        <h1 id="page-title">Obesity–Metabolic Risk Composite Index</h1>
+        <p class="hero-lead">
+          Separates body size from fat distribution: three age- and sex-standardized allometric residuals
+          (weight-for-height, waist-for-weight&nbsp;&amp;&nbsp;height, hip-for-weight&nbsp;&amp;&nbsp;height) combine into a
+          peer-relative <strong>OMRI-Anthro (0–100)</strong> score and an absolute <strong>OMRI-Clinical (%)</strong> risk.
+        </p>
+        <div class="tag-row">
+          <span class="tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-low)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Nothing leaves your device
+          </span>
+          <span class="tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            n = 5,898 derivation · 8,338 validation
+          </span>
+          <span class="tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+            4 tape measurements
+          </span>
+        </div>
+      </div>
+
+      <div class="author-card">
+        <img src="assets/dr-raouf-roshdy.jpg" alt="Dr. Raouf Roshdy" width="76" height="76" />
+        <div>
+          <p class="author-name">Dr. Raouf Roshdy</p>
+          <p class="author-role">Lead Clinical &amp; AI Researcher</p>
+          <span class="author-badge">Author &amp; Index Developer</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout" id="calculator">
+      <section class="card card-sticky" aria-labelledby="input-heading">
+        <div class="card-head">
+          <h2 id="input-heading"><span class="card-step" aria-hidden="true">1</span>Patient measurements</h2>
+          <button type="button" class="btn btn-ghost" id="reset-btn" title="Reset to defaults">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Reset
+          </button>
+        </div>
+
+        <p class="preset-label" id="preset-label">Example profiles</p>
+        <div class="preset-row" role="group" aria-labelledby="preset-label">
+          <button type="button" class="btn" data-preset="munw" aria-pressed="false">Normal-BMI, central fat</button>
+          <button type="button" class="btn" data-preset="pear" aria-pressed="false">High-BMI, gluteofemoral</button>
+          <button type="button" class="btn" data-preset="typical" aria-pressed="false">US adult reference</button>
         </div>
 
         <form id="omri-form" novalidate>
           <div class="form-grid">
             <div class="field">
-              <label for="age">Age (years, ≥18)</label>
-              <input id="age" type="number" inputmode="decimal" min="18" max="110" step="1" value="45" required />
+              <label for="age">Age</label>
+              <div class="input-wrap">
+                <input id="age" name="age" type="number" inputmode="decimal" min="18" max="110" step="1" value="45" required />
+                <span class="unit">yr</span>
+              </div>
             </div>
 
             <div class="field">
-              <label for="sex">Sex</label>
-              <select id="sex">
-                <option value="0">Male</option>
-                <option value="1">Female</option>
-              </select>
+              <span class="field-label" id="sex-label">Sex</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="sex-label">
+                <label><input type="radio" name="sex" value="0" checked /><span>Male</span></label>
+                <label><input type="radio" name="sex" value="1" /><span>Female</span></label>
+              </div>
             </div>
 
             <div class="field">
-              <label for="weight">Weight (kg)</label>
-              <input id="weight" type="number" inputmode="decimal" min="25" max="300" step="0.1" value="72" required />
+              <label for="weight">Weight</label>
+              <div class="input-wrap">
+                <input id="weight" name="weight" type="number" inputmode="decimal" min="25" max="300" step="0.1" value="72" required />
+                <span class="unit">kg</span>
+              </div>
             </div>
 
             <div class="field">
-              <label for="height">Height (cm)</label>
-              <input id="height" type="number" inputmode="decimal" min="120" max="230" step="0.1" value="174" required />
+              <label for="height">Height</label>
+              <div class="input-wrap">
+                <input id="height" name="height" type="number" inputmode="decimal" min="120" max="230" step="0.1" value="174" required />
+                <span class="unit">cm</span>
+              </div>
             </div>
 
             <div class="field">
-              <label for="waist">Waist (cm)</label>
-              <input id="waist" type="number" inputmode="decimal" min="45" max="220" step="0.1" value="97" required />
+              <label for="waist">Waist circumference</label>
+              <div class="input-wrap">
+                <input id="waist" name="waist" type="number" inputmode="decimal" min="45" max="220" step="0.1" value="97" required />
+                <span class="unit">cm</span>
+              </div>
             </div>
 
             <div class="field">
-              <label for="hip">Hip (cm)</label>
-              <input id="hip" type="number" inputmode="decimal" min="55" max="220" step="0.1" value="94" required />
+              <label for="hip">Hip circumference</label>
+              <div class="input-wrap">
+                <input id="hip" name="hip" type="number" inputmode="decimal" min="55" max="220" step="0.1" value="94" required />
+                <span class="unit">cm</span>
+              </div>
             </div>
           </div>
-          <div id="error-box" class="error-msg" role="alert"></div>
+          <div class="messages" aria-live="polite">
+            <div id="error-box" class="msg msg-error" role="alert"></div>
+            <div id="warn-box" class="msg msg-warn"></div>
+          </div>
+          <p class="hint">
+            Measure as in NHANES: waist just above the iliac crest at end-expiration; hip at the maximum extension of the buttocks.
+            Results update as you type.
+          </p>
         </form>
       </section>
 
-      <section class="card" aria-labelledby="output-heading" aria-live="polite">
-        <h2 id="output-heading">Composite risk profile</h2>
-
-        <div class="scores-grid">
-          <div class="score-panel">
-            <div class="score-label">OMRI-Anthro (peer-relative, 0–100)</div>
-            <div class="score-value-row">
-              <span id="out-anthro" class="score-value">—</span>
-              <span id="out-tier" class="tier-badge tier-mod">—</span>
-            </div>
-            <div class="gauge-track"><div id="gauge-anthro" class="gauge-fill" style="width: 50%"></div></div>
-            <p class="score-desc">
-              Percentile-equivalent anthropometric excess risk vs. US adults of the same age &amp; sex (50 = reference mean).
-            </p>
-          </div>
-
-          <div class="score-panel">
-            <div class="score-label">OMRI-Clinical (absolute risk %, 0–100)</div>
-            <div class="score-value-row">
-              <span id="out-clinical" class="score-value">—</span>
-            </div>
-            <div class="gauge-track"><div id="gauge-clinical" class="gauge-fill" style="width: 50%"></div></div>
-            <p class="score-desc">
-              Estimated probability (%) of ≥2 non-waist metabolic syndrome traits combining Age, Sex, and Z-OMRI.
-            </p>
+      <section class="card" aria-labelledby="output-heading">
+        <div class="card-head">
+          <h2 id="output-heading"><span class="card-step" aria-hidden="true">2</span>Composite risk profile</h2>
+          <div class="result-actions">
+            <button type="button" class="btn btn-ghost" id="copy-btn" title="Copy a text summary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+            <button type="button" class="btn btn-ghost" id="print-btn" title="Print or save as PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Print
+            </button>
           </div>
         </div>
 
-        <h3 class="section-title">Orthogonal allometric components (z-scores vs. age/sex peers)</h3>
+        <div class="scores-grid" aria-live="polite">
+          <div class="score-panel">
+            <div class="score-label">OMRI-Anthro · peer-relative</div>
+            <div class="score-value-row">
+              <span class="score-value"><span id="out-anthro">—</span><span class="score-unit">/100</span></span>
+              <span id="out-tier" class="tier-badge tier-mod">—</span>
+            </div>
+            <div class="gauge">
+              <div class="gauge-track banded"><div class="gauge-ref"></div></div>
+              <div id="gauge-anthro" class="gauge-marker" style="left: 50%"></div>
+            </div>
+            <div class="gauge-scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+            <p class="score-desc">Percentile-equivalent anthropometric excess vs. US adults of the same age and sex (50 = reference mean).</p>
+          </div>
+
+          <div class="score-panel">
+            <div class="score-label">OMRI-Clinical · absolute risk</div>
+            <div class="score-value-row">
+              <span class="score-value"><span id="out-clinical">—</span><span class="score-unit">%</span></span>
+            </div>
+            <div class="gauge">
+              <div class="gauge-track"><div id="gauge-clinical" class="gauge-fill" style="width: 50%"></div></div>
+            </div>
+            <div class="gauge-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+            <p class="score-desc">Predicted probability of ≥2 non-waist metabolic-syndrome traits (BP, glucose, triglycerides, HDL), from age, sex and Z-OMRI.</p>
+          </div>
+        </div>
+
+        <h3 class="section-title">Allometric components <small>z-scores vs. age/sex peers · Z-OMRI <span id="out-zomri">—</span></small></h3>
         <div class="residuals-list">
           <div class="res-item">
-            <span class="res-name">Weight-for-Height (<span id="z-w-dir"></span>)</span>
+            <span class="res-name">Weight-for-height <span class="res-dir" id="z-w-dir"></span></span>
             <span id="z-w" class="res-z">—</span>
+            <div class="zbar" aria-hidden="true"><div id="bar-w" class="zbar-fill"></div></div>
             <span id="exp-w" class="res-sub">—</span>
           </div>
           <div class="res-item">
-            <span class="res-name">Central Waist-for-Weight &amp; Height (<span id="z-wc-dir"></span>)</span>
+            <span class="res-name">Waist-for-weight &amp; height <span class="res-dir" id="z-wc-dir"></span></span>
             <span id="z-wc" class="res-z">—</span>
+            <div class="zbar" aria-hidden="true"><div id="bar-wc" class="zbar-fill"></div></div>
             <span id="exp-wc" class="res-sub">—</span>
           </div>
           <div class="res-item">
-            <span class="res-name">Gluteofemoral Hip-for-Weight &amp; Height (<span id="z-hc-dir"></span>)</span>
+            <span class="res-name">Hip-for-weight &amp; height <span class="res-dir" id="z-hc-dir"></span></span>
             <span id="z-hc" class="res-z">—</span>
+            <div class="zbar" aria-hidden="true"><div id="bar-hc" class="zbar-fill"></div></div>
             <span id="exp-hc" class="res-sub">—</span>
           </div>
         </div>
 
         <h3 class="section-title">Traditional &amp; published comparators</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Metric</th>
-              <th class="num">Value</th>
-              <th>Reference note</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>BMI</td>
-              <td id="cmp-bmi" class="num">—</td>
-              <td>kg/m² (general mass)</td>
-            </tr>
-            <tr>
-              <td>WHtR</td>
-              <td id="cmp-whtr" class="num">—</td>
-              <td>Waist / Height (≥0.50 elevated)</td>
-            </tr>
-            <tr>
-              <td>WHR</td>
-              <td id="cmp-whr" class="num">—</td>
-              <td>Waist / Hip</td>
-            </tr>
-            <tr>
-              <td>ABSI</td>
-              <td id="cmp-absi" class="num">—</td>
-              <td>Krakauer (2012) body shape</td>
-            </tr>
-            <tr>
-              <td>Hip Index (HI)</td>
-              <td id="cmp-hi" class="num">—</td>
-              <td>Krakauer (2016) normalized hip</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p class="footnote">
-          Research tool only — derived from non-pregnant adults aged 18–80 y in NHANES Aug 2021–Aug 2023
-          (n = 5,898) and externally validated in NHANES 2017–March 2020 (n = 8,338). Not a standalone diagnostic device.
-        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Metric</th><th scope="col" class="num">Value</th><th scope="col">Reference note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BMI</td><td id="cmp-bmi" class="num">—</td><td class="note">kg/m² · general mass</td></tr>
+              <tr><td>WHtR</td><td id="cmp-whtr" class="num">—</td><td class="note">Waist ÷ height · ≥0.50 elevated</td></tr>
+              <tr><td>WHR</td><td id="cmp-whr" class="num">—</td><td class="note">Waist ÷ hip · WHO: ≥0.90 M, ≥0.85 F</td></tr>
+              <tr><td>ABSI</td><td id="cmp-absi" class="num">—</td><td class="note">Krakauer &amp; Krakauer (2012) body shape</td></tr>
+              <tr><td>Hip Index</td><td id="cmp-hi" class="num">—</td><td class="note">Krakauer &amp; Krakauer (2016) normalized hip</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
-    </main>
-  </div>
+    </div>
 
+    <section class="info-grid" id="methods" aria-label="How OMRI works">
+      <article class="card info-card">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          How to read it
+        </h3>
+        <ul>
+          <li><strong>OMRI-Anthro</strong> ranks body shape against same-age, same-sex US adults; 50 is average, 75 is the top quarter.</li>
+          <li><strong>OMRI-Clinical</strong> is an absolute probability that also rises with age, so two people with the same shape score can differ.</li>
+          <li>A positive <strong>hip</strong> residual is protective: it lowers the composite.</li>
+        </ul>
+      </article>
+      <article class="card info-card">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          Methods in brief
+        </h3>
+        <p>
+          Survey-weighted log-log regressions with a 4-df natural cubic age spline × sex give expected weight, waist and hip.
+          Residuals are standardized and weighted (0.85 · weight, 0.44 · waist, −0.29 · hip) by their averaged association with
+          HOMA-IR, HbA1c, triglycerides, HDL and systolic BP.
+        </p>
+        <p>Full details: <a href="https://github.com/roroleaks/OMRI/blob/main/MANUSCRIPT_METHODS_AND_RESULTS.md" target="_blank" rel="noopener">methods &amp; results draft</a>.</p>
+      </article>
+      <article class="card info-card">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          Scope &amp; limits
+        </h3>
+        <ul>
+          <li>Non-pregnant US adults aged 18–80; ages above 80 are scored as 80 (NHANES top-code).</li>
+          <li>Cross-sectional: estimates current trait clustering, not future events.</li>
+          <li>Not validated outside the US population or in children.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p>
+        Research tool only — not a standalone diagnostic device. Derived from non-pregnant adults aged 18–80 in NHANES Aug 2021–Aug 2023
+        (n = 5,898) and externally validated in NHANES 2017–March 2020 (n = 8,338). Interpret alongside clinical judgement.
+      </p>
+      <p class="src">
+        <a href="https://github.com/roroleaks/OMRI" target="_blank" rel="noopener">View source, Python calculator and analysis pipeline on GitHub<span class="visually-hidden"> (opens in a new tab)</span> →</a>
+      </p>
+      <p>
+        <span class="credit"><img src="assets/dr-raouf-roshdy.jpg" alt="" width="26" height="26" />Created by Dr. Raouf Roshdy</span>
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/omri.js"></script>
   <script>
-    const KNOTS = [18.0, 33.5, 49.0, 64.5, 80.0];
-    const SPLINE_SEGMENTS = [
-      {
-        a: 18.0, b: 33.5,
-        c: [
-          [-0.45885707601875014, -0.40071270752942584, -0.7319900690492045, -0.24879049550869764],
-          [0.12512424953826706, -0.008928636938502089, 0.04111071692387787, 0.010471315743461707],
-          [1.457167719820518e-16, -1.8973538018496328e-17, 2.6020852139652106e-17, 5.421010862427522e-18],
-          [-0.00017710652916953784, 0.00010280394457115767, -5.121047623835723e-05, -2.831172940344351e-06]
-        ]
-      },
-      {
-        a: 33.5, b: 49.0,
-        c: [
-          [0.821046215513136, -0.1562775409862903, -0.2854753689312262, -0.09702803561827275],
-          [-0.0025252813606843044, 0.06516730611116046, 0.004200766175079728, 0.008430747846707595],
-          [-0.008235453606383876, 0.004780383422558911, -0.0023812871450837377, -0.00013164954172606642],
-          [0.0002793825876338243, -0.0003058044518737951, 0.00014586057674879742, -2.32963833376211e-05]
-        ]
-      },
-      {
-        a: 49.0, b: 64.5,
-        c: [
-          [-0.15627754098628735, 0.8635252677849132, -0.24930117458343312, -0.08473306589538306],
-          [-0.05645934312150573, -0.0070493664775560655, 0.03550987536917969, -0.01244125623739209],
-          [0.0047558367185889325, -0.009439523589572679, 0.004401229673735354, -0.0012149313669255334],
-          [-0.00010652016547349485, 0.0003395077118401157, -0.00021856288380364686, 0.0001113560955229298]
-        ]
-      },
-      {
-        a: 64.5, b: 80.0,
-        c: [
-          [-0.28547536893122155, -0.24930117458344866, 0.5445964638294587, -0.15478361826335146],
-          [0.014197185889732178, -0.05497441444554682, 0.014418796753496192, 0.030155777236070172],
-          [-0.00019735097592857602, 0.006347585010992786, -0.005761944423134248, 0.003963127074890711],
-          [4.244107009216194e-06, -0.00013650720453747822, 0.00012391278329321187, -8.522853924496088e-05]
-        ]
+    (function () {
+      "use strict";
+      const $ = id => document.getElementById(id);
+      const DEFAULTS = { age: 45, sex: "0", weight: 72, height: 174, waist: 97, hip: 94 };
+      const PRESETS = {
+        munw: { age: 45, sex: "0", weight: 72, height: 174, waist: 97, hip: 94 },
+        pear: { age: 38, sex: "1", weight: 88, height: 164, waist: 90, hip: 120 },
+        typical: { age: 48, sex: "1", weight: 75, height: 162, waist: 95, hip: 106 }
+      };
+      const NUMERIC = ["age", "weight", "height", "waist", "hip"];
+      let last = null;
+
+      // ---- Theme ----
+      $("theme-toggle").addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("omri-theme", next); } catch (e) { /* private mode */ }
+      });
+
+      // ---- Form state ----
+      function readForm() {
+        const v = {};
+        NUMERIC.forEach(k => { v[k] = parseFloat($(k).value); });
+        v.sex = document.querySelector('input[name="sex"]:checked').value;
+        return v;
       }
-    ];
-
-    const EQ_W = {
-      b0: -5.403837528647273,
-      ba: [0.05501369669691769, 0.08424950072986093, 0.08442036571806, 0.005771068259889489],
-      bf: 0.0006435188565774297,
-      bi: [0.02281806860295177, -0.0043115459481768426, 0.02380407911304161, -0.03594159109214701],
-      bh: 1.912181339745075
-    };
-    const EQ_WC = {
-      b0: 5.735496514083934,
-      ba: [-0.003464454732750255, 0.01864644363181256, 0.07146693255465664, 0.06998016152277842],
-      bf: -0.017755110461393997,
-      bi: [0.0005116127195705644, -0.005486989486438887, -0.0069463095872634995, -0.008925284931358135],
-      bh: -0.790150422761144,
-      bw: 0.664794164798252
-    };
-    const EQ_HC = {
-      b0: 4.25300828726904,
-      ba: [-0.007362352186078169, -0.014354547014459484, -0.02192648207177683, 0.0062334935673789005],
-      bf: 0.0860602033469604,
-      bi: [0.007391868553995096, 0.012067383333786097, 0.02682383548923184, 0.008083187920462365],
-      bh: -0.3586720798721217,
-      bw: 0.5032120169950076
-    };
-    const CLIN = {
-      b0: 0.4320410853671007,
-      ba: [-0.3138389819332594, 0.8929208353170849, 2.1671679487001714, 1.733916652366827],
-      bf: -0.4999862728470963,
-      bi: [-0.03928922385254362, -0.11491325987870353, 0.4422972316961059, 0.6547199142337606],
-      bz: 0.9784220438193053
-    };
-
-    const STD = {
-      wMu: 2.0281149739793182e-11, wSd: 0.22477801919449514,
-      wcMu: 1.1430287746600277e-11, wcSd: 0.05153027666284761,
-      hcMu: -1.1953348846736944e-11, hcSd: 0.03643570613705612
-    };
-    const WEIGHTS = [0.8498601845878264, 0.43975113689015527, -0.2904420841685332];
-    const RAW_MU = -1.2657841387285929e-16;
-    const RAW_SD = 1.002439473743563;
-
-    function evalSpline(age) {
-      const aCapped = Math.min(age, 80.0);
-      if (aCapped <= KNOTS[0]) {
-        const seg = SPLINE_SEGMENTS[0], dx = aCapped - seg.a;
-        return [0, 1, 2, 3].map(j => seg.c[0][j] + seg.c[1][j] * dx);
+      function writeForm(p) {
+        NUMERIC.forEach(k => { $(k).value = p[k]; });
+        document.querySelector(`input[name="sex"][value="${p.sex}"]`).checked = true;
       }
-      for (const seg of SPLINE_SEGMENTS) {
-        if (aCapped >= seg.a && aCapped <= seg.b) {
-          const dx = aCapped - seg.a;
-          return [0, 1, 2, 3].map(j => seg.c[0][j] + seg.c[1][j]*dx + seg.c[2][j]*dx*dx + seg.c[3][j]*dx*dx*dx);
+      function syncPresetState(v) {
+        document.querySelectorAll("[data-preset]").forEach(btn => {
+          const p = PRESETS[btn.dataset.preset];
+          const match = Object.keys(p).every(k => String(p[k]) === String(v[k]));
+          btn.setAttribute("aria-pressed", match ? "true" : "false");
+        });
+      }
+      function syncUrl(v) {
+        const q = new URLSearchParams({ age: v.age, sex: v.sex === "1" ? "F" : "M", wt: v.weight, ht: v.height, wc: v.waist, hc: v.hip });
+        history.replaceState(null, "", "?" + q.toString() + location.hash);
+      }
+      function loadFromUrl() {
+        const q = new URLSearchParams(location.search);
+        if (!q.has("age")) return;
+        const p = {
+          age: q.get("age"), sex: /^f/i.test(q.get("sex") || "") ? "1" : "0",
+          weight: q.get("wt"), height: q.get("ht"), waist: q.get("wc"), hip: q.get("hc")
+        };
+        if (NUMERIC.every(k => p[k] !== null && isFinite(parseFloat(p[k])))) writeForm(p);
+      }
+
+      // ---- Plausibility checks (soft warnings; the score is still shown) ----
+      function warnings(v, r) {
+        const out = [];
+        if (v.age > 80) out.push("Age above 80 is scored as 80 (NHANES top-code).");
+        if (r.bmi < 15 || r.bmi > 70) out.push(`BMI ${r.bmi.toFixed(1)} is outside the typical NHANES range — check weight and height.`);
+        if (r.whtr < 0.33 || r.whtr > 1.0) out.push("Waist-to-height ratio is unusual — check the waist entry.");
+        if (r.whr < 0.6 || r.whr > 1.3) out.push("Waist-to-hip ratio is unusual — check waist and hip were not swapped.");
+        if ([r.zW, r.zWC, r.zHC].some(z => Math.abs(z) > 4)) out.push("A component is beyond ±4 SD — extrapolated far from the NHANES reference.");
+        return out;
+      }
+
+      // ---- Render ----
+      const fmtZ = z => (z >= 0 ? "+" : "−") + Math.abs(z).toFixed(2);
+      function setZ(key, z, riskIfPositive, labels) {
+        const risky = riskIfPositive ? z > 0 : z < 0;
+        const cls = Math.abs(z) < 0.25 ? "" : risky ? "risk" : "prot";
+        const el = $("z-" + key);
+        el.textContent = fmtZ(z) + " SD";
+        el.className = "res-z " + cls;
+        $("z-" + key + "-dir").textContent = "· " + (z >= 0 ? labels[0] : labels[1]);
+        const bar = $("bar-" + key);
+        const c = Math.max(-3, Math.min(3, z)) / 3 * 50; // ±3 SD → ±50%
+        bar.style.left = (z >= 0 ? 50 : 50 + c) + "%";
+        bar.style.width = Math.abs(c) + "%";
+        bar.className = "zbar-fill " + (cls || "neutral");
+      }
+
+      function update() {
+        const v = readForm();
+        const err = $("error-box"), warn = $("warn-box");
+        NUMERIC.forEach(k => $(k).removeAttribute("aria-invalid"));
+        err.textContent = ""; warn.textContent = "";
+        syncPresetState(v);
+
+        const bad = NUMERIC.filter(k => !(isFinite(v[k]) && v[k] > 0));
+        if (!(v.age >= 18)) bad.includes("age") || bad.push("age");
+        if (bad.length) {
+          bad.forEach(k => $(k).setAttribute("aria-invalid", "true"));
+          err.textContent = bad.includes("age") && isFinite(v.age) && v.age > 0
+            ? "OMRI is calibrated for adults: enter an age of 18 years or older."
+            : "Enter a positive number for every measurement.";
+          last = null;
+          return;
         }
+
+        let r;
+        try {
+          r = OMRI.compute({ age: v.age, female: v.sex === "1" ? 1 : 0, weightKg: v.weight, heightCm: v.height, waistCm: v.waist, hipCm: v.hip });
+        } catch (e) { err.textContent = e.message; last = null; return; }
+        last = { v, r };
+        syncUrl(v);
+
+        const w = warnings(v, r);
+        warn.textContent = w.join(" ");
+
+        $("out-anthro").textContent = r.anthro.toFixed(1);
+        $("out-clinical").textContent = r.clinical.toFixed(1);
+        $("gauge-anthro").style.left = Math.min(100, Math.max(0, r.anthro)).toFixed(1) + "%";
+        $("gauge-clinical").style.width = Math.min(100, Math.max(0, r.clinical)).toFixed(1) + "%";
+        const tier = $("out-tier");
+        tier.className = "tier-badge tier-" + r.tier.key;
+        tier.textContent = r.tier.label;
+        $("out-zomri").textContent = fmtZ(r.zOmri);
+
+        setZ("w", r.zW, true, ["higher mass", "lower mass"]);
+        setZ("wc", r.zWC, true, ["central excess", "slimmer waist"]);
+        setZ("hc", r.zHC, false, ["fuller hip (protective)", "narrower hip"]);
+
+        $("exp-w").textContent = `Measured ${v.weight.toFixed(1)} kg · expected for height, age & sex ${r.expectedWeightKg.toFixed(1)} kg`;
+        $("exp-wc").textContent = `Measured ${v.waist.toFixed(1)} cm · expected for weight & height ${r.expectedWaistCm.toFixed(1)} cm`;
+        $("exp-hc").textContent = `Measured ${v.hip.toFixed(1)} cm · expected for weight & height ${r.expectedHipCm.toFixed(1)} cm`;
+
+        const female = v.sex === "1";
+        $("cmp-bmi").innerHTML = r.bmi.toFixed(1) + (r.bmi >= 30 ? '<span class="flag">≥30</span>' : r.bmi >= 25 ? '<span class="flag">≥25</span>' : "");
+        $("cmp-whtr").innerHTML = r.whtr.toFixed(3) + (r.whtr >= 0.5 ? '<span class="flag">≥0.50</span>' : "");
+        $("cmp-whr").innerHTML = r.whr.toFixed(3) + (r.whr >= (female ? 0.85 : 0.90) ? `<span class="flag">≥${female ? "0.85" : "0.90"}</span>` : "");
+        $("cmp-absi").textContent = r.absi.toFixed(4);
+        $("cmp-hi").textContent = r.hipIndex.toFixed(1);
       }
-      const seg = SPLINE_SEGMENTS[3], dx = seg.b - seg.a, ext = aCapped - seg.b;
-      return [0, 1, 2, 3].map(j => {
-        const v = seg.c[0][j] + seg.c[1][j]*dx + seg.c[2][j]*dx*dx + seg.c[3][j]*dx*dx*dx;
-        const s = seg.c[1][j] + 2*seg.c[2][j]*dx + 3*seg.c[3][j]*dx*dx;
-        return v + s * ext;
+
+      // ---- Actions ----
+      function toast(msg) {
+        const t = $("toast");
+        t.textContent = msg; t.classList.add("show");
+        clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1800);
+      }
+      function summary() {
+        if (!last) return "";
+        const { v, r } = last;
+        return [
+          `OMRI — ${v.sex === "1" ? "female" : "male"}, ${v.age} y, ${v.weight} kg, ${v.height} cm, waist ${v.waist} cm, hip ${v.hip} cm`,
+          `OMRI-Anthro: ${r.anthro.toFixed(1)}/100 (${r.tier.label}) · Z-OMRI ${fmtZ(r.zOmri)}`,
+          `OMRI-Clinical: ${r.clinical.toFixed(1)}% probability of ≥2 non-waist MetS traits`,
+          `Components (SD): weight ${fmtZ(r.zW)}, waist ${fmtZ(r.zWC)}, hip ${fmtZ(r.zHC)}`,
+          `BMI ${r.bmi.toFixed(1)} · WHtR ${r.whtr.toFixed(3)} · WHR ${r.whr.toFixed(3)} · ABSI ${r.absi.toFixed(4)} · HI ${r.hipIndex.toFixed(1)}`,
+          `Research tool — ${location.origin}${location.pathname}`
+        ].join("\n");
+      }
+      $("copy-btn").addEventListener("click", async () => {
+        const s = summary();
+        if (!s) { toast("Fix the inputs first"); return; }
+        try { await navigator.clipboard.writeText(s); toast("Summary copied"); }
+        catch (e) { toast("Copy not available in this browser"); }
       });
-    }
-
-    function erf(x) {
-      const sign = x >= 0 ? 1 : -1;
-      const ax = Math.abs(x);
-      const t = 1.0 / (1.0 + 0.3275911 * ax);
-      const y = 1.0 - (((((1.061405429*t - 1.453152027)*t + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t) * Math.exp(-ax*ax);
-      return sign * y;
-    }
-
-    function normCdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
-    function sigmoid(x) { return x >= 0 ? 1 / (1 + Math.exp(-x)) : Math.exp(x) / (1 + Math.exp(x)); }
-
-    function evalBlock(eq, sp, female) {
-      let s = eq.b0 + eq.bf * female;
-      for (let j = 0; j < 4; j++) s += (eq.ba[j] + female * eq.bi[j]) * sp[j];
-      return s;
-    }
-
-    const PRESETS = {
-      munw: { age: 45, sex: "0", weight: 72, height: 174, waist: 97, hip: 94 },
-      pear: { age: 38, sex: "1", weight: 88, height: 164, waist: 90, hip: 120 },
-      typical: { age: 48, sex: "1", weight: 75, height: 162, waist: 95, hip: 106 }
-    };
-
-    const els = {
-      age: document.getElementById("age"),
-      sex: document.getElementById("sex"),
-      weight: document.getElementById("weight"),
-      height: document.getElementById("height"),
-      waist: document.getElementById("waist"),
-      hip: document.getElementById("hip"),
-      err: document.getElementById("error-box")
-    };
-
-    function fmtZ(z) { return (z >= 0 ? "+" : "") + z.toFixed(2) + " SD"; }
-
-    function update() {
-      const age = parseFloat(els.age.value);
-      const female = parseFloat(els.sex.value);
-      const w = parseFloat(els.weight.value);
-      const h = parseFloat(els.height.value);
-      const wc = parseFloat(els.waist.value);
-      const hc = parseFloat(els.hip.value);
-
-      for (const k of ["age", "weight", "height", "waist", "hip"]) els[k].removeAttribute("aria-invalid");
-      els.err.textContent = "";
-
-      if (!(age >= 18)) { els.age.setAttribute("aria-invalid", "true"); els.err.textContent = "Enter an adult age of 18 years or older."; return; }
-      if (!(w > 0 && h > 0 && wc > 0 && hc > 0)) { els.err.textContent = "All measurements must be positive numbers."; return; }
-
-      const sp = evalSpline(age);
-      const lnW = Math.log(w), lnH = Math.log(h), lnWC = Math.log(wc), lnHC = Math.log(hc);
-      const predW = evalBlock(EQ_W, sp, female) + EQ_W.bh * lnH;
-      const predWC = evalBlock(EQ_WC, sp, female) + EQ_WC.bh * lnH + EQ_WC.bw * lnW;
-      const predHC = evalBlock(EQ_HC, sp, female) + EQ_HC.bh * lnH + EQ_HC.bw * lnW;
-
-      const zW = ((lnW - predW) - STD.wMu) / STD.wSd;
-      const zWC = ((lnWC - predWC) - STD.wcMu) / STD.wcSd;
-      const zHC = ((lnHC - predHC) - STD.hcMu) / STD.hcSd;
-
-      const rawLin = WEIGHTS[0]*zW + WEIGHTS[1]*zWC + WEIGHTS[2]*zHC;
-      const zOmri = (rawLin - RAW_MU) / RAW_SD;
-      const anthro = 100.0 * normCdf(zOmri);
-      const clin = 100.0 * sigmoid(evalBlock(CLIN, sp, female) + CLIN.bz * zOmri);
-
-      document.getElementById("out-anthro").textContent = anthro.toFixed(1);
-      document.getElementById("out-clinical").textContent = clin.toFixed(1) + "%";
-      document.getElementById("gauge-anthro").style.width = Math.min(100, Math.max(0, anthro)).toFixed(1) + "%";
-      document.getElementById("gauge-clinical").style.width = Math.min(100, Math.max(0, clin)).toFixed(1) + "%";
-
-      const tierEl = document.getElementById("out-tier");
-      tierEl.className = "tier-badge " + (anthro < 25 ? "tier-low" : anthro < 50 ? "tier-mod" : anthro < 75 ? "tier-elev" : "tier-high");
-      tierEl.textContent = anthro < 25 ? "Low (<25)" : anthro < 50 ? "Moderate (25–50)" : anthro < 75 ? "Elevated (50–75)" : "High (≥75)";
-
-      document.getElementById("z-w").textContent = fmtZ(zW);
-      document.getElementById("z-wc").textContent = fmtZ(zWC);
-      document.getElementById("z-hc").textContent = fmtZ(zHC);
-
-      document.getElementById("z-w-dir").textContent = zW >= 0 ? "higher mass" : "lower mass";
-      document.getElementById("z-wc-dir").textContent = zWC >= 0 ? "central excess" : "slimmer waist";
-      document.getElementById("z-hc-dir").textContent = zHC >= 0 ? "protective hip" : "narrower hip";
-
-      document.getElementById("exp-w").textContent = `Measured ${w.toFixed(1)} kg vs. peer-expected ${Math.exp(predW).toFixed(1)} kg`;
-      document.getElementById("exp-wc").textContent = `Measured ${wc.toFixed(1)} cm vs. weight/height-expected ${Math.exp(predWC).toFixed(1)} cm`;
-      document.getElementById("exp-hc").textContent = `Measured ${hc.toFixed(1)} cm vs. weight/height-expected ${Math.exp(predHC).toFixed(1)} cm`;
-
-      const hm = h / 100.0, wcm = wc / 100.0;
-      const bmi = w / (hm * hm);
-      const whtr = wc / h;
-      const whr = wc / hc;
-      const absi = wcm / (Math.pow(bmi, 2/3) * Math.sqrt(hm));
-      const hi = hc * Math.pow(h / 166.0, 0.310) * Math.pow(w / 73.0, -0.482);
-
-      document.getElementById("cmp-bmi").textContent = bmi.toFixed(2);
-      document.getElementById("cmp-whtr").textContent = whtr.toFixed(3);
-      document.getElementById("cmp-whr").textContent = whr.toFixed(3);
-      document.getElementById("cmp-absi").textContent = absi.toFixed(4);
-      document.getElementById("cmp-hi").textContent = hi.toFixed(1);
-    }
-
-    document.getElementById("omri-form").addEventListener("input", update);
-    document.querySelectorAll(".preset-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const p = PRESETS[btn.dataset.preset];
-        Object.keys(p).forEach(k => { els[k].value = p[k]; });
-        update();
+      $("print-btn").addEventListener("click", () => window.print());
+      $("reset-btn").addEventListener("click", () => { writeForm(DEFAULTS); update(); $("age").focus(); });
+      document.querySelectorAll("[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => { writeForm(PRESETS[btn.dataset.preset]); update(); });
       });
-    });
-    update();
+      $("omri-form").addEventListener("input", update);
+      $("omri-form").addEventListener("submit", e => e.preventDefault());
+
+      loadFromUrl();
+      update();
+    })();
   </script>
 </body>
 </html>

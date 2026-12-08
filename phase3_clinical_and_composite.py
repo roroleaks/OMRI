@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pyreadstat
-from scipy import stats, optimize
+from scipy import stats
 from patsy import dmatrix, build_design_matrices
 
 DIR_2021 = Path("NHANES_2021_2023_feasibility/xpt")

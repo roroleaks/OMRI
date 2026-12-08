@@ -9,6 +9,7 @@ Requires Python standard library only (no numpy, pandas, scipy, or patsy).
 from __future__ import annotations
 
 import argparse
+import json
 import math
 from typing import Literal
 
@@ -167,10 +168,12 @@ def compute_omri(
 ) -> dict[str, float | str]:
     """Compute OMRI-Anthro (0-100), OMRI-Clinical (0-100), residual z-scores, and comparators.
 
-    Note: NHANES RIDAGEYR is top-coded at 80; ages > 80 are evaluated at 80 (NHANES reference cap)
-    with linear extrapolation if passed unclipped, so we cap age at 80.0 for NHANES consistency
-    while accepting adults >= 18.
+    Sex accepts "M"/"F"/"male"/"female" or NHANES RIAGENDR codes 1 (male) / 2 (female).
+
+    NHANES RIDAGEYR is top-coded at 80, so ages above 80 are evaluated at 80.
     """
+    if not all(math.isfinite(float(x)) for x in (age, weight_kg, height_cm, waist_cm, hip_cm)):
+        raise ValueError("All inputs must be finite numbers.")
     if age < 18:
         raise ValueError("OMRI is calibrated for adults aged >= 18 years.")
     if min(weight_kg, height_cm, waist_cm, hip_cm) <= 0:
@@ -184,7 +187,7 @@ def compute_omri(
             female = 0.0
         else:
             raise ValueError(f"Unrecognized sex: {sex}")
-    elif sex in (1, 2):
+    elif not isinstance(sex, bool) and sex in (1, 2):
         female = 1.0 if sex == 2 else 0.0
     else:
         raise ValueError(f"Unrecognized sex code: {sex}")
@@ -256,16 +259,23 @@ def compute_omri(
     }
 
 
-def main():
+def main() -> None:
     p = argparse.ArgumentParser(description="Compute OMRI-Anthro & OMRI-Clinical scores.")
     p.add_argument("--age", type=float, required=True, help="Age in years (>=18)")
-    p.add_argument("--sex", type=str, required=True, help="Sex: M/F")
+    p.add_argument("--sex", type=str, required=True, help="Sex: M/F (or male/female)")
     p.add_argument("--weight", type=float, required=True, help="Weight in kg")
     p.add_argument("--height", type=float, required=True, help="Height in cm")
     p.add_argument("--waist", type=float, required=True, help="Waist circumference in cm")
     p.add_argument("--hip", type=float, required=True, help="Hip circumference in cm")
+    p.add_argument("--json", action="store_true", help="Print results as JSON")
     args = p.parse_args()
-    res = compute_omri(args.age, args.sex, args.weight, args.height, args.waist, args.hip)
+    try:
+        res = compute_omri(args.age, args.sex, args.weight, args.height, args.waist, args.hip)
+    except ValueError as exc:
+        p.error(str(exc))
+    if args.json:
+        print(json.dumps(res, indent=2))
+        return
     for k, v in res.items():
         print(f"{k}: {v:.4f}" if isinstance(v, float) else f"{k}: {v}")
 
