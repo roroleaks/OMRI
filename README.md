@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon-192.png" alt="OMRI icon" width="128" height="128" /></p>
+
 # OMRI — Obesity–Metabolic Risk Composite Index
 
 [![Live calculator](https://img.shields.io/badge/live-omri--five.vercel.app-1a5c8a)](https://omri-five.vercel.app)
