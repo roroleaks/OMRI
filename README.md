@@ -1,6 +1,6 @@
 # OMRI — Obesity–Metabolic Risk Composite Index
 
-[![Live calculator](https://img.shields.io/badge/live-omri.vercel.app-1a5c8a)](https://omri.vercel.app)
+[![Live calculator](https://img.shields.io/badge/live-omri--five.vercel.app-1a5c8a)](https://omri-five.vercel.app)
 ![Python](https://img.shields.io/badge/python-3.9%2B-1a5c8a)
 ![Dependencies](https://img.shields.io/badge/calculator%20deps-none-157347)
 
@@ -8,7 +8,7 @@ A clinical calculator and reproducible NHANES analysis pipeline for the **Obesit
 OMRI was derived in **NHANES August 2021–August 2023** (*n* = 5,898 adults) and externally validated in
 **NHANES 2017–March 2020** (*n* = 8,338 adults).
 
-**Live calculator:** <https://omri.vercel.app>. It runs entirely in the browser, and no data is sent anywhere.
+**Live calculator:** <https://omri-five.vercel.app>. It runs entirely in the browser, and no data is sent anywhere.
 
 > Research tool only. OMRI is not a diagnostic device and should be read alongside clinical judgement.
 
