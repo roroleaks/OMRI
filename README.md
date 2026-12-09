@@ -45,10 +45,12 @@ A higher hip residual was inversely associated with HOMA-IR, HbA1c, triglyceride
 
 These are the audited results. Every model was fitted in 2021–2023 and applied to 2017–2020 without refitting. See [`audit/AUDIT_REPORT.md`](audit/AUDIT_REPORT.md), §6 and §11. CIs come from a Rao-Wu PSU bootstrap with B = 500.
 
-- **OMRI-Clinical:** AUC 0.807 (95 % CI 0.788–0.827). It under-predicts slightly: observed/expected 1.07 (1.03–1.11), calibration slope 0.92 (0.84–1.03). The BMI, WHtR and age/sex-only models under-predict metabolic syndrome by a similar amount, which points to a shift between the two survey cycles. Calibration is close to ideal for the other five endpoints.
+- **OMRI-Clinical:** AUC 0.807 (95 % CI 0.788–0.825). It under-predicts: observed 51.2 % vs predicted 48.0 %, observed/expected 1.067 (1.030–1.109), calibration slope 0.92 (0.83–1.02), and O/E 1.17 at ages 18–39. The BMI, WHtR and age/sex-only models under-predict metabolic syndrome by a similar amount, which points to a difference between the two survey cycles. Calibration is close to ideal for the other five endpoints. A recalibrated version has been evaluated but **not adopted**; that is an open author decision.
 - **Against BMI:** `Age + Sex + OMRI` scored a higher AUC than `Age + Sex + BMI` on all 7 endpoints, by 0.005 to 0.019. After multiplicity adjustment, with p-values referred to t on the survey's 25 design degrees of freedom, the difference is significant only for full metabolic syndrome and diabetes (audit D12).
 - **Against WHtR:** gains over `Age + Sex + WHtR` are small (≤ 0.008) and none is significant after adjustment.
-- **Normal-BMI adults (18.5–24.9 kg/m²):** OMRI-Anthro discriminated insulin resistance with AUC 0.726 in 2021–2023 and 0.687 in 2017–2020. BMI scored 0.494 and 0.641 in the same two cohorts.
+- **OMRI-Anthro alone vs WHtR alone:** WHtR had the higher AUC on 6 of 7 endpoints in both cycles (all six significant in 2017–2020, by 0.022–0.067). The exception is insulin resistance (HOMA-IR ≥ 2.5: 0.814 vs 0.809, not significant). OMRI-Anthro is not a better stand-alone screen than WHtR.
+- **Normal-BMI adults (18.5–24.9 kg/m²):** OMRI-Anthro discriminated insulin resistance with AUC 0.726 in 2021–2023 (WHtR 0.597, BMI 0.494), but in 2017–2020 the AUCs were 0.687, 0.669 and 0.641 and the differences were not significant. For non-waist metabolic syndrome, dysglycemia and dyslipidemia, WHtR beat OMRI-Anthro in both cycles.
+- **Continuous NRI/IDI** are reported in the manuscript as secondary measures only: they show large "gains" over WHtR alongside AUC differences ≤ 0.008, which is the known inflation of category-free NRI.
 
 **Internal validation (2021–2023, PSU-grouped, fully nested).** Every OMRI parameter was re-estimated in each training fold and applied to held-out PSUs (audit §10):
 
@@ -56,10 +58,7 @@ These are the audited results. Every model was fitted in 2021–2023 and applied
 - Deriving the composite weights on the full sample inflated AUCs by ≤ 0.0007.
 - The normal-BMI insulin-resistance AUC stayed at 0.726.
 
-[`MANUSCRIPT_METHODS_AND_RESULTS.md`](MANUSCRIPT_METHODS_AND_RESULTS.md) is the draft Methods and Results.
-- Its terminology was revised in audit Part 5, and §2.4 now reports frozen-model temporal-validation AUCs (audit report §13).
-- Audit Part 6 added the survey-design details (design df, fasting eligibility, pregnancy status) and the corrected p-values (audit report §14).
-- Other numeric corrections that are suggested but not yet applied are listed in §7 of the audit report.
+[`MANUSCRIPT_METHODS_AND_RESULTS.md`](MANUSCRIPT_METHODS_AND_RESULTS.md) is the full manuscript draft (abstract to references), reconciled with the audited v1.2 outputs. [`OMRI_FINAL_MANUSCRIPT_RECONCILIATION.md`](OMRI_FINAL_MANUSCRIPT_RECONCILIATION.md) traces every number to its source file, lists what changed and why, and lists the author decisions still open.
 
 ---
 
@@ -207,7 +206,10 @@ These come from [`MANUSCRIPT_METHODS_AND_RESULTS.md`](MANUSCRIPT_METHODS_AND_RES
 - It is calibrated to US non-institutionalized adults and needs recalibration before use in other populations.
 - Pregnancy exclusion relied on positively identified pregnancies.
 - HOMA-IR is a fasting surrogate for insulin resistance, not a clamp measurement.
-- The validation is temporal, within the same US survey programme, and OMRI-Clinical under-predicts slightly in 2017–2020. Methodological concerns raised by the audit are listed in [`audit/AUDIT_REPORT.md`](audit/AUDIT_REPORT.md), §5.
+- The validation is temporal, within the same US survey programme; validation in independent populations is still needed. OMRI-Clinical under-predicts in 2017–2020, most in adults under 40.
+- Used alone, OMRI-Anthro is outperformed by WHtR on most endpoints.
+- The blood-pressure and cholesterol-medication questions were routed differently in the two cycles, and lab-assay comparability was not checked.
+- Methodological concerns raised by the audit are listed in [`audit/AUDIT_REPORT.md`](audit/AUDIT_REPORT.md), §5.
 
 ---
 

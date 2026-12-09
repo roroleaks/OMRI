@@ -134,6 +134,14 @@ Checks SAS decoding, weights, fasting eligibility, pregnancy status, design df a
 python3 audit/part6_data_quality.py
 ```
 
+### 5a. Manuscript reconciliation analyses
+
+These produce the manuscript's pure-score paired AUC comparisons (Table 7, Table 10), the OMRI-Clinical cross-endpoint AUCs and the cohort characteristics (Table 2). They need the Phase 3 outputs, run from the repository root in about 15 s, and write to `audit/manuscript_outputs/` (B = 500, seed 2027).
+
+```bash
+python3 audit/manuscript_reconciliation_analyses.py
+```
+
 ---
 
 ## 6. Run the automated tests
