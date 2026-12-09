@@ -1,0 +1,10 @@
+cycle,check,result,n
+2021_2023,WTSAF2YR identical in GLU/INS/TRIGLY (same SEQN set),True,3996.0
+2021_2023,GLU records with WTSAF2YR == 0 that still have a glucose value,311,635.0
+2021_2023,GLU records with WTSAF2YR > 0 lacking a glucose value,0,3361.0
+2021_2023,WTPH2YR identical in GHB_L and HDL_L where both exist,True,7199.0
+2021_2023,HDL_L records absent from GHB_L: max age (pipeline takes WTPH2YR from GHB_L),11.0,869.0
+2017_2020,WTSAFPRP identical in GLU/INS/TRIGLY (same SEQN set),True,5090.0
+2017_2020,GLU records with WTSAFPRP == 0 that still have a glucose value,268,614.0
+2017_2020,GLU records with WTSAFPRP > 0 lacking a glucose value,0,4476.0
+2017_2020,Phlebotomy weight: none released for 2017-March 2020; WTMECPRP used (NCHS guidance),n/a,

@@ -1,0 +1,14 @@
+files with a preserved copy: 56; identical to the latest preserved copy: 56; different: 0
+files without a preserved copy (4):
+   phase3/nhanes_2017_2020_with_omri.csv
+   phase3/nhanes_2021_2023_with_omri.csv
+   phase2/phase2_clean_cohort.csv
+   feas/anthropometric_cohort.csv
+participant-level repaired_outputs: NHANES_2021_2023_feasibility/anthropometric_cohort.csv: identical
+participant-level repaired_outputs: NHANES_2021_2023_phase2/phase2_clean_cohort.csv: identical
+participant-level repaired_outputs: NHANES_2021_2023_phase3/nhanes_2017_2020_with_omri.csv: identical
+participant-level repaired_outputs: NHANES_2021_2023_phase3/nhanes_2021_2023_with_omri.csv: identical
+participant-level part2_outputs: NHANES_2021_2023_phase3/nhanes_2017_2020_with_omri.csv: identical
+participant-level part2_outputs: NHANES_2021_2023_phase3/nhanes_2021_2023_with_omri.csv: identical
+participant-level part3_outputs: NHANES_2021_2023_phase3/nhanes_2017_2020_with_omri.csv: identical
+participant-level part3_outputs: NHANES_2021_2023_phase3/nhanes_2021_2023_with_omri.csv: identical

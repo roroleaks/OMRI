@@ -1,0 +1,12 @@
+file,status,max_abs_diff,detail
+allometric_design_tests.csv,identical,0,
+allometric_models_comparison.csv,identical,0,
+bootstrap_allometric_stability.csv,identical,0,
+bootstrap_metabolic_stability.csv,identical,0,
+cohort_flow_corrected.csv,identical,0,
+hip_nonlinearity_and_sex_tests.csv,identical,0,
+metabolic_model_comparison.csv,identical,0,
+metabolic_residual_coefficients.csv,identical,0,
+phase2_clean_cohort.csv,identical,0,
+svy_corr_residuals_cond_W.csv,identical,0,
+svy_corr_residuals_no_W.csv,identical,0,

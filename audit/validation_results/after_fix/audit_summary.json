@@ -1,0 +1,95 @@
+{
+  "n": {
+    "2021_2023": 5898,
+    "2017_2020": 8338
+  },
+  "A1_spline_max_abs_diff": 7.027711745877241e-14,
+  "A1_age_quartiles_2021": [
+    37.0,
+    56.0,
+    67.0
+  ],
+  "A1_spec_knots": [
+    18.0,
+    33.5,
+    49.0,
+    64.5,
+    80.0
+  ],
+  "A2_max_abs_diff": {
+    "eq_ln_W": 8.731149137020111e-11,
+    "eq_ln_WC": 4.206412995699793e-11,
+    "eq_ln_HC": 4.274625098332763e-11,
+    "standardization": 1.7078817890223023e-11
+  },
+  "A3_weights_refit": [
+    0.8498601845885596,
+    0.43975113688932116,
+    -0.29044208416765144
+  ],
+  "A3_weights_max_abs_diff": 8.817391261572993e-13,
+  "A3_raw_mu_sd_diff": [
+    2.107998487843727e-16,
+    9.372502773885572e-13
+  ],
+  "A3_cosine_similarity": 0.9959471954500774,
+  "A4_calculator_vs_pipeline": {
+    "2021_2023": {
+      "max_abs_diff_Z_OMRI": 7.677414259887883e-12,
+      "max_abs_diff_OMRI_Anthro": 2.5919888457792695e-10,
+      "max_abs_diff_z_eps_HC_W": 3.101074952382987e-11
+    },
+    "2017_2020": {
+      "max_abs_diff_Z_OMRI": 7.485900788140043e-12,
+      "max_abs_diff_OMRI_Anthro": 2.6272317654729704e-10,
+      "max_abs_diff_z_eps_HC_W": 3.6568525985103406e-11
+    }
+  },
+  "A5_clinical_logit": {
+    "spec_vs_refit_subsample_knots_max_abs_coef_diff": 3.8142267122509566e-12,
+    "spec_vs_refit_frozen_knots_max_abs_coef_diff": 0.0777618981332002,
+    "calculator_vs_subsample_knot_model_max_abs_prob_diff": 1.003752636563604e-12,
+    "calculator_vs_frozen_knot_model_max_abs_prob_diff": 1.0038636588660665e-12,
+    "subsample_age_quartiles": [
+      39.0,
+      57.0,
+      67.0
+    ]
+  },
+  "A6_external_frozen_clinical": {
+    "auc": [
+      0.8066801892340014,
+      0.7877026857561543,
+      0.8282411635615979
+    ],
+    "observed_prev": [
+      0.5124470875129261,
+      0.48626650198540705,
+      0.538690584617964
+    ],
+    "mean_predicted": [
+      0.4803262794968157,
+      0.46146280382437016,
+      0.5017979442676587
+    ],
+    "O_E_ratio": [
+      1.0668728932544764,
+      1.0244902138734622,
+      1.106352795005266
+    ],
+    "calibration_in_the_large": [
+      0.1866608902873042,
+      0.06769578988267747,
+      0.2921195581647632
+    ],
+    "calibration_slope": [
+      0.9200405130891247,
+      0.8359693869792841,
+      1.0331354030086077
+    ]
+  },
+  "A6_n_events_external": [
+    3413,
+    1907
+  ]
+}

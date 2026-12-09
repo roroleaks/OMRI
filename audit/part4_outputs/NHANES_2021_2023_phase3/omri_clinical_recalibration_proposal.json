@@ -1,0 +1,51 @@
+{
+  "status": "PROPOSAL ONLY - not used by omri_calculator.py, assets/omri.js or omri_frozen_spec.json",
+  "proposed_version": "OMRI-Clinical v1.2-candidate (recalibrated); the deployed v1.1 model is unchanged",
+  "base_model": "omri_frozen_spec.json -> omri_clinical_logit + clinical_spline (fitted on NHANES 2021-2023)",
+  "transform": "p_new = 1 / (1 + exp(-(a + b * logit(p_v1.1))))",
+  "methods": {
+    "M1": "intercept-only update (b fixed at 1)",
+    "M2": "logistic recalibration (intercept and slope)"
+  },
+  "parameters": {
+    "M1": {
+      "estimated_in_2017_2020": {
+        "a": 0.1866608902873261,
+        "b": 1.0,
+        "a_ci95": [
+          0.0743730478243945,
+          0.29933692499553455
+        ],
+        "b_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "estimated_in_pooled_2017_2023": {
+        "a": 0.09364939329036924,
+        "b": 1.0
+      }
+    },
+    "M2": {
+      "estimated_in_2017_2020": {
+        "a": 0.17961079256785417,
+        "b": 0.9200405130891826,
+        "a_ci95": [
+          0.07063730039309336,
+          0.29080949254426924
+        ],
+        "b_ci95": [
+          0.828520336010362,
+          1.0242315240735655
+        ]
+      },
+      "estimated_in_pooled_2017_2023": {
+        "a": 0.09186211039682868,
+        "b": 0.9576539804905942
+      }
+    }
+  },
+  "evaluation_file": "omri_clinical_recalibration_evaluation.csv",
+  "uncertainty_method": "Rao-Wu rescaling bootstrap of PSUs within strata (m_h = n_h - 1, weights x n_h/m_h), percentile 95% CI; predictions of the frozen models are held fixed (conditional on the frozen model); B=500",
+  "decision_required": "Choose the target population (pre-pandemic 2017-2020, post-pandemic 2021-2023, or pooled) before adopting any update; see audit/AUDIT_REPORT.md section 12."
+}

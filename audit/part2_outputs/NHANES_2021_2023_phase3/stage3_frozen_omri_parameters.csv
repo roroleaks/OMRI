@@ -1,0 +1,60 @@
+component,parameter,value
+ln_W,Intercept,-5.403837528734584
+ln_W,"cr(age, df=4, constraints='center')[0]",0.05501369669674716
+ln_W,"cr(age, df=4, constraints='center')[1]",0.08424950072983606
+ln_W,"cr(age, df=4, constraints='center')[2]",0.08442036571823053
+ln_W,"cr(age, df=4, constraints='center')[3]",0.005771068260287393
+ln_W,female,0.0006435188582827323
+ln_W,"cr(age, df=4, constraints='center')[0]:female",0.0228180686029944
+ln_W,"cr(age, df=4, constraints='center')[1]:female",-0.00431154594813421
+ln_W,"cr(age, df=4, constraints='center')[2]:female",0.023804079113126875
+ln_W,"cr(age, df=4, constraints='center')[3]:female",-0.03594159109207595
+ln_W,ln_H,1.912181339761446
+ln_WC,Intercept,5.735496514125998
+ln_WC,"cr(age, df=4, constraints='center')[0]",-0.003464454732700517
+ln_WC,"cr(age, df=4, constraints='center')[1]",0.018646443631844534
+ln_WC,"cr(age, df=4, constraints='center')[2]",0.07146693255465664
+ln_WC,"cr(age, df=4, constraints='center')[3]",0.06998016152272146
+ln_WC,female,-0.01775511046162137
+ln_WC,"cr(age, df=4, constraints='center')[0]:female",0.0005116127195670117
+ln_WC,"cr(age, df=4, constraints='center')[1]:female",-0.005486989486447769
+ln_WC,"cr(age, df=4, constraints='center')[2]:female",-0.006946309587287036
+ln_WC,"cr(age, df=4, constraints='center')[3]:female",-0.00892528493139011
+ln_WC,ln_H,-0.7901504227658052
+ln_WC,ln_W,0.6647941647980247
+ln_HC,Intercept,4.253008287226294
+ln_HC,"cr(age, df=4, constraints='center')[0]",-0.0073623521861136965
+ln_HC,"cr(age, df=4, constraints='center')[1]",-0.014354547014406194
+ln_HC,"cr(age, df=4, constraints='center')[2]",-0.021926482071727094
+ln_HC,"cr(age, df=4, constraints='center')[3]",0.006233493567375126
+ln_HC,female,0.08606020334725528
+ln_HC,"cr(age, df=4, constraints='center')[0]:female",0.0073918685540288465
+ln_HC,"cr(age, df=4, constraints='center')[1]:female",0.01206738333380697
+ln_HC,"cr(age, df=4, constraints='center')[2]:female",0.02682383548927003
+ln_HC,"cr(age, df=4, constraints='center')[3]:female",0.008083187920437496
+ln_HC,ln_H,-0.35867207986552785
+ln_HC,ln_W,0.503212016994155
+standardization,eps_W_mean,2.2906501293900898e-11
+standardization,eps_W_sd,0.2247780191944951
+standardization,eps_WC_W_mean,-5.648509326941032e-12
+standardization,eps_WC_W_sd,0.05153027666284763
+standardization,eps_HC_W_mean,6.124718498420209e-13
+standardization,eps_HC_W_sd,0.03643570613705612
+standardization,ln_H_mean,5.123172993082844
+standardization,ln_H_sd,0.059756586397540626
+standardization,BMI_mean,29.4655792334454
+standardization,BMI_sd,7.1403354230983735
+standardization,WHtR_mean,0.5951841204581428
+standardization,WHtR_sd,0.1025728357628196
+standardization,WHR_mean,0.9278113153245484
+standardization,WHR_sd,0.08689357181352171
+standardization,ABSI_mean,0.08127356700299122
+standardization,ABSI_sd,0.005005523190872181
+standardization,HI_mean,102.02267989289392
+standardization,HI_sd,5.809465051118014
+OMRI_weights_unit,w_eps_W,0.8498601845885596
+OMRI_weights_unit,w_eps_WC_W,0.43975113688932116
+OMRI_weights_unit,w_eps_HC_W,-0.29044208416765144
+OMRI_calibration,raw_mu,-3.37378262657232e-16
+OMRI_calibration,raw_sd,1.0024394737426257
+OMRI_calibration,cosine_sim_avg_vs_mets,0.9959471954500774

@@ -66,7 +66,9 @@ def load_clean_cohort() -> pd.DataFrame:
     adults["complete_four"] = adults[anthro].notna().all(axis=1)
     adults["identified_pregnant"] = adults["RIDEXPRG"].eq(1)
 
-    cohort = adults.loc[adults["complete_four"] & ~adults["identified_pregnant"]].copy()
+    # Positive MEC weight is now applied explicitly, matching the flow label below and Phase 3
+    # (audit D7: the label claimed this filter; it removes no one in 2021-2023, n stays 5,898).
+    cohort = adults.loc[adults["complete_four"] & ~adults["identified_pregnant"] & adults["WTMEC2YR"].fillna(0).gt(0)].copy()
     cohort["female"] = (cohort["RIAGENDR"] == 2).astype(float)
     cohort["age"] = cohort["RIDAGEYR"].astype(float)
 
@@ -497,7 +499,9 @@ def run_metabolic_models(cohort: pd.DataFrame):
 
 
 def run_survey_bootstrap(cohort: pd.DataFrame, B: int = 500, seed: int = 20261208):
-    """Stratified PSU bootstrap (Rao-Wu-Yue with nh=2: sample 2 PSUs with replacement per stratum).
+    """Stratified PSU bootstrap: Rao-Wu rescaling bootstrap with m_h = n_h - 1 PSUs drawn with replacement
+    per stratum and weights multiplied by n_h / m_h (= 2 for every 2021-2023 stratum). Audit Part 6: the
+    previous docstring said "sample 2 PSUs"; the code has always drawn n_h - 1 = 1, which is correct.
 
     Tests stability of:
     1) Allometric exponents in Stage 1 (WTMEC2YR)
@@ -541,16 +545,18 @@ def run_survey_bootstrap(cohort: pd.DataFrame, B: int = 500, seed: int = 2026120
     for b in range(B):
         # McCarthy-Snowden / Rao-Wu PSU bootstrap for nh=2 strata:
         # Sample mh = nh - 1 = 1 PSU per stratum with replacement and rescale weights by nh/mh = 2.
-        boot_idx = []
+        boot_idx, boot_mult = [], []
         for psu_lists in stratum_psu_rows:
             nh = len(psu_lists)
             mh = max(1, nh - 1)
             chosen = rng.integers(0, nh, size=mh)
             for c in chosen:
                 boot_idx.append(psu_lists[c])
+                boot_mult.append(np.full(len(psu_lists[c]), nh / mh))
         boot_idx = np.concatenate(boot_idx)
+        boot_mult = np.concatenate(boot_mult)  # n_h / m_h per row (was a hard-coded 2.0; identical for 2021-2023)
 
-        wb = w_mec[boot_idx] * 2.0
+        wb = w_mec[boot_idx] * boot_mult
         # 1) Allometric fits on bootstrap sample
         Xh_b = X_h[boot_idx]
         Xhw_b = X_hw[boot_idx]
@@ -583,7 +589,7 @@ def run_survey_bootstrap(cohort: pd.DataFrame, B: int = 500, seed: int = 2026120
         for oname, mask_full, y_full, w_full in out_specs:
             m_b = mask_full[boot_idx]
             yb = y_full[boot_idx][m_b]
-            wob = w_full[boot_idx][m_b] * 2.0
+            wob = w_full[boot_idx][m_b] * boot_mult[m_b]
             Xb = np.column_stack([X_met_base[boot_idx][m_b], zr_W[m_b], zr_WC[m_b], zr_HC[m_b]])
             beta_m = np.linalg.lstsq(Xb * np.sqrt(wob)[:, None], yb * np.sqrt(wob), rcond=None)[0]
             met_boot.append({

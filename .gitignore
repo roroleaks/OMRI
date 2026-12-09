@@ -3,10 +3,20 @@
 __pycache__/
 *.pyc
 *.xpt
-NHANES_2021_2023_feasibility/
-NHANES_2021_2023_phase2/
-NHANES_2021_2023_phase3/
-NHANES_2017_2020_ext/
+# Pipeline data and outputs live in these root folders (regenerated; never committed).
+/NHANES_2021_2023_feasibility/
+/NHANES_2021_2023_phase2/
+/NHANES_2021_2023_phase3/
+/NHANES_2017_2020_ext/
 .DS_Store
 Thumbs.db
 *.zip
+# Participant-level NHANES-derived files, wherever they are copied (hashes are recorded in
+# audit/*/participant_level_files_NOT_COMMITTED.sha256).
+anthropometric_cohort.csv
+phase2_clean_cohort.csv
+nhanes_2017_2020_with_omri.csv
+nhanes_2021_2023_with_omri.csv
+
+# output of audit/omri_audit_validation.py when re-run locally
+/audit_rerun/

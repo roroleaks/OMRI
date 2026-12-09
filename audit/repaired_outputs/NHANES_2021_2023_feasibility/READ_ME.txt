@@ -1,0 +1,3 @@
+NHANES August 2021-August 2023 feasibility audit.
+All counts, summaries and correlations are UNWEIGHTED; they are not population estimates.
+For MEC analyses use WTMEC2YR with SDMVSTRA and SDMVPSU. For eligible fasting subsample analyses use WTSAF2YR with the design variables. RIDAGEYR is top-coded at 80. RIDEXPRG is publicly reported for females aged 20-44; missing pregnancy status does not prove non-pregnancy. This script excludes identified pregnancies only. HOMA-IR = fasting glucose (mg/dL) x fasting insulin (uU/mL) / 405; it is a surrogate, not a clamp measure. No allometric coefficients or composite score are estimated. Read CDC codebooks and analytic guidance before inferential analysis.

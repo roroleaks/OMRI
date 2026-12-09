@@ -1,0 +1,12 @@
+file,status,max_abs_diff,detail
+bootstrap_checks.csv,identical,0,
+design.csv,identical,0,
+eligibility.csv,identical,0,
+phase3_D12/nested_cv_auc_differences.csv,identical,0,
+phase3_D12/stage1_nri_idi_vs_bmi_whtr.csv,identical,0,
+phase3_D12/stage3_external_transported_auc_differences.csv,identical,0,
+phase3_D12/stage3_frozen_validation_nri_idi.csv,identical,0,
+pregnancy.csv,identical,0,
+pregnancy_sensitivity.csv,identical,0,
+weight_files.csv,identical,0,
+xpt_decoding.csv,identical,0,

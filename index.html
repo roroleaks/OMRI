@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OMRI Clinical Calculator — Obesity–Metabolic Risk Composite Index</title>
-  <meta name="description" content="OMRI: peer-standardized allometric residuals for body mass, central waist and gluteofemoral hip, giving OMRI-Anthro (0–100) and OMRI-Clinical (absolute %) risk. Derived from NHANES 2021–2023, validated on NHANES 2017–2020." />
+  <meta name="description" content="OMRI: peer-standardized allometric residuals for body mass, central waist and gluteofemoral hip, giving OMRI-Anthro (0–100) and OMRI-Clinical (% probability of current metabolic-trait clustering). Derived from NHANES 2021–2023; temporally validated in an earlier NHANES cycle (2017–2020)." />
   <meta name="author" content="Dr. Raouf Roshdy" />
   <meta name="theme-color" content="#1a5c8a" />
   <meta property="og:title" content="OMRI — Obesity–Metabolic Risk Composite Index" />
-  <meta property="og:description" content="Allometric residual composite of weight, waist and hip, derived from NHANES 2021–2023 (n = 5,898) and externally validated on NHANES 2017–2020 (n = 8,338)." />
+  <meta property="og:description" content="Allometric residual composite of weight, waist and hip, derived from NHANES 2021–2023 (n = 5,898) and temporally validated in an earlier NHANES cycle, 2017–2020 (n = 8,338)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://omri-five.vercel.app/" />
   <meta property="og:image" content="https://omri-five.vercel.app/assets/og-image.png" />
@@ -49,6 +49,7 @@
       --color-high: #b42318;  --color-high-bg: #fde8e7;
       --shadow-sm: 0 1px 2px rgb(17 24 39 / 0.05);
       --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 6px 16px rgb(17 24 39 / 0.06);
+      --band-1: #eef4f9; --band-2: #dce9f3; --band-3: #c7dbeb; --band-4: #b2cde3;
       --radius-card: 16px;
       --radius-inner: 12px;
       --radius-control: 9px;
@@ -71,6 +72,7 @@
       --color-mod: #6bbbe6;   --color-mod-bg: #183044;
       --color-elev: #f0b44c;  --color-elev-bg: #3a2a10;
       --color-high: #ff8a80;  --color-high-bg: #401c1c;
+      --band-1: #1a2a3a; --band-2: #1e3448; --band-3: #234059; --band-4: #2a4d6b;
       --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
       --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.25);
       color-scheme: dark;
@@ -130,7 +132,7 @@
       color: var(--color-primary); background: var(--color-primary-light);
       padding: 4px 12px; border-radius: 999px; border: 1px solid var(--color-border); white-space: nowrap;
     }
-    .header-center .soft { opacity: 0.75; font-weight: 500; text-transform: none; letter-spacing: 0; }
+    .header-center .soft { color: var(--color-primary-dark); font-weight: 500; text-transform: none; letter-spacing: 0; }
     @media (min-width: 1000px) { .header-center { display: inline-flex; } }
     .header-actions { display: flex; align-items: center; gap: 6px; }
     .nav-link {
@@ -209,7 +211,7 @@
     }
 
     /* ---------- Layout & cards ---------- */
-    .layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
     @media (min-width: 880px) { .layout { grid-template-columns: minmax(320px, 380px) 1fr; } }
     .card {
       background: var(--color-surface); border: 1px solid var(--color-border);
@@ -240,7 +242,8 @@
     .btn svg { width: 15px; height: 15px; }
     .btn-ghost { background: transparent; }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+    .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 12px; }
+    .form-grid input[type="number"] { min-width: 0; width: 100%; }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field-full { grid-column: 1 / -1; }
     label, .field-label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); }
@@ -278,6 +281,17 @@
     .msg-error { color: var(--color-high); background: var(--color-high-bg); }
     .msg-warn { color: var(--color-elev); background: var(--color-elev-bg); }
     .msg:empty { display: none; }
+    .msg ul { margin: 0; padding-left: 18px; }
+    input[aria-invalid="true"] { background: var(--color-high-bg); }
+    .range-hint { font-weight: 500; }
+    .notice {
+      display: flex; gap: 8px; align-items: flex-start; margin: 0 0 14px; padding: 9px 12px;
+      border-radius: var(--radius-inner); border: 1px solid var(--color-border); background: var(--color-bg);
+      font-size: 0.8rem; color: var(--color-text-muted);
+    }
+    .notice svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--color-primary); }
+    .notice strong { color: var(--color-text); }
+    .results.is-stale .score-panel, .results.is-stale .residuals-list, .results.is-stale .table-wrap { opacity: 0.45; }
 
     /* ---------- Results ---------- */
     .result-actions { display: flex; gap: 6px; }
@@ -295,10 +309,13 @@
       display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
       font-size: 0.76rem; font-weight: 700; white-space: nowrap;
     }
-    .tier-low { color: var(--color-low); background: var(--color-low-bg); }
-    .tier-mod { color: var(--color-mod); background: var(--color-mod-bg); }
-    .tier-elev { color: var(--color-elev); background: var(--color-elev-bg); }
-    .tier-high { color: var(--color-high); background: var(--color-high-bg); }
+    /* Reference-quarter bands are descriptive, not clinical categories: one neutral hue, increasing
+       depth, instead of green-to-red "risk" colours (audit Part 5 recommendation, applied in Part 7). */
+    .tier-low, .tier-mod, .tier-elev, .tier-high { color: var(--color-primary-dark); }
+    .tier-low { background: var(--band-1); }
+    .tier-mod { background: var(--band-2); }
+    .tier-elev { background: var(--band-3); }
+    .tier-high { background: var(--band-4); }
     .gauge { position: relative; margin-top: 14px; }
     .gauge-track {
       height: 10px; border-radius: 999px; overflow: hidden; position: relative;
@@ -306,7 +323,7 @@
     }
     .gauge-track.banded {
       background: linear-gradient(90deg,
-        var(--color-low-bg) 0 25%, var(--color-mod-bg) 25% 50%, var(--color-elev-bg) 50% 75%, var(--color-high-bg) 75% 100%);
+        var(--band-1) 0 25%, var(--band-2) 25% 50%, var(--band-3) 50% 75%, var(--band-4) 75% 100%);
     }
     .gauge-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--color-primary); transition: width 0.25s ease-out; }
     .gauge-marker {
@@ -393,10 +410,10 @@
 
   <header class="header" role="banner">
     <div class="container header-content">
-      <a class="logo-link" href="./" aria-label="OMRI home, Obesity–Metabolic Risk Composite Index">
+      <a class="logo-link" href="./">
         <img src="assets/icon-192.png" alt="" width="40" height="40" />
         <span>
-          <span class="logo-title">OMRI <span class="version-pill">v1.0</span></span>
+          <span class="logo-title">OMRI <span class="version-pill">v1.2</span></span>
           <span class="logo-sub">Obesity–metabolic risk index</span>
         </span>
       </a>
@@ -428,12 +445,12 @@
   <main id="main" class="container">
     <section class="hero" aria-labelledby="page-title">
       <div>
-        <span class="eyebrow">Derived NHANES 2021–2023 · Validated 2017–2020</span>
+        <span class="eyebrow">Derived NHANES 2021–2023 · Temporally validated 2017–2020</span>
         <h1 id="page-title">Obesity–Metabolic Risk Composite Index</h1>
         <p class="hero-lead">
           Separates body size from fat distribution: three age- and sex-standardized allometric residuals
           (weight-for-height, waist-for-weight&nbsp;&amp;&nbsp;height, hip-for-weight&nbsp;&amp;&nbsp;height) combine into a
-          peer-relative <strong>OMRI-Anthro (0–100)</strong> score and an absolute <strong>OMRI-Clinical (%)</strong> risk.
+          peer-relative <strong>OMRI-Anthro (0–100)</strong> score and an <strong>OMRI-Clinical (%)</strong> probability of current metabolic-trait clustering.
         </p>
         <div class="tag-row">
           <span class="tag">
@@ -464,7 +481,7 @@
     <div class="layout" id="calculator">
       <section class="card card-sticky" aria-labelledby="input-heading">
         <div class="card-head">
-          <h2 id="input-heading"><span class="card-step" aria-hidden="true">1</span>Patient measurements</h2>
+          <h2 id="input-heading"><span class="card-step" aria-hidden="true">1</span>Measurements</h2>
           <button type="button" class="btn btn-ghost" id="reset-btn" title="Reset to defaults">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
             Reset
@@ -481,9 +498,9 @@
         <form id="omri-form" novalidate>
           <div class="form-grid">
             <div class="field">
-              <label for="age">Age</label>
+              <label for="age">Age <span class="range-hint">(18–120 yr)</span></label>
               <div class="input-wrap">
-                <input id="age" name="age" type="number" inputmode="decimal" min="18" max="110" step="1" value="45" required />
+                <input id="age" name="age" type="number" inputmode="decimal" min="18" max="120" step="any" aria-describedby="error-box" value="45" required />
                 <span class="unit">yr</span>
               </div>
             </div>
@@ -497,33 +514,33 @@
             </div>
 
             <div class="field">
-              <label for="weight">Weight</label>
+              <label for="weight">Weight <span class="range-hint">(20–350 kg)</span></label>
               <div class="input-wrap">
-                <input id="weight" name="weight" type="number" inputmode="decimal" min="25" max="300" step="0.1" value="72" required />
+                <input id="weight" name="weight" type="number" inputmode="decimal" min="20" max="350" step="any" aria-describedby="error-box" value="72" required />
                 <span class="unit">kg</span>
               </div>
             </div>
 
             <div class="field">
-              <label for="height">Height</label>
+              <label for="height">Height <span class="range-hint">(100–250 cm)</span></label>
               <div class="input-wrap">
-                <input id="height" name="height" type="number" inputmode="decimal" min="120" max="230" step="0.1" value="174" required />
+                <input id="height" name="height" type="number" inputmode="decimal" min="100" max="250" step="any" aria-describedby="error-box" value="174" required />
                 <span class="unit">cm</span>
               </div>
             </div>
 
             <div class="field">
-              <label for="waist">Waist circumference</label>
+              <label for="waist">Waist<span class="visually-hidden"> circumference</span> <span class="range-hint">(40–250 cm)</span></label>
               <div class="input-wrap">
-                <input id="waist" name="waist" type="number" inputmode="decimal" min="45" max="220" step="0.1" value="97" required />
+                <input id="waist" name="waist" type="number" inputmode="decimal" min="40" max="250" step="any" aria-describedby="error-box" value="97" required />
                 <span class="unit">cm</span>
               </div>
             </div>
 
             <div class="field">
-              <label for="hip">Hip circumference</label>
+              <label for="hip">Hip<span class="visually-hidden"> circumference</span> <span class="range-hint">(50–250 cm)</span></label>
               <div class="input-wrap">
-                <input id="hip" name="hip" type="number" inputmode="decimal" min="55" max="220" step="0.1" value="94" required />
+                <input id="hip" name="hip" type="number" inputmode="decimal" min="50" max="250" step="any" aria-describedby="error-box" value="94" required />
                 <span class="unit">cm</span>
               </div>
             </div>
@@ -533,15 +550,15 @@
             <div id="warn-box" class="msg msg-warn"></div>
           </div>
           <p class="hint">
-            Measure as in NHANES: waist just above the iliac crest at end-expiration; hip at the maximum extension of the buttocks.
-            Results update as you type.
+            Metric units only (kg, cm). Measure as in NHANES: waist just above the iliac crest at end-expiration; hip at the maximum
+            extension of the buttocks. Results update as you type; invalid entries show no score.
           </p>
         </form>
       </section>
 
-      <section class="card" aria-labelledby="output-heading">
+      <section class="card results" id="results" aria-labelledby="output-heading">
         <div class="card-head">
-          <h2 id="output-heading"><span class="card-step" aria-hidden="true">2</span>Composite risk profile</h2>
+          <h2 id="output-heading"><span class="card-step" aria-hidden="true">2</span>Results</h2>
           <div class="result-actions">
             <button type="button" class="btn btn-ghost" id="copy-btn" title="Copy a text summary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -554,9 +571,13 @@
           </div>
         </div>
 
+        <p class="notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span><strong>Research tool, not a diagnostic device.</strong> The scores compare body shape and current metabolic-trait clustering with US adults; they do not diagnose disease or predict future events.</span>
+        </p>
         <div class="scores-grid" aria-live="polite">
           <div class="score-panel">
-            <div class="score-label">OMRI-Anthro · peer-relative</div>
+            <div class="score-label">OMRI-Anthro · body-shape score</div>
             <div class="score-value-row">
               <span class="score-value"><span id="out-anthro">—</span><span class="score-unit">/100</span></span>
               <span id="out-tier" class="tier-badge tier-mod">—</span>
@@ -566,11 +587,11 @@
               <div id="gauge-anthro" class="gauge-marker" style="left: 50%"></div>
             </div>
             <div class="gauge-scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-            <p class="score-desc">Percentile-equivalent anthropometric excess vs. US adults of the same age and sex (50 = reference mean).</p>
+            <p class="score-desc">Percentile-like position against the 2021–2023 US adult reference (50 = reference mean). Weights were chosen using metabolic outcomes. The 25/50/75 bands are reference quarters, not clinical cut-offs.</p>
           </div>
 
           <div class="score-panel">
-            <div class="score-label">OMRI-Clinical · absolute risk</div>
+            <div class="score-label">OMRI-Clinical · current probability</div>
             <div class="score-value-row">
               <span class="score-value"><span id="out-clinical">—</span><span class="score-unit">%</span></span>
             </div>
@@ -578,7 +599,7 @@
               <div class="gauge-track"><div id="gauge-clinical" class="gauge-fill" style="width: 50%"></div></div>
             </div>
             <div class="gauge-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
-            <p class="score-desc">Predicted probability of ≥2 non-waist metabolic-syndrome traits (BP, glucose, triglycerides, HDL), from age, sex and Z-OMRI.</p>
+            <p class="score-desc">Estimated probability that ≥2 non-waist metabolic-syndrome traits (BP, glucose, triglycerides, HDL) are present <em>now</em>, from age, sex and Z-OMRI. Not a forecast of diabetes, heart disease or death.</p>
           </div>
         </div>
 
@@ -629,9 +650,9 @@
           How to read it
         </h3>
         <ul>
-          <li><strong>OMRI-Anthro</strong> ranks body shape against same-age, same-sex US adults; 50 is average, 75 is the top quarter.</li>
-          <li><strong>OMRI-Clinical</strong> is an absolute probability that also rises with age, so two people with the same shape score can differ.</li>
-          <li>A positive <strong>hip</strong> residual is protective: it lowers the composite.</li>
+          <li><strong>OMRI-Anthro</strong> is an outcome-informed shape score. It uses body measurements only, weighted by how they related to metabolic traits. It is expressed as a percentile-like position among US adults after age and sex standardization: 50 is average, and 75 or more is the top quarter of the reference population. The quarter bands are descriptive, not diagnostic thresholds.</li>
+          <li><strong>OMRI-Clinical</strong> is a population-level probability of <em>current</em> trait clustering (cross-sectional, US adults). It rises with age, so two people with the same shape score can differ. Treat it as approximate (± a few percentage points), not as a personal forecast.</li>
+          <li>A larger <strong>hip</strong> residual lowers the composite, because it was associated with better metabolic traits. That is a cross-sectional association, not proof that hip size protects.</li>
         </ul>
       </article>
       <article class="card info-card">
@@ -652,9 +673,10 @@
           Scope &amp; limits
         </h3>
         <ul>
-          <li>Non-pregnant US adults aged 18–80; ages above 80 are scored as 80 (NHANES top-code).</li>
+          <li>Non-pregnant US adults aged 18–80. NHANES records everyone aged 80 or over as 80, so ages above 80 are scored as 80, and results for the oldest adults are the least certain.</li>
           <li>Cross-sectional: estimates current trait clustering, not future events.</li>
-          <li>Not validated outside the US population or in children.</li>
+          <li>Validated only in an earlier cycle of the same US survey (temporal validation), not in an independent population, not outside the US, and not in children.</li>
+          <li>OMRI-Clinical ranks people well (AUC 0.81 in 2017–2020), but its percentages were on average 3 points too low there (observed/expected 1.07). The gap was largest under age 40 (observed/expected 1.17). The BMI, WHtR and age/sex-only models were off by a similar amount.</li>
         </ul>
       </article>
     </section>
@@ -664,7 +686,7 @@
     <div class="container">
       <p>
         Research tool only — not a standalone diagnostic device. Derived from non-pregnant adults aged 18–80 in NHANES Aug 2021–Aug 2023
-        (n = 5,898) and externally validated in NHANES 2017–March 2020 (n = 8,338). Interpret alongside clinical judgement.
+        (n = 5,898) and temporally validated in an earlier NHANES cycle, 2017–March 2020 (n = 8,338). Not yet validated in an independent population. Interpret alongside clinical judgement.
       </p>
       <p class="src">
         <a href="https://github.com/roroleaks/OMRI" target="_blank" rel="noopener">View source, Python calculator and analysis pipeline on GitHub<span class="visually-hidden"> (opens in a new tab)</span> →</a>
@@ -699,10 +721,14 @@
       });
 
       // ---- Form state ----
+      // Strict parsing: an empty field is missing (null) and anything that is not a complete number is NaN.
+      // (parseFloat("72abc") would have accepted 72.) type="number" fields report "" for non-numeric text.
+      const toNum = raw => { const t = String(raw ?? "").trim(); return t === "" ? null : (/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN); };
       function readForm() {
         const v = {};
-        NUMERIC.forEach(k => { v[k] = parseFloat($(k).value); });
-        v.sex = document.querySelector('input[name="sex"]:checked').value;
+        NUMERIC.forEach(k => { v[k] = toNum($(k).value); });
+        const checked = document.querySelector('input[name="sex"]:checked');
+        v.sex = checked ? checked.value : null;
         return v;
       }
       function writeForm(p) {
@@ -723,25 +749,68 @@
       function loadFromUrl() {
         const q = new URLSearchParams(location.search);
         if (!q.has("age")) return;
+        const sex = (q.get("sex") || "").trim().toLowerCase();
+        if (!["m", "f", "male", "female"].includes(sex)) return; // unrecognized sex: keep the defaults
         const p = {
-          age: q.get("age"), sex: /^f/i.test(q.get("sex") || "") ? "1" : "0",
+          age: q.get("age"), sex: sex.startsWith("f") ? "1" : "0",
           weight: q.get("wt"), height: q.get("ht"), waist: q.get("wc"), hip: q.get("hc")
         };
-        if (NUMERIC.every(k => p[k] !== null && isFinite(parseFloat(p[k])))) writeForm(p);
+        // Invalid values are still written so the form shows the error instead of silently using defaults.
+        if (NUMERIC.every(k => p[k] !== null)) writeForm(p);
       }
 
-      // ---- Plausibility checks (soft warnings; the score is still shown) ----
-      function warnings(v, r) {
-        const out = [];
-        if (v.age > 80) out.push("Age above 80 is scored as 80 (NHANES top-code).");
-        if (r.bmi < 15 || r.bmi > 70) out.push(`BMI ${r.bmi.toFixed(1)} is outside the typical NHANES range — check weight and height.`);
-        if (r.whtr < 0.33 || r.whtr > 1.0) out.push("Waist-to-height ratio is unusual — check the waist entry.");
-        if (r.whr < 0.6 || r.whr > 1.3) out.push("Waist-to-hip ratio is unusual — check waist and hip were not swapped.");
-        if ([r.zW, r.zWC, r.zHC].some(z => Math.abs(z) > 4)) out.push("A component is beyond ±4 SD — extrapolated far from the NHANES reference.");
-        return out;
+      // ---- Messages. Codes come from the engine (shared with omri_calculator.py). ----
+      const FIELD = { age: ["age", "Age", "years"], weight_kg: ["weight", "Weight", "kg"], height_cm: ["height", "Height", "cm"],
+        waist_cm: ["waist", "Waist circumference", "cm"], hip_cm: ["hip", "Hip circumference", "cm"], sex: ["sex", "Sex", ""] };
+      const RANGE = OMRI.LIMITS.DERIVATION_RANGE, HARD = OMRI.LIMITS.HARD_LIMITS;
+      function errorText(e) {
+        const f = FIELD[e.field];
+        const ratio = { BMI: ["BMI", "weight and height (kg, cm)"], WHtR: ["Waist-to-height ratio", "waist and height (cm)"],
+          WHR: ["Waist-to-hip ratio", "waist and hip (cm) and that they were not swapped"] };
+        switch (true) {
+          case e.code === "missing": return `Enter ${f[1].toLowerCase()}.`;
+          case e.code === "not_a_number" || e.code === "not_finite": return `${f[1]} must be a number.`;
+          case e.code === "not_positive": return `${f[1]} must be greater than zero.`;
+          case e.code === "age_below_18": return "OMRI is calibrated for adults: enter an age of 18 years or older.";
+          case e.code === "age_above_120": return "Enter an age of 120 years or less.";
+          case /_out_of_range$/.test(e.code): return `${f[1]} must be between ${HARD[e.field][0]} and ${HARD[e.field][1]} ${f[2]}. Check the units.`;
+          case /_implausible$/.test(e.code): {
+            const [name, what] = ratio[e.field];
+            return `${name} is outside the physiologically possible range (${HARD[e.field][0]}–${HARD[e.field][1]}). Check ${what}.`;
+          }
+          default: return e.message;
+        }
+      }
+      function warningText(code) {
+        if (code === "age_above_80") return "Age above 80 is scored as 80: NHANES records all ages ≥ 80 as 80, so results are least certain here.";
+        if (code === "component_beyond_4sd") return "A component is beyond ±4 SD of the NHANES reference — the score is a far extrapolation.";
+        const k = code.split(":")[1];
+        const names = { weight_kg: ["Weight", "kg"], height_cm: ["Height", "cm"], waist_cm: ["Waist", "cm"], hip_cm: ["Hip", "cm"],
+          BMI: ["BMI", "kg/m²"], WHtR: ["Waist-to-height ratio", ""], WHR: ["Waist-to-hip ratio", ""] };
+        const [n, u] = names[k];
+        const extra = k === "WHR" ? " Check that waist and hip were not swapped." : "";
+        return `${n} is outside the range seen in the NHANES derivation data (${RANGE[k][0]}–${RANGE[k][1]}${u ? " " + u : ""}); the score is an extrapolation.${extra}`;
+      }
+      const OUT_IDS = ["out-anthro", "out-clinical", "out-zomri", "z-w", "z-wc", "z-hc", "exp-w", "exp-wc", "exp-hc",
+        "cmp-bmi", "cmp-whtr", "cmp-whr", "cmp-absi", "cmp-hi"];
+      function clearResults() {
+        // Never leave an earlier score on screen next to invalid inputs.
+        OUT_IDS.forEach(id => { $(id).textContent = "—"; });
+        ["z-w", "z-wc", "z-hc"].forEach(id => { $(id).className = "res-z"; $(id + "-dir").textContent = ""; });
+        ["bar-w", "bar-wc", "bar-hc"].forEach(id => { $(id).style.width = "0"; });
+        const tier = $("out-tier"); tier.className = "tier-badge"; tier.textContent = "No score";
+        $("gauge-anthro").style.display = "none";
+        $("gauge-clinical").style.width = "0";
+        $("results").classList.add("is-stale");
       }
 
       // ---- Render ----
+      // Display rounding that never contradicts a flag decided on the unrounded value (24.96 -> "24.9", not "25.0").
+      function fmtEdge(x, dp, edges) {
+        const s = x.toFixed(dp), f = Math.pow(10, dp);
+        for (const b of edges) if (x < b && parseFloat(s) >= b) return (Math.floor(x * f) / f).toFixed(dp);
+        return s;
+      }
       const fmtZ = z => (z >= 0 ? "+" : "−") + Math.abs(z).toFixed(2);
       function setZ(key, z, riskIfPositive, labels) {
         const risky = riskIfPositive ? z > 0 : z < 0;
@@ -764,28 +833,30 @@
         err.textContent = ""; warn.textContent = "";
         syncPresetState(v);
 
-        const bad = NUMERIC.filter(k => !(isFinite(v[k]) && v[k] > 0));
-        if (!(v.age >= 18)) bad.includes("age") || bad.push("age");
-        if (bad.length) {
-          bad.forEach(k => $(k).setAttribute("aria-invalid", "true"));
-          err.textContent = bad.includes("age") && isFinite(v.age) && v.age > 0
-            ? "OMRI is calibrated for adults: enter an age of 18 years or older."
-            : "Enter a positive number for every measurement.";
-          last = null;
-          return;
-        }
-
         let r;
         try {
-          r = OMRI.compute({ age: v.age, female: v.sex === "1" ? 1 : 0, weightKg: v.weight, heightCm: v.height, waistCm: v.waist, hipCm: v.hip });
-        } catch (e) { err.textContent = e.message; last = null; return; }
+          r = OMRI.compute({ age: v.age, female: v.sex === "1" ? 1 : v.sex === "0" ? 0 : v.sex,
+            weightKg: v.weight, heightCm: v.height, waistCm: v.waist, hipCm: v.hip });
+        } catch (e) {
+          const fields = e.fields || (e.field && FIELD[e.field] ? [FIELD[e.field][0]] : []);
+          fields.filter(k => NUMERIC.includes(k)).forEach(k => $(k).setAttribute("aria-invalid", "true"));
+          err.textContent = e.code ? errorText(e) : "Check the entries: " + e.message;
+          last = null;
+          clearResults();
+          return;
+        }
         last = { v, r };
+        $("results").classList.remove("is-stale");
+        $("gauge-anthro").style.display = "";
         syncUrl(v);
 
-        const w = warnings(v, r);
-        warn.textContent = w.join(" ");
+        if (r.warnings.length) {
+          const ul = document.createElement("ul");
+          r.warnings.forEach(c => { const li = document.createElement("li"); li.textContent = warningText(c); ul.appendChild(li); });
+          warn.appendChild(ul);
+        }
 
-        $("out-anthro").textContent = r.anthro.toFixed(1);
+        $("out-anthro").textContent = OMRI.formatAnthro(r.anthro);
         $("out-clinical").textContent = r.clinical.toFixed(1);
         $("gauge-anthro").style.left = Math.min(100, Math.max(0, r.anthro)).toFixed(1) + "%";
         $("gauge-clinical").style.width = Math.min(100, Math.max(0, r.clinical)).toFixed(1) + "%";
@@ -796,16 +867,16 @@
 
         setZ("w", r.zW, true, ["higher mass", "lower mass"]);
         setZ("wc", r.zWC, true, ["central excess", "slimmer waist"]);
-        setZ("hc", r.zHC, false, ["fuller hip (protective)", "narrower hip"]);
+        setZ("hc", r.zHC, false, ["fuller hip (lower composite)", "narrower hip"]);
 
         $("exp-w").textContent = `Measured ${v.weight.toFixed(1)} kg · expected for height, age & sex ${r.expectedWeightKg.toFixed(1)} kg`;
         $("exp-wc").textContent = `Measured ${v.waist.toFixed(1)} cm · expected for weight & height ${r.expectedWaistCm.toFixed(1)} cm`;
         $("exp-hc").textContent = `Measured ${v.hip.toFixed(1)} cm · expected for weight & height ${r.expectedHipCm.toFixed(1)} cm`;
 
         const female = v.sex === "1";
-        $("cmp-bmi").innerHTML = r.bmi.toFixed(1) + (r.bmi >= 30 ? '<span class="flag">≥30</span>' : r.bmi >= 25 ? '<span class="flag">≥25</span>' : "");
-        $("cmp-whtr").innerHTML = r.whtr.toFixed(3) + (r.whtr >= 0.5 ? '<span class="flag">≥0.50</span>' : "");
-        $("cmp-whr").innerHTML = r.whr.toFixed(3) + (r.whr >= (female ? 0.85 : 0.90) ? `<span class="flag">≥${female ? "0.85" : "0.90"}</span>` : "");
+        $("cmp-bmi").innerHTML = fmtEdge(r.bmi, 1, [25, 30]) + (r.bmi >= 30 ? '<span class="flag">≥30</span>' : r.bmi >= 25 ? '<span class="flag">≥25</span>' : "");
+        $("cmp-whtr").innerHTML = fmtEdge(r.whtr, 3, [0.5]) + (r.whtr >= 0.5 ? '<span class="flag">≥0.50</span>' : "");
+        $("cmp-whr").innerHTML = fmtEdge(r.whr, 3, [0.85, 0.9]) + (r.whr >= (female ? 0.85 : 0.90) ? `<span class="flag">≥${female ? "0.85" : "0.90"}</span>` : "");
         $("cmp-absi").textContent = r.absi.toFixed(4);
         $("cmp-hi").textContent = r.hipIndex.toFixed(1);
       }
@@ -821,11 +892,12 @@
         const { v, r } = last;
         return [
           `OMRI — ${v.sex === "1" ? "female" : "male"}, ${v.age} y, ${v.weight} kg, ${v.height} cm, waist ${v.waist} cm, hip ${v.hip} cm`,
-          `OMRI-Anthro: ${r.anthro.toFixed(1)}/100 (${r.tier.label}) · Z-OMRI ${fmtZ(r.zOmri)}`,
-          `OMRI-Clinical: ${r.clinical.toFixed(1)}% probability of ≥2 non-waist MetS traits`,
+          `OMRI-Anthro: ${OMRI.formatAnthro(r.anthro)}/100 (${r.tier.label}) · Z-OMRI ${fmtZ(r.zOmri)}`,
+          `OMRI-Clinical: ${r.clinical.toFixed(1)}% probability of ≥2 non-waist MetS traits present now (cross-sectional; not a forecast)`,
           `Components (SD): weight ${fmtZ(r.zW)}, waist ${fmtZ(r.zWC)}, hip ${fmtZ(r.zHC)}`,
           `BMI ${r.bmi.toFixed(1)} · WHtR ${r.whtr.toFixed(3)} · WHR ${r.whr.toFixed(3)} · ABSI ${r.absi.toFixed(4)} · HI ${r.hipIndex.toFixed(1)}`,
-          `Research tool — ${location.origin}${location.pathname}`
+          ...(r.warnings.length ? [`Notes: ${r.warnings.map(warningText).join(" ")}`] : []),
+          `Research tool, not a diagnostic device — ${location.origin}${location.pathname}`
         ].join("\n");
       }
       $("copy-btn").addEventListener("click", async () => {

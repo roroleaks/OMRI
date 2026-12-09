@@ -1,0 +1,19 @@
+# Exact environment of the Part 8 clean-room reproduction (Python 3.13.18, fresh venv,
+# installed from requirements-analysis.txt). Use for a bit-for-bit re-run:
+#   pip install -r requirements-analysis.lock.txt
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+narwhals==2.31.0
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+patsy==1.0.3
+pillow==13.0.0
+pyparsing==3.3.3
+pyreadstat==1.3.8
+python-dateutil==4.0.0
+scipy==1.18.1
+tzdata==2026.6

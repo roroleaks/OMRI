@@ -1,0 +1,34 @@
+## Python syntax (ast.parse)
+ok  download_nhanes.py
+ok  nhanes_2021_2023_feasibility_audit.py
+ok  omri_calculator.py
+ok  omri_cv.py
+ok  phase2_survey_allometric_analysis.py
+ok  phase3_clinical_and_composite.py
+ok  tests/test_calculator_reference.py
+ok  tests/test_cv.py
+ok  tests/test_frozen_validation.py
+ok  tests/test_nested_cv.py
+ok  tests/test_omri.py
+ok  tests/test_survey_design.py
+ok  audit/compare_outputs.py
+ok  audit/make_calculator_reference_cases.py
+ok  audit/make_reference_fixture.py
+ok  audit/omri_audit_validation.py
+ok  audit/part6_data_quality.py
+ok  audit/part8_verify_spec.py
+
+## pyflakes
+no findings
+
+## JavaScript syntax (node --check)
+ok  assets/omri.js
+ok  index.html inline <script> #1 (10 lines)
+ok  index.html inline <script> #2 (218 lines)
+
+## JSON
+ok  omri_frozen_spec.json
+ok  tests/fixtures/calculator_reference_cases.json
+ok  tests/fixtures/pipeline_reference_profiles.json
+ok  vercel.json
+ok  site.webmanifest

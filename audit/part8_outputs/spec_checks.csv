@@ -1,0 +1,30 @@
+check,result,detail
+all numeric values finite,pass,224 numbers; non-finite: []
+"allometry age basis: 5 knots, strictly increasing, 18 to 80",pass,"[18.0, 33.5, 49.0, 64.5, 80.0]"
+allometry age basis: 4 segments tile the knots,pass,"[(18.0, 33.5), (33.5, 49.0), (49.0, 64.5), (64.5, 80.0)]"
+allometry age basis: coefficient arrays are 4 powers x 4 columns,pass,
+allometry age basis: continuous value (C0) at inner knots,pass,max relative gap 7.59e-14
+allometry age basis: continuous slope (C1) at inner knots,pass,max relative gap 1.15e-14
+allometry age basis: continuous curvature (C2) at inner knots,pass,max relative gap 1.02e-15
+allometry age basis: natural spline (zero curvature at 18 and 80),pass,max |f''| 2.91e-16
+"clinical age basis: 5 knots, strictly increasing, 18 to 80",pass,"[18.0, 33.5, 49.0, 64.5, 80.0]"
+clinical age basis: 4 segments tile the knots,pass,"[(18.0, 33.5), (33.5, 49.0), (49.0, 64.5), (64.5, 80.0)]"
+clinical age basis: coefficient arrays are 4 powers x 4 columns,pass,
+clinical age basis: continuous value (C0) at inner knots,pass,max relative gap 7.77e-16
+clinical age basis: continuous slope (C1) at inner knots,pass,max relative gap 4.04e-16
+clinical age basis: continuous curvature (C2) at inner knots,pass,max relative gap 1.09e-16
+clinical age basis: natural spline (zero curvature at 18 and 80),pass,max |f''| 5.28e-17
+the two age bases share knots but differ (D1),pass,
+eq_ln_W: exactly the expected terms,pass,missing []; extra []
+eq_ln_WC: exactly the expected terms,pass,missing []; extra []
+eq_ln_HC: exactly the expected terms,pass,missing []; extra []
+omri_clinical_logit: exactly the expected terms,pass,missing []; extra []
+standardization: eps_W mean ~ 0 and SD > 0,pass,"mean 2.03e-11, sd 0.22478"
+standardization: eps_WC_W mean ~ 0 and SD > 0,pass,"mean 1.14e-11, sd 0.05153"
+standardization: eps_HC_W mean ~ 0 and SD > 0,pass,"mean -1.20e-11, sd 0.03644"
+composite weights: unit length,pass,|w| = 1.000000000000000
+"composite weights: rounded values (0.850, 0.440, -0.290)",pass,
+"composite calibration: raw mean ~ 0, SD > 0",pass,"mu -1.27e-16, sd 1.002439"
+Python calculator: allometry spline segments equal the JSON,pass,
+Python calculator: clinical spline segments equal the JSON,pass,
+Python calculator: knots equal the JSON,pass,

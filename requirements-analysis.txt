@@ -1,0 +1,8 @@
+# Analysis pipeline (phases 1-3, audit). The calculators themselves need only the standard library.
+# Versions used for the 2026-12 audit re-run (see audit/environment.txt).
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+patsy==1.0.3
+pyreadstat==1.3.8
+matplotlib==3.11.2  # calibration plots only

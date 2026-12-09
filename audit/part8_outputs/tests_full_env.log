@@ -1,0 +1,63 @@
+test_band_edges_agree (test_calculator_reference.TestBrowserEngine.test_band_edges_agree)
+Probe waist values that put OMRI-Anthro next to 25/50/75 and check both engines band them alike. ... ok
+test_erf_matches_python (test_calculator_reference.TestBrowserEngine.test_erf_matches_python) ... ok
+test_format_anthro (test_calculator_reference.TestBrowserEngine.test_format_anthro) ... ok
+test_js_against_pipeline (test_calculator_reference.TestBrowserEngine.test_js_against_pipeline) ... ok
+test_js_constants_equal_spec_and_python (test_calculator_reference.TestBrowserEngine.test_js_constants_equal_spec_and_python) ... ok
+test_js_equals_python (test_calculator_reference.TestBrowserEngine.test_js_equals_python) ... ok
+test_js_invalid (test_calculator_reference.TestBrowserEngine.test_js_invalid) ... ok
+test_coverage (test_calculator_reference.TestFixture.test_coverage) ... ok
+test_age_above_80_equals_80 (test_calculator_reference.TestPythonAgainstPipeline.test_age_above_80_equals_80) ... ok
+test_all_valid_cases (test_calculator_reference.TestPythonAgainstPipeline.test_all_valid_cases) ... ok
+test_residual_composite_and_probability_chain (test_calculator_reference.TestPythonAgainstPipeline.test_residual_composite_and_probability_chain)
+Recompute the chain from the stored residual z-scores: guards the composite and clinical steps. ... ok
+test_tier_follows_unrounded_score (test_calculator_reference.TestPythonAgainstPipeline.test_tier_follows_unrounded_score) ... ok
+test_warnings (test_calculator_reference.TestPythonAgainstPipeline.test_warnings) ... ok
+test_cli_refuses_invalid_input (test_calculator_reference.TestPythonInvalid.test_cli_refuses_invalid_input) ... ok
+test_every_invalid_case_is_refused_with_its_code (test_calculator_reference.TestPythonInvalid.test_every_invalid_case_is_refused_with_its_code) ... ok
+test_input_error_is_a_value_error (test_calculator_reference.TestPythonInvalid.test_input_error_is_a_value_error) ... ok
+test_frozen_blocks_unchanged (test_calculator_reference.TestRegressionFrozenParameters.test_frozen_blocks_unchanged) ... ok
+test_snapshot_constants (test_calculator_reference.TestRegressionFrozenParameters.test_snapshot_constants) ... ok
+test_html_limits_match_engine (test_calculator_reference.TestWebForm.test_html_limits_match_engine) ... ok
+test_balanced_in_psus (test_cv.TestPsuGroupedFolds.test_balanced_in_psus) ... ok
+test_check_detects_row_level_split (test_cv.TestPsuGroupedFolds.test_check_detects_row_level_split)
+The pre-audit Stage 1 split rows of every PSU across folds; that must be rejected. ... ok
+test_deterministic_and_seed_sensitive (test_cv.TestPsuGroupedFolds.test_deterministic_and_seed_sensitive) ... ok
+test_every_stratum_keeps_a_training_psu (test_cv.TestPsuGroupedFolds.test_every_stratum_keeps_a_training_psu) ... ok
+test_nhanes_2021_layout (test_cv.TestPsuGroupedFolds.test_nhanes_2021_layout) ... ok
+test_no_psu_in_both_train_and_test (test_cv.TestPsuGroupedFolds.test_no_psu_in_both_train_and_test) ... ok
+test_psus_of_a_stratum_go_to_distinct_folds (test_cv.TestPsuGroupedFolds.test_psus_of_a_stratum_go_to_distinct_folds) ... ok
+test_rejects_degenerate_inputs (test_cv.TestPsuGroupedFolds.test_rejects_degenerate_inputs) ... ok
+test_training_weight_factors (test_cv.TestPsuGroupedFolds.test_training_weight_factors) ... ok
+test_frozen_models_ignore_validation_outcomes (test_frozen_validation.TestFrozenTemporalValidation.test_frozen_models_ignore_validation_outcomes) ... ok
+test_no_model_is_fitted_on_validation_rows (test_frozen_validation.TestFrozenTemporalValidation.test_no_model_is_fitted_on_validation_rows) ... ok
+test_rao_wu_rescaling (test_frozen_validation.TestFrozenTemporalValidation.test_rao_wu_rescaling) ... ok
+test_recalibration_is_a_separate_proposal (test_frozen_validation.TestFrozenTemporalValidation.test_recalibration_is_a_separate_proposal)
+Part 4: the recalibration proposal is written separately; the frozen spec and calculators are untouched. ... ok
+test_every_row_predicted_once (test_nested_cv.TestNestedCVNoLeakage.test_every_row_predicted_once) ... ok
+test_folds_are_psu_grouped (test_nested_cv.TestNestedCVNoLeakage.test_folds_are_psu_grouped) ... ok
+test_test_fold_outcomes_do_not_change_its_predictions (test_nested_cv.TestNestedCVNoLeakage.test_test_fold_outcomes_do_not_change_its_predictions) ... ok
+test_training_fold_parameters_differ_from_full_sample (test_nested_cv.TestNestedCVNoLeakage.test_training_fold_parameters_differ_from_full_sample)
+Each fold re-estimates the weights; they must not be copies of the full-sample vector. ... ok
+test_js_matches_pipeline (test_omri.TestBrowserParity.test_js_matches_pipeline) ... ok
+test_js_matches_python (test_omri.TestBrowserParity.test_js_matches_python) ... ok
+test_age_top_coded_at_80 (test_omri.TestCalculator.test_age_top_coded_at_80) ... ok
+test_invalid_inputs (test_omri.TestCalculator.test_invalid_inputs) ... ok
+test_monotone_in_waist (test_omri.TestCalculator.test_monotone_in_waist) ... ok
+test_reference_case (test_omri.TestCalculator.test_reference_case) ... ok
+test_sex_codes_equivalent (test_omri.TestCalculator.test_sex_codes_equivalent) ... ok
+test_clinical_spline_segments (test_omri.TestFrozenSpec.test_clinical_spline_segments) ... ok
+test_equations (test_omri.TestFrozenSpec.test_equations) ... ok
+test_knots_and_segments (test_omri.TestFrozenSpec.test_knots_and_segments) ... ok
+test_standardization_and_weights (test_omri.TestFrozenSpec.test_standardization_and_weights) ... ok
+test_python_matches_pipeline (test_omri.TestPipelineReference.test_python_matches_pipeline) ... ok
+test_continuity_at_knots (test_omri.TestSpline.test_continuity_at_knots) ... ok
+test_boot_wald_p_uses_t_design_df (test_survey_design.TestSurveyDesign.test_boot_wald_p_uses_t_design_df) ... ok
+test_design_df (test_survey_design.TestSurveyDesign.test_design_df) ... ok
+test_rao_wu_matches_taylor_for_a_total_with_two_psus (test_survey_design.TestSurveyDesign.test_rao_wu_matches_taylor_for_a_total_with_two_psus) ... ok
+test_read_xpt_refuses_sas_zero_artefacts (test_survey_design.TestSurveyDesign.test_read_xpt_refuses_sas_zero_artefacts) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 11.091s
+
+OK

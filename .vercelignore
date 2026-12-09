@@ -1,3 +1,6 @@
 tests/
 *.zip
 __pycache__/
+audit/
+requirements-analysis*.txt
+download_nhanes.py

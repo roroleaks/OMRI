@@ -1,0 +1,2 @@
+endpoint,approach,model,observed,mean_predicted,O_E_ratio,calibration_in_the_large,calibration_slope
+Non-Waist MetS (>=2 of 4),"C. Fully nested, PSU-grouped OOF",AgeSex+OMRI (OMRI-Clinical analogue),0.4770237977997047,0.4768624027695352,1.0003384519920886,0.0009460416355734747,0.9705953608479698

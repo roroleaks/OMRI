@@ -7,6 +7,7 @@ from pathlib import Path
 import urllib.request
 import pandas as pd
 import numpy as np
+import pyreadstat
 
 BASE = 'https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/'
 OUT = Path('NHANES_2021_2023_feasibility')
@@ -22,7 +23,10 @@ def read_xpt(filename):
         req = urllib.request.Request(BASE + filename, headers={'User-Agent':'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=120) as response:
             path.write_bytes(response.read())
-    df = pd.read_sas(path, format='xport', encoding='utf-8')
+    # pyreadstat preserves exact SAS zeros. pandas.read_sas decodes some zero weights as
+    # 5.397605346934028e-79, which made 216 zero-weight fasting records count as eligible
+    # (audit defect D4: 2,962 instead of 2,746 HOMA-eligible participants).
+    df, _ = pyreadstat.read_xport(str(path), encoding='latin1')
     if 'SEQN' not in df.columns or df.SEQN.duplicated().any():
         raise ValueError(f'Invalid or duplicate SEQN in {filename}')
     return df

@@ -2,7 +2,8 @@
 """Standalone, zero-dependency Obesity-Metabolic Risk Composite Index (OMRI) calculator.
 
 Frozen parameters derived from NHANES Aug 2021-Aug 2023 (n = 5,898 US adults >= 18 y)
-and externally validated on NHANES 2017-March 2020 (n = 8,338).
+and temporally validated in an earlier NHANES cycle, 2017-March 2020 (n = 8,338).
+Research tool, not a diagnostic device.
 
 Requires Python standard library only (no numpy, pandas, scipy, or patsy).
 """
@@ -11,7 +12,47 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import numbers
 from typing import Literal
+
+CALCULATOR_VERSION = "1.2.0"
+
+# ---------------------------------------------------------------------------
+# Input domain (audit Part 7). These are input checks, not model parameters: they never change a score,
+# they only decide whether one is produced. Mirrored exactly in assets/omri.js (enforced by tests).
+# HARD_LIMITS: physiologically possible adult values; outside them no score is returned.
+# DERIVATION_RANGE: observed min-max in the NHANES 2021-2023 derivation cohort (n = 5,898);
+#   outside it a score is returned with an "outside derivation range" warning (extrapolation).
+# ---------------------------------------------------------------------------
+AGE_CAP = 80.0  # NHANES RIDAGEYR is top-coded at 80
+HARD_LIMITS = {
+    "age": (18.0, 120.0),
+    "weight_kg": (20.0, 350.0),
+    "height_cm": (100.0, 250.0),
+    "waist_cm": (40.0, 250.0),
+    "hip_cm": (50.0, 250.0),
+    "BMI": (10.0, 100.0),
+    "WHtR": (0.25, 1.5),
+    "WHR": (0.5, 2.0),
+}
+DERIVATION_RANGE = {
+    "weight_kg": (27.9, 248.2),
+    "height_cm": (133.0, 200.7),
+    "waist_cm": (59.6, 187.0),
+    "hip_cm": (74.5, 187.1),
+    "BMI": (11.1, 70.0),
+    "WHtR": (0.366, 1.055),
+    "WHR": (0.667, 1.212),
+}
+COMPONENT_Z_WARN = 4.0  # |z| of a residual component beyond which the profile is far from the reference
+
+
+class OMRIInputError(ValueError):
+    """Invalid input: no score is produced. `code` is shared with the browser engine (assets/omri.js)."""
+
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
 
 KNOTS = (18.0, 33.5, 49.0, 64.5, 80.0)
 
@@ -105,14 +146,62 @@ OMRI_CLINICAL_LOGIT = (
 )
 
 
-def _eval_age_spline(age: float) -> tuple[float, float, float, float]:
-    """Evaluate centered 4-df natural cubic spline basis for age."""
+# Age basis on which the OMRI-Clinical logit was estimated (fasting subsample). Same knots as
+# SPLINE_SEGMENTS but a different patsy centring constraint: the two must not be interchanged.
+# Before the 2026-12 audit the clinical logit was evaluated on SPLINE_SEGMENTS, which shifted
+# OMRI-Clinical by up to 3.8 percentage points from the fitted model (audit defect D1).
+CLINICAL_SPLINE_SEGMENTS = (
+    (
+        18.0,
+        33.5,
+        (
+            (-0.4268945619836838, -0.4045142933352057, -0.7554105363835729, -0.2497574535981592),
+            (0.12443650612147633, -0.007987726966691018, 0.043630339404162326, 0.01098777343179476),
+            (-3.7190162577261285e-18, 9.485430942336219e-18, 2.6390274421106115e-17, 5.4873464450135835e-18),
+            (-0.00017750152256253832, 0.00010138470354930478, -5.4361152867109924e-05, -3.665138429336873e-06),
+        ),
+    ),
+    (
+        33.5,
+        49.0,
+        (
+            (0.8408778005666266, -0.15078009838924733, -0.2815744137520595, -0.093095482773886),
+            (-0.003497716265472869, 0.06508529811647056, 0.0044495384751937, 0.008346124908850434),
+            (-0.008253820799158075, 0.0047143887150427, -0.0025277936083205554, -0.00017042893696415234),
+            (0.0002807659092092731, -0.0003044004563726802, 0.00014852709034489736, -2.243329414739687e-05),
+        ),
+    ),
+    (
+        49.0,
+        64.5,
+        (
+            (-0.15078009838924752, 0.8571246617302409, -0.26681266322746605, -0.08821488203547935),
+            (-0.057004131976789676, -0.008165280647814561, 0.03313883698334125, -0.013105968893774592),
+            (0.004801793979073097, -0.009440232506286964, 0.004378716092717198, -0.0012135771148181053),
+            (-0.00010764627523611385, 0.0003412145640546102, -0.00021404729477671953, 0.00011229763368435858),
+        ),
+    ),
+    (
+        64.5,
+        80.0,
+        (
+            (-0.28157441375205955, -0.266812663227466, 0.5017404814529741, -0.1647369510876945),
+            (0.014265428498047227, -0.054882091300350454, 0.014604448147254026, 0.030211660024865503),
+            (-0.00020375781940619063, 0.006426244722252357, -0.005574483114400248, 0.004008262851504577),
+            (4.38188858938041e-06, -0.00013819881123123347, 0.00011988135729893011, -8.61992011076256e-05),
+        ),
+    ),
+)
+
+
+def _eval_age_spline(age: float, segments=SPLINE_SEGMENTS) -> tuple[float, float, float, float]:
+    """Evaluate a centered 4-df natural cubic spline basis for age (piecewise-cubic form)."""
     if age <= KNOTS[0]:
-        a, _, c = SPLINE_SEGMENTS[0]
+        a, _, c = segments[0]
         dx = age - a
         return tuple(c[0][j] + c[1][j] * dx for j in range(4))  # type: ignore[return-value]
     if age >= KNOTS[-1]:
-        a, b, c = SPLINE_SEGMENTS[-1]
+        a, b, c = segments[-1]
         dx_end = b - a
         dx_ext = age - b
         out = []
@@ -121,7 +210,7 @@ def _eval_age_spline(age: float) -> tuple[float, float, float, float]:
             slope_end = c[1][j] + 2.0 * c[2][j] * dx_end + 3.0 * c[3][j] * dx_end**2
             out.append(val_end + slope_end * dx_ext)
         return tuple(out)  # type: ignore[return-value]
-    for a, b, c in SPLINE_SEGMENTS:
+    for a, b, c in segments:
         if a <= age <= b:
             dx = age - a
             return tuple(
@@ -170,15 +259,37 @@ def compute_omri(
 
     Sex accepts "M"/"F"/"male"/"female" or NHANES RIAGENDR codes 1 (male) / 2 (female).
 
-    NHANES RIDAGEYR is top-coded at 80, so ages above 80 are evaluated at 80.
-    """
-    if not all(math.isfinite(float(x)) for x in (age, weight_kg, height_cm, waist_cm, hip_cm)):
-        raise ValueError("All inputs must be finite numbers.")
-    if age < 18:
-        raise ValueError("OMRI is calibrated for adults aged >= 18 years.")
-    if min(weight_kg, height_cm, waist_cm, hip_cm) <= 0:
-        raise ValueError("All anthropometric measurements must be positive.")
+    NHANES RIDAGEYR is top-coded at 80 (everyone aged >= 80 is recorded as 80), so the age terms at 80
+    describe the pooled 80+ group and ages above 80 are evaluated at 80.
 
+    Invalid input raises OMRIInputError (a ValueError) and produces no score: missing or non-numeric
+    values, booleans, non-finite numbers, unrecognized sex, ages < 18 or > 120, and measurements or
+    measurement combinations (BMI, WHtR, WHR) outside HARD_LIMITS. Valid but unusual input returns a
+    score plus warning codes in result["warnings"].
+    """
+    values = {"age": age, "weight_kg": weight_kg, "height_cm": height_cm, "waist_cm": waist_cm, "hip_cm": hip_cm}
+    for name, x in values.items():
+        if x is None or (isinstance(x, str) and not x.strip()):
+            raise OMRIInputError("missing", f"{name} is missing.")
+        if isinstance(x, bool) or not isinstance(x, numbers.Real):
+            raise OMRIInputError("not_a_number", f"{name} must be a number, got {x!r}.")
+        if not math.isfinite(float(x)):
+            raise OMRIInputError("not_finite", f"{name} must be a finite number.")
+    age, weight_kg, height_cm, waist_cm, hip_cm = (float(values[k]) for k in values)
+    for name in ("weight_kg", "height_cm", "waist_cm", "hip_cm"):
+        if values[name] <= 0:
+            raise OMRIInputError("not_positive", f"{name} must be greater than zero.")
+    if age < HARD_LIMITS["age"][0]:
+        raise OMRIInputError("age_below_18", "OMRI is calibrated for adults aged 18 years or older.")
+    if age > HARD_LIMITS["age"][1]:
+        raise OMRIInputError("age_above_120", "Age above 120 years is not plausible.")
+    for name in ("weight_kg", "height_cm", "waist_cm", "hip_cm"):
+        lo, hi = HARD_LIMITS[name]
+        if not lo <= float(values[name]) <= hi:
+            raise OMRIInputError(f"{name}_out_of_range", f"{name} must be between {lo:g} and {hi:g}.")
+
+    if sex is None or (isinstance(sex, str) and not sex.strip()):
+        raise OMRIInputError("missing", "sex is missing.")
     if isinstance(sex, str):
         s_norm = sex.strip().lower()
         if s_norm in ("f", "female", "2"):
@@ -186,13 +297,20 @@ def compute_omri(
         elif s_norm in ("m", "male", "1"):
             female = 0.0
         else:
-            raise ValueError(f"Unrecognized sex: {sex}")
+            raise OMRIInputError("sex_unrecognized", f"Unrecognized sex: {sex}")
     elif not isinstance(sex, bool) and sex in (1, 2):
         female = 1.0 if sex == 2 else 0.0
     else:
-        raise ValueError(f"Unrecognized sex code: {sex}")
+        raise OMRIInputError("sex_unrecognized", f"Unrecognized sex code: {sex}")
 
-    age_eval = min(float(age), 80.0)  # NHANES RIDAGEYR is top-coded at 80
+    ratios = {"BMI": weight_kg / (height_cm / 100.0) ** 2, "WHtR": waist_cm / height_cm, "WHR": waist_cm / hip_cm}
+    for name, val in ratios.items():
+        lo, hi = HARD_LIMITS[name]
+        if not lo <= val <= hi:
+            raise OMRIInputError(f"{name}_implausible",
+                                 f"{name} {val:.3g} is implausible (allowed {lo:g}-{hi:g}); check the units and entries.")
+
+    age_eval = min(age, AGE_CAP)
     sp = _eval_age_spline(age_eval)
 
     ln_w = math.log(weight_kg)
@@ -218,18 +336,32 @@ def compute_omri(
     z_omri = (raw_lin - OMRI_RAW_MU) / OMRI_RAW_SD
     omri_anthro = 100.0 * _norm_cdf(z_omri)
 
-    # 3. Composite OMRI-Clinical (predicted % probability of >=2 non-waist MetS traits)
-    eta_clin = _eval_age_sex_block(*OMRI_CLINICAL_LOGIT[:4], sp, female) + OMRI_CLINICAL_LOGIT[4] * z_omri
+    # 3. Composite OMRI-Clinical: cross-sectional probability (%) that >=2 non-waist MetS traits are
+    #    present NOW. Not a prediction of future diabetes, CVD or mortality. In temporal validation
+    #    (2017-2020) it under-predicted by ~3 points on average (O/E 1.07); see audit section 12.
+    sp_clin = _eval_age_spline(age_eval, CLINICAL_SPLINE_SEGMENTS)
+    eta_clin = _eval_age_sex_block(*OMRI_CLINICAL_LOGIT[:4], sp_clin, female) + OMRI_CLINICAL_LOGIT[4] * z_omri
     omri_clinical = 100.0 * _sigmoid(eta_clin)
 
+    # Reference-population quarter bands of a percentile-like score; descriptive, NOT clinical thresholds.
     if omri_anthro < 25.0:
-        tier = "Low (<25)"
+        tier = "Lowest quarter (<25)"
     elif omri_anthro < 50.0:
-        tier = "Moderate (25-50)"
+        tier = "Second quarter (25-50)"
     elif omri_anthro < 75.0:
-        tier = "Elevated (50-75)"
+        tier = "Third quarter (50-75)"
     else:
-        tier = "High (>=75)"
+        tier = "Highest quarter (>=75)"
+
+    warnings = []
+    if age > AGE_CAP:
+        warnings.append("age_above_80")
+    for name, val in {"weight_kg": weight_kg, "height_cm": height_cm, "waist_cm": waist_cm, "hip_cm": hip_cm, **ratios}.items():
+        lo, hi = DERIVATION_RANGE[name]
+        if not lo <= val <= hi:
+            warnings.append(f"outside_derivation_range:{name}")
+    if max(abs(z_eps_w), abs(z_eps_wc), abs(z_eps_hc)) > COMPONENT_Z_WARN:
+        warnings.append("component_beyond_4sd")
 
     # 4. Traditional comparators
     h_m = height_cm / 100.0
@@ -256,12 +388,15 @@ def compute_omri(
         "WHR": whr,
         "ABSI": absi,
         "Hip_Index": hi,
+        "age_evaluated": age_eval,
+        "warnings": warnings,
     }
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Compute OMRI-Anthro & OMRI-Clinical scores.")
-    p.add_argument("--age", type=float, required=True, help="Age in years (>=18)")
+    p = argparse.ArgumentParser(description="Compute OMRI-Anthro & OMRI-Clinical scores. OMRI-Clinical is the "
+                                "cross-sectional probability (%) of current non-waist MetS clustering, not a forecast.")
+    p.add_argument("--age", type=float, required=True, help="Age in years (18-120; ages above 80 are evaluated at 80)")
     p.add_argument("--sex", type=str, required=True, help="Sex: M/F (or male/female)")
     p.add_argument("--weight", type=float, required=True, help="Weight in kg")
     p.add_argument("--height", type=float, required=True, help="Height in cm")
@@ -277,7 +412,10 @@ def main() -> None:
         print(json.dumps(res, indent=2))
         return
     for k, v in res.items():
-        print(f"{k}: {v:.4f}" if isinstance(v, float) else f"{k}: {v}")
+        if k == "warnings":
+            print(f"warnings: {', '.join(v) if v else 'none'}")
+        else:
+            print(f"{k}: {v:.4f}" if isinstance(v, float) else f"{k}: {v}")
 
 
 if __name__ == "__main__":

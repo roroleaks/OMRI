@@ -4,7 +4,11 @@ Checks that:
   1. omri_calculator.py constants match omri_frozen_spec.json exactly;
   2. the spline is continuous at every interior knot;
   3. reference cases and input validation behave as documented;
-  4. the browser engine (assets/omri.js) matches the Python calculator (needs `node`).
+  4. the browser engine (assets/omri.js) matches the Python calculator (needs `node`);
+  5. both calculators reproduce the analysis pipeline on 90 hypothetical reference profiles
+     (tests/fixtures/pipeline_reference_profiles.json, built by audit/make_reference_fixture.py
+     from the patsy designs fitted on NHANES 2021-2023). This guards audit defect D1: the
+     OMRI-Clinical logit must be evaluated on its own age basis (clinical_spline).
 
 Run:  python -m unittest discover -s tests -v
 """
@@ -24,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 import omri_calculator as oc  # noqa: E402
 
 SPEC = json.loads((ROOT / "omri_frozen_spec.json").read_text())
+FIXTURE = json.loads((ROOT / "tests" / "fixtures" / "pipeline_reference_profiles.json").read_text())["profiles"]
 
 CASES = [
     # age, sex, weight, height, waist, hip
@@ -54,6 +59,15 @@ class TestFrozenSpec(unittest.TestCase):
             self.assertEqual((seg_json["a"], seg_json["b"]), (a, b))
             self.assertEqual([list(r) for r in coefs], seg_json["coefs"])
 
+    def test_clinical_spline_segments(self):
+        cs = SPEC["clinical_spline"]
+        self.assertEqual(cs["knots"], SPEC["knots"])
+        for seg_json, (a, b, coefs) in zip(cs["spline_segments"], oc.CLINICAL_SPLINE_SEGMENTS):
+            self.assertEqual((seg_json["a"], seg_json["b"]), (a, b))
+            self.assertEqual([list(r) for r in coefs], seg_json["coefs"])
+        # The two bases share knots but differ in centring; they must never be interchanged.
+        self.assertNotEqual(oc.CLINICAL_SPLINE_SEGMENTS, oc.SPLINE_SEGMENTS)
+
     def test_equations(self):
         self.assertEqual(_eq_tuple(SPEC["eq_ln_W"], ["ln_H"]), oc.EQ_LN_W)
         self.assertEqual(_eq_tuple(SPEC["eq_ln_WC"], ["ln_H", "ln_W"]), oc.EQ_LN_WC)
@@ -73,19 +87,21 @@ class TestFrozenSpec(unittest.TestCase):
 
 class TestSpline(unittest.TestCase):
     def test_continuity_at_knots(self):
-        for knot in oc.KNOTS[1:-1]:
-            lo = oc._eval_age_spline(knot - 1e-9)
-            hi = oc._eval_age_spline(knot + 1e-9)
-            for a, b in zip(lo, hi):
-                self.assertAlmostEqual(a, b, places=6)
+        for segments in (oc.SPLINE_SEGMENTS, oc.CLINICAL_SPLINE_SEGMENTS):
+            for knot in oc.KNOTS[1:-1]:
+                lo = oc._eval_age_spline(knot - 1e-9, segments)
+                hi = oc._eval_age_spline(knot + 1e-9, segments)
+                for a, b in zip(lo, hi):
+                    self.assertAlmostEqual(a, b, places=6)
 
 
 class TestCalculator(unittest.TestCase):
     def test_reference_case(self):
         r = oc.compute_omri(45, "M", 72, 174, 97, 94)
         self.assertAlmostEqual(r["OMRI_Anthro_0_100"], 47.0664, places=3)
-        self.assertAlmostEqual(r["OMRI_Clinical_0_100"], 54.7682, places=3)
-        self.assertEqual(r["OMRI_Tier"], "Moderate (25-50)")
+        # 54.7682 before the audit fix (D1); 54.1615 is the value of the fitted model
+        self.assertAlmostEqual(r["OMRI_Clinical_0_100"], 54.1615, places=3)
+        self.assertEqual(r["OMRI_Tier"], "Second quarter (25-50)")
 
     def test_sex_codes_equivalent(self):
         a = oc.compute_omri(50, "F", 70, 165, 88, 102)
@@ -95,7 +111,12 @@ class TestCalculator(unittest.TestCase):
         self.assertEqual(a, c)
 
     def test_age_top_coded_at_80(self):
-        self.assertEqual(oc.compute_omri(80, "M", 70, 170, 95, 98), oc.compute_omri(95, "M", 70, 170, 95, 98))
+        a = oc.compute_omri(80, "M", 70, 170, 95, 98)
+        b = oc.compute_omri(95, "M", 70, 170, 95, 98)
+        # Scores are identical; only the >80 caveat differs.
+        self.assertEqual(a.pop("warnings"), [])
+        self.assertEqual(b.pop("warnings"), ["age_above_80"])
+        self.assertEqual(a, b)
 
     def test_monotone_in_waist(self):
         lo = oc.compute_omri(45, "M", 80, 175, 85, 100)["OMRI_Anthro_0_100"]
@@ -112,6 +133,16 @@ class TestCalculator(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError, msg=str(args)):
                 oc.compute_omri(*args)
+
+
+class TestPipelineReference(unittest.TestCase):
+    def test_python_matches_pipeline(self):
+        self.assertEqual(len(FIXTURE), 90)
+        for p in FIXTURE:
+            r = oc.compute_omri(p["age"], p["sex"], p["weight_kg"], p["height_cm"], p["waist_cm"], p["hip_cm"])
+            self.assertAlmostEqual(r["Z_OMRI"], p["Z_OMRI"], places=9, msg=str(p))
+            self.assertAlmostEqual(r["OMRI_Anthro_0_100"], p["OMRI_Anthro_0_100"], places=7, msg=str(p))
+            self.assertAlmostEqual(r["OMRI_Clinical_0_100"], p["OMRI_Clinical_0_100"], places=7, msg=str(p))
 
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")
@@ -143,7 +174,19 @@ class TestBrowserParity(unittest.TestCase):
                 self.assertAlmostEqual(r_js[k_js], r_py[k_py], places=9, msg=f"{case} {k_js}")
             # JS uses a 1.5e-7 erf approximation; display precision is 0.1 points
             self.assertAlmostEqual(r_js["anthro"], r_py["OMRI_Anthro_0_100"], delta=1e-4, msg=str(case))
-            self.assertEqual(r_js["tier"]["key"], {"Low": "low", "Moderate": "mod", "Elevated": "elev", "High": "high"}[r_py["OMRI_Tier"].split()[0]])
+            self.assertEqual(r_js["tier"]["key"], {"Lowest": "low", "Second": "mod", "Third": "elev", "Highest": "high"}[r_py["OMRI_Tier"].split()[0]])
+
+    def test_js_matches_pipeline(self):
+        payload = [{"age": p["age"], "female": 1 if p["sex"] == "F" else 0, "weightKg": p["weight_kg"],
+                    "heightCm": p["height_cm"], "waistCm": p["waist_cm"], "hipCm": p["hip_cm"]} for p in FIXTURE]
+        script = ("const O=require(process.argv[1]);"
+                  "console.log(JSON.stringify(JSON.parse(process.argv[2]).map(c=>O.compute(c))));")
+        out = subprocess.run(["node", "-e", script, str(ROOT / "assets" / "omri.js"), json.dumps(payload)],
+                             check=True, capture_output=True, text=True)
+        for p, r in zip(FIXTURE, json.loads(out.stdout)):
+            self.assertAlmostEqual(r["zOmri"], p["Z_OMRI"], places=9, msg=str(p))
+            self.assertAlmostEqual(r["clinical"], p["OMRI_Clinical_0_100"], places=7, msg=str(p))
+            self.assertAlmostEqual(r["anthro"], p["OMRI_Anthro_0_100"], delta=1e-4, msg=str(p))
 
 
 if __name__ == "__main__":

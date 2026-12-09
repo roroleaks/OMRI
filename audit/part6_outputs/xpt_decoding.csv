@@ -1,0 +1,27 @@
+cycle,file,variable,records,pyreadstat_exact_zero,pyreadstat_0_lt_x_lt_1e-10,read_sas_exact_zero,read_sas_0_lt_x_lt_1e-10,read_sas_artefact_value,missing,smallest_positive,other_value_differences
+2021_2023,DEMO_L,WTINT2YR,11933,0.0,0,0.0,0,,0.0,4584.463196,
+2021_2023,DEMO_L,WTMEC2YR,11933,3073.0,0,0.0,3073,5.397605346934028e-79,0.0,4581.595095,
+2021_2023,DEMO_L,"(all numeric, after mapping artefacts to 0)",11933,,0,,3383,,,,0.0
+2021_2023,BMX_L,"(all numeric, after mapping artefacts to 0)",8860,,0,,0,,,,0.0
+2021_2023,GHB_L,WTPH2YR,7199,449.0,0,0.0,449,5.397605346934028e-79,0.0,4391.822057942744,
+2021_2023,GHB_L,"(all numeric, after mapping artefacts to 0)",7199,,0,,449,,,,0.0
+2021_2023,HDL_L,WTPH2YR,8068,752.0,0,0.0,752,5.397605346934028e-79,0.0,4391.822057942744,
+2021_2023,HDL_L,"(all numeric, after mapping artefacts to 0)",8068,,0,,752,,,,0.0
+2021_2023,GLU_L,WTSAF2YR,3996,635.0,0,0.0,635,5.397605346934028e-79,0.0,11459.183689380983,
+2021_2023,GLU_L,"(all numeric, after mapping artefacts to 0)",3996,,0,,635,,,,0.0
+2021_2023,INS_L,WTSAF2YR,3996,635.0,0,0.0,635,5.397605346934028e-79,0.0,11459.183689380983,
+2021_2023,INS_L,"(all numeric, after mapping artefacts to 0)",3996,,0,,4144,,,,0.0
+2021_2023,TRIGLY_L,WTSAF2YR,3996,635.0,0,0.0,635,5.397605346934028e-79,0.0,11459.183689380983,
+2021_2023,TRIGLY_L,"(all numeric, after mapping artefacts to 0)",3996,,0,,635,,,,0.0
+2017_2020,P_DEMO,WTINTPRP,15560,0.0,0,0.0,0,,0.0,1017.784203,
+2017_2020,P_DEMO,WTMECPRP,15560,1260.0,0,0.0,1260,5.397605346934028e-79,0.0,1116.245058,
+2017_2020,P_DEMO,"(all numeric, after mapping artefacts to 0)",15560,,0,,2033,,,,0.0
+2017_2020,P_BMX,"(all numeric, after mapping artefacts to 0)",14300,,0,,0,,,,0.0
+2017_2020,P_GHB,"(all numeric, after mapping artefacts to 0)",10409,,0,,0,,,,0.0
+2017_2020,P_HDL,"(all numeric, after mapping artefacts to 0)",12198,,0,,0,,,,0.0
+2017_2020,P_GLU,WTSAFPRP,5090,614.0,0,0.0,614,5.397605346934028e-79,0.0,4808.0699159801,
+2017_2020,P_GLU,"(all numeric, after mapping artefacts to 0)",5090,,0,,614,,,,0.0
+2017_2020,P_INS,WTSAFPRP,5090,614.0,0,0.0,614,5.397605346934028e-79,0.0,4808.0699159801,
+2017_2020,P_INS,"(all numeric, after mapping artefacts to 0)",5090,,0,,5232,,,,0.0
+2017_2020,P_TRIGLY,WTSAFPRP,5090,614.0,0,0.0,614,5.397605346934028e-79,0.0,4808.0699159801,
+2017_2020,P_TRIGLY,"(all numeric, after mapping artefacts to 0)",5090,,0,,614,,,,0.0

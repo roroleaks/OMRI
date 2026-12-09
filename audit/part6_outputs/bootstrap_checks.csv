@@ -1,0 +1,19 @@
+cycle,check,result
+2021_2023,"(a) every replicate is a union of whole PSUs, m_h = n_h - 1 draws per stratum",True
+2021_2023,(b) mean replicate total weight / full-sample total (B=300),1.0011
+2021_2023,(b) same without the n_h/m_h rescaling (pre-D11 behaviour),0.5005
+2021_2023,(c) mean BMI: Taylor SE vs Rao-Wu bootstrap SE (exact enumeration of all 32768 replicates),0.23805 vs 0.23930 (ratio 1.005)
+2021_2023,(c) prevalence non-waist MetS: Taylor SE vs Rao-Wu bootstrap SE (exact enumeration of all 32768 replicates),0.01711 vs 0.01726 (ratio 1.009)
+2021_2023,(c) prevalence hypertension: Taylor SE vs Rao-Wu bootstrap SE (exact enumeration of all 32768 replicates),0.01076 vs 0.01084 (ratio 1.008)
+2021_2023,(d) logit coefficient of BMI for non-waist MetS: Taylor SE vs bootstrap SE (B=500),0.00923 vs 0.00936 (ratio 1.014); design df 15
+2021_2023,"(e) same seed, two runs: identical percentile CI",True
+2021_2023,(e) AUC(BMI) for non-waist MetS: Monte Carlo SD of 95% CI limits over 20 seeds (B=500),AUC 0.6897; lower limit SD 0.0011 (range 0.6642-0.6680); upper limit SD 0.0009 (range 0.7086-0.7118)
+2017_2020,"(a) every replicate is a union of whole PSUs, m_h = n_h - 1 draws per stratum",True
+2017_2020,(b) mean replicate total weight / full-sample total (B=300),1.0
+2017_2020,(b) same without the n_h/m_h rescaling (pre-D11 behaviour),0.5094
+2017_2020,"(c) mean BMI: Taylor SE vs Rao-Wu bootstrap SE (Monte Carlo, B=20000)",0.18219 vs 0.18346 (ratio 1.007)
+2017_2020,"(c) prevalence non-waist MetS: Taylor SE vs Rao-Wu bootstrap SE (Monte Carlo, B=20000)",0.01338 vs 0.01341 (ratio 1.002)
+2017_2020,"(c) prevalence hypertension: Taylor SE vs Rao-Wu bootstrap SE (Monte Carlo, B=20000)",0.01296 vs 0.01298 (ratio 1.001)
+2017_2020,(d) logit coefficient of BMI for non-waist MetS: Taylor SE vs bootstrap SE (B=500),0.01152 vs 0.01189 (ratio 1.032); design df 25
+2017_2020,"(e) same seed, two runs: identical percentile CI",True
+2017_2020,(e) AUC(BMI) for non-waist MetS: Monte Carlo SD of 95% CI limits over 20 seeds (B=500),AUC 0.6968; lower limit SD 0.0016 (range 0.6668-0.6734); upper limit SD 0.0014 (range 0.7228-0.7280)

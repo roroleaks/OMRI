@@ -1,0 +1,15 @@
+stage,unweighted_n
+All BMX_L records,8860
+All DEMO_L records,11933
+Merged records,8860
+Adults age >=18,6337
+Adults with all four measures,5932
+Adults identified pregnant,41
+"Cohort: four measures, excluding identified pregnancies",5898
+Cohort with HbA1c,5619
+Cohort with fasting glucose,3120
+Cohort with insulin,2978
+Cohort with glucose + insulin,2962
+Cohort with glucose + insulin + fasting weight,2962
+Cohort with HDL,5358
+Cohort with triglycerides,2992

@@ -1,0 +1,64 @@
+# Part 11 full re-run, 2026-12-09T14:36Z, Python 3.13.18
+## python3 download_nhanes.py
+exit 0, 0 s, log lines 24
+NHANES_2017_2020_ext/xpt/P_FASTQX.xpt: ok
+NHANES_2017_2020_ext/xpt/P_RHQ.xpt: ok
+## python3 nhanes_2021_2023_feasibility_audit.py
+exit 0, 1 s, log lines 16
+                                        Cohort with HDL          5358
+                              Cohort with triglycerides          2992
+## python3 phase2_survey_allometric_analysis.py
+exit 0, 5 s, log lines 7
+5. Running survey-aware PSU bootstrap (B=500)...
+Done! All Phase 2 outputs saved in: /tmp/claude-0/s/674619874901/scratchpad/cleanroom/repo/NHANES_2021_2023_phase2
+## python3 phase3_clinical_and_composite.py
+exit 0, 184 s, log lines 14
+Audit Part 2: fully nested, PSU-grouped internal validation (2021-2023)...
+All Stages 1, 2, 3 complete! Outputs in: /tmp/claude-0/s/674619874901/scratchpad/cleanroom/repo/NHANES_2021_2023_phase3
+## python3 audit/part6_data_quality.py /tmp/claude-0/s/674619874901/scratchpad/p11_part6
+exit 0, 23 s, log lines 1
+Part 6 data-quality outputs written to /tmp/claude-0/s/674619874901/scratchpad/p11_part6
+## python3 audit/check_against_preserved.py
+files with a preserved copy: 56; identical: 56; different: 0
+participant-level files checked against recorded hashes: 4; mismatched: 0
+exit 0
+## python3 audit/compare_outputs.py audit/part6_outputs <fresh part6 run>
+11 files: 4 MISSING in candidate, 7 identical
+exit 0
+## python3 audit/part8_verify_spec.py --generated NHANES_2021_2023_phase3/omri_frozen_spec_generated.json
+
+31 of 31 checks passed
+exit 0
+## python3 audit/omri_audit_validation.py --code-dir . --out <tmp> --boot 1000
+exit 0, 32 s
+  "A1_spline_max_abs_diff": 7.027711745877241e-14,
+  "A2_max_abs_diff": {
+  "A3_weights_max_abs_diff": 8.817391261572993e-13,
+  "A4_calculator_vs_pipeline": {
+      "max_abs_diff_Z_OMRI": 7.677414259887883e-12,
+      "max_abs_diff_OMRI_Anthro": 2.5919888457792695e-10,
+## python3 audit/compare_outputs.py audit/validation_results/after_fix <tmp>
+5 files: 5 identical
+exit 0
+## python3 audit/make_validation_results.py --out <tmp>
+Wrote ../p11_vr.md from 26 source files
+identical to committed OMRI_VALIDATION_RESULTS.md
+## note: the 4 'MISSING' files above are audit/part6_outputs/phase3_D12/*, preserved Phase 3 tables (checked by check_against_preserved.py), not part6_data_quality.py outputs; all 7 data-quality files are identical
+## python3 -m unittest discover -s tests -v (analysis environment, Node v22.23.5)
+----------------------------------------------------------------------
+Ran 53 tests in 17.340s
+
+OK
+## /usr/bin/python3 -m unittest discover -s tests (standard library only)
+Ran 53 tests in 0.650s
+
+OK (skipped=12)
+## python3 -m pyflakes *.py tests/*.py audit/*.py
+no findings
+## node --check assets/omri.js
+ok
+## omri_audit_validation.py summary (audit_summary.json of the fresh run)
+A4 calculator vs pipeline, 2021_2023: max|dZ_OMRI| 7.68e-12, max|dOMRI_Anthro| 2.59e-10 points
+A4 calculator vs pipeline, 2017_2020: max|dZ_OMRI| 7.49e-12, max|dOMRI_Anthro| 2.63e-10 points
+A5 OMRI-Clinical calculator vs fitted model: max|dp| 1.00e-12 (spec vs subsample-basis refit 3.8e-12; vs allometry-basis refit 0.078, the D1 basis mismatch)
+## note: download_nhanes.py took 0 s because the 24 files were already present from the Part 8 clean-room download; it re-verified all 24 checksums ("ok").

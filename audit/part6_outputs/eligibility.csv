@@ -1,0 +1,37 @@
+cycle,check,value,n
+2021_2023,"analysis cohort (adults >= 18, 4 anthropometrics, not identified pregnant, MEC weight > 0)",5898,
+2021_2023,cohort records with MEC weight <= 0 or missing,0,
+2021_2023,cohort records with missing SDMVSTRA/SDMVPSU,0,
+2021_2023,cohort age range (RIDAGEYR),18-80,
+2021_2023,fasting weight > 0,2887,
+2021_2023,fasting weight > 0: fasting hours min-max,8.00-23.63,
+2021_2023,fasting weight > 0 with fasting < 8 h or > 24 h or unknown,0,
+2021_2023,"fasting weight exactly 0 (in fasting subsample file, excluded)",431,
+2021_2023,"fasting weight missing (not in fasting subsample file, excluded)",2580,
+2021_2023,"fasting weight == 0 but glucose present (non-fasting draws, correctly excluded)",233,
+2021_2023,fasting weight == 0 and fasted < 8 h,241,
+2021_2023,ep_IR: analysed records with WT_FAST <= 0 or missing,0,2746.0
+2021_2023,ep_MetS_NonWaist: analysed records with WT_FAST <= 0 or missing,0,2731.0
+2021_2023,ep_MetS_Full: analysed records with WT_FAST <= 0 or missing,0,2731.0
+2021_2023,ep_Dysglycemia: analysed records with WT_PHLEB <= 0 or missing,0,5621.0
+2021_2023,ep_Diabetes: analysed records with WT_PHLEB <= 0 or missing,0,5621.0
+2021_2023,ep_Dyslipidemia: analysed records with WT_FAST <= 0 or missing,0,2772.0
+2021_2023,ep_Hypertension: analysed records with WT_MEC <= 0 or missing,0,5835.0
+2017_2020,"analysis cohort (adults >= 18, 4 anthropometrics, not identified pregnant, MEC weight > 0)",8338,
+2017_2020,cohort records with MEC weight <= 0 or missing,0,
+2017_2020,cohort records with missing SDMVSTRA/SDMVPSU,0,
+2017_2020,cohort age range (RIDAGEYR),18-80,
+2017_2020,fasting weight > 0,3745,
+2017_2020,fasting weight > 0: fasting hours min-max,8.35-23.77,
+2017_2020,fasting weight > 0 with fasting < 8 h or > 24 h or unknown,0,
+2017_2020,"fasting weight exactly 0 (in fasting subsample file, excluded)",398,
+2017_2020,"fasting weight missing (not in fasting subsample file, excluded)",4195,
+2017_2020,"fasting weight == 0 but glucose present (non-fasting draws, correctly excluded)",178,
+2017_2020,fasting weight == 0 and fasted < 8 h,167,
+2017_2020,ep_IR: analysed records with WT_FAST <= 0 or missing,0,3672.0
+2017_2020,ep_MetS_NonWaist: analysed records with WT_FAST <= 0 or missing,0,3413.0
+2017_2020,ep_MetS_Full: analysed records with WT_FAST <= 0 or missing,0,3413.0
+2017_2020,ep_Dysglycemia: analysed records with WT_PHLEB <= 0 or missing,0,7999.0
+2017_2020,ep_Diabetes: analysed records with WT_PHLEB <= 0 or missing,0,7999.0
+2017_2020,ep_Dyslipidemia: analysed records with WT_FAST <= 0 or missing,0,3687.0
+2017_2020,ep_Hypertension: analysed records with WT_MEC <= 0 or missing,0,7856.0
