@@ -316,6 +316,7 @@
     .tier-mod { background: var(--band-2); }
     .tier-elev { background: var(--band-3); }
     .tier-high { background: var(--band-4); }
+    [data-theme="dark"] .tier-badge { color: #8fcdf3; }
     .gauge { position: relative; margin-top: 14px; }
     .gauge-track {
       height: 10px; border-radius: 999px; overflow: hidden; position: relative;
@@ -394,6 +395,33 @@
       transition: opacity 0.2s, transform 0.2s; pointer-events: none; z-index: 60;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- Polish: spacing, wrapping and small-screen reflow ---------- */
+    .preset-row .btn { flex: 1 1 auto; justify-content: center; text-align: center; line-height: 1.25; }
+    .section-title { flex-wrap: wrap; row-gap: 2px; padding-top: 14px; border-top: 1px solid var(--color-border); }
+    .section-title small { font-variant-numeric: tabular-nums; }
+    .res-item { transition: border-color 0.2s; }
+    .res-item:hover { border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border)); }
+    tbody tr { transition: background-color 0.15s; }
+    tbody tr:hover { background: var(--color-subtle); }
+    .info-card { height: 100%; }
+    @media (max-width: 559px) {
+      main { padding-top: 16px; }
+      .hero { padding: 20px 18px; gap: 16px; margin-bottom: 16px; }
+      .hero-lead { font-size: 0.93rem; }
+      .author-card { padding: 12px 14px; gap: 12px; }
+      .author-card img { width: 56px; height: 56px; }
+      .card { padding: 18px 16px; }
+      .card-head { flex-wrap: wrap; }
+      .section-title small { flex-basis: 100%; }
+      /* Comparators: the note moves under the metric instead of a cramped third column */
+      .table-wrap table, .table-wrap thead, .table-wrap tbody, .table-wrap tr { display: block; }
+      .table-wrap tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--color-border); }
+      .table-wrap tbody tr:last-child { border-bottom: none; }
+      .table-wrap th, .table-wrap td { border-bottom: none; }
+      .table-wrap thead th:last-child { display: none; }
+      .table-wrap td.note { grid-column: 1 / -1; padding-top: 0; font-size: 0.78rem; }
+    }
 
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
     @media print {
