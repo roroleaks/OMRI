@@ -223,10 +223,10 @@ def main() -> int:
         r = []
         for ref in ("BMI", "WHtR"):
             x = tdiff[(tdiff.endpoint == e) & (tdiff.comparison == f"AgeSex+OMRI vs AgeSex+{ref}")].iloc[0]
-            r += [sdiff(x.auc_difference, x.diff_ci_low, x.diff_ci_high), pv(x.p_value_t_df_holm_14), pv(x.p_value_holm_14)]
+            r += [sdiff(x.auc_difference, x.diff_ci_low, x.diff_ci_high), pv(x.p_value_t_df_holm_14), pv(x.p_value_normal_ref_holm_14_supplementary)]
         rows.append([EP[e]] + r)
-    w(table(["Endpoint", "OMRI − BMI (95 % CI)", "p_Holm (t₂₅)", "p_Holm (z)", "OMRI − WHtR (95 % CI)", "p_Holm (t₂₅)", "p_Holm (z)"], rows))
-    w("\n`p_Holm (t₂₅)` is the preferred value (design-df reference, D12). `p_Holm (z)` is the normal-reference value the code used originally, kept for traceability.\n\n")
+    w(table(["Endpoint", "OMRI − BMI (95 % CI)", "p_Holm (t₂₅), primary", "p_Holm (z), supplementary", "OMRI − WHtR (95 % CI)", "p_Holm (t₂₅), primary", "p_Holm (z), supplementary"], rows))
+    w("\n`p_Holm (t₂₅)` is the primary inferential result (design-df reference, the same SE and reference distribution as the CI). `p_Holm (z)` is the pre-audit normal-reference value, shown only as a supplementary diagnostic of how much the design df matter; it is not used for any conclusion.\n\n")
     w("### 3.2 Internal (nested) paired differences\n\nSee §1.\n\n")
     w("### 3.3 Continuous NRI and IDI, frozen models in 2017–2020 (`stage3_frozen_validation_nri_idi.csv`)\n\n")
     rows = []
@@ -238,6 +238,8 @@ def main() -> int:
                   f"{x.idi:.3f} ({x.idi_ci_low:.3f}, {x.idi_ci_high:.3f}); p_Holm {pv(x.idi_p_t_df_holm_14)}"]
         rows.append([EP[e]] + r)
     w(table(["Endpoint", "NRI vs BMI", "IDI vs BMI", "NRI vs WHtR", "IDI vs WHtR"], rows))
+    w("\n`p_Holm`: primary design-df *t*₂₅ p values (`nri_p_t_df_holm_14`, `idi_p_t_df_holm_14`), Holm-adjusted over the 14 comparisons. "
+      "The pre-audit normal-reference values are kept in the CSV only as `*_normal_ref_supplementary` diagnostics.\n")
     w("\nContinuous (category-free) NRI is known to be inflated: it reports large gains where the AUC differences are small. "
       "These values should not be read as evidence of clinically meaningful reclassification.\n\n")
 

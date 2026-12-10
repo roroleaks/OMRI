@@ -118,7 +118,7 @@ These are the corrected calculator model's results (`stage3_frozen_omri_clinical
 
 ### 6.2 Transported Age × Sex + index models (fitted in 2021–2023, applied unchanged to 2017–2020)
 
-The table shows paired Rao-Wu PSU-bootstrap AUC differences (B = 500), from `stage3_external_transported_auc_differences.csv`. **p_Holm (t₂₅)** (column `p_value_t_df_holm_14`, audit D12) is the preferred value; **p_Holm (z)** (column `p_value_holm_14`) is the pre-D12 normal-reference value, kept for traceability. Holm adjustment covers all 14 comparisons. These are the values after the rescaling fix (D11). Before the fix, the OMRI − BMI p_Holm values were 0.06 for dyslipidemia and 0.06 for hypertension. **Three of the comparisons sit within 0.01 of the 0.05 boundary, so their classification is fragile.**
+The table shows paired Rao-Wu PSU-bootstrap AUC differences (B = 500), from `stage3_external_transported_auc_differences.csv`. **p_Holm (t₂₅)** (column `p_value_t_df_holm_14`, audit D12) is the preferred value; **p_Holm (z)** (column `p_value_normal_ref_holm_14_supplementary`, formerly `p_value_holm_14`) is the pre-D12 normal-reference value, kept only as a labelled supplementary diagnostic. Holm adjustment covers all 14 comparisons. These are the values after the rescaling fix (D11). Before the fix, the OMRI − BMI p_Holm values were 0.06 for dyslipidemia and 0.06 for hypertension. **Three of the comparisons sit within 0.01 of the 0.05 boundary, so their classification is fragile.**
 
 | Endpoint | OMRI − BMI (95 % CI) | p_Holm (t₂₅) | p_Holm (z) | OMRI − WHtR (95 % CI) | p_Holm (t₂₅) | p_Holm (z) |
 |---|---|---|---|---|---|---|

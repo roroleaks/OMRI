@@ -92,7 +92,7 @@ The "refitted" column is the original code's in-sample refit in 2017–2020 (def
 
 ### 3.1 Temporal validation, paired differences (`stage3_external_transported_auc_differences.csv`)
 
-| Endpoint | OMRI − BMI (95 % CI) | p_Holm (t₂₅) | p_Holm (z) | OMRI − WHtR (95 % CI) | p_Holm (t₂₅) | p_Holm (z) |
+| Endpoint | OMRI − BMI (95 % CI) | p_Holm (t₂₅), primary | p_Holm (z), supplementary | OMRI − WHtR (95 % CI) | p_Holm (t₂₅), primary | p_Holm (z), supplementary |
 |---|---|---|---|---|---|---|
 | HOMA-IR ≥ 2.5 | +0.012 (-0.002, +0.026) | 0.51 | 0.45 | +0.003 (-0.005, +0.012) | 1.00 | 1.00 |
 | Non-waist MetS (≥ 2 of 4) | +0.012 (+0.003, +0.021) | 0.096 | 0.050 | +0.006 (+0.000, +0.012) | 0.26 | 0.19 |
@@ -102,7 +102,7 @@ The "refitted" column is the original code's in-sample refit in 2017–2020 (def
 | Dyslipidemia | +0.015 (+0.004, +0.026) | 0.091 | 0.045 | +0.003 (-0.003, +0.010) | 1.00 | 1.00 |
 | Hypertension | +0.005 (+0.002, +0.009) | 0.089 | 0.043 | +0.002 (-0.002, +0.005) | 1.00 | 1.00 |
 
-`p_Holm (t₂₅)` is the preferred value (design-df reference, D12). `p_Holm (z)` is the normal-reference value the code used originally, kept for traceability.
+`p_Holm (t₂₅)` is the primary inferential result (design-df reference, the same SE and reference distribution as the CI). `p_Holm (z)` is the pre-audit normal-reference value, shown only as a supplementary diagnostic of how much the design df matter; it is not used for any conclusion.
 
 ### 3.2 Internal (nested) paired differences
 
@@ -119,6 +119,8 @@ See §1.
 | Diabetes | 0.49 (0.40, 0.59); p_Holm < 0.001 | 0.029 (0.021, 0.038); p_Holm < 0.001 | 0.32 (0.22, 0.42); p_Holm < 0.001 | 0.011 (0.003, 0.019); p_Holm 0.048 |
 | Dyslipidemia | 0.43 (0.31, 0.55); p_Holm < 0.001 | 0.037 (0.027, 0.046); p_Holm < 0.001 | 0.32 (0.24, 0.39); p_Holm < 0.001 | 0.018 (0.013, 0.024); p_Holm < 0.001 |
 | Hypertension | 0.08 (0.01, 0.14); p_Holm 0.066 | 0.004 (0.000, 0.008); p_Holm 0.11 | 0.06 (-0.01, 0.12); p_Holm 0.20 | -0.000 (-0.003, 0.003); p_Holm 1.00 |
+
+`p_Holm`: primary design-df *t*₂₅ p values (`nri_p_t_df_holm_14`, `idi_p_t_df_holm_14`), Holm-adjusted over the 14 comparisons. The pre-audit normal-reference values are kept in the CSV only as `*_normal_ref_supplementary` diagnostics.
 
 Continuous (category-free) NRI is known to be inflated: it reports large gains where the AUC differences are small. These values should not be read as evidence of clinically meaningful reclassification.
 
@@ -476,15 +478,15 @@ The raw NHANES files **were available**, and every analysis listed above was exe
 |---|---|---|
 | part6/design.csv | `audit/part6_outputs/design.csv` | `b02ebbe83c7a8ca2…` |
 | nested_cv_auc.csv | `NHANES_2021_2023_phase3/nested_cv_auc.csv` | `45dce02b70f5095e…` |
-| nested_cv_auc_differences.csv | `NHANES_2021_2023_phase3/nested_cv_auc_differences.csv` | `c0851be063b6d6f3…` |
+| nested_cv_auc_differences.csv | `NHANES_2021_2023_phase3/nested_cv_auc_differences.csv` | `b002fa0f3b75503b…` |
 | nested_cv_calibration.csv | `NHANES_2021_2023_phase3/nested_cv_calibration.csv` | `e802fe0c3027d23e…` |
 | nested_cv_normal_bmi.csv | `NHANES_2021_2023_phase3/nested_cv_normal_bmi.csv` | `9041f9046415043a…` |
 | nested_cv_repeated_folds.csv | `NHANES_2021_2023_phase3/nested_cv_repeated_folds.csv` | `04a057d8cd77daa2…` |
 | nested_cv_fold_parameters.csv | `NHANES_2021_2023_phase3/nested_cv_fold_parameters.csv` | `7b7f4579c34595e0…` |
 | stage3_frozen_validation_metrics.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_metrics.csv` | `18acc29f1b3f3cfa…` |
-| stage3_external_validation_auc.csv | `NHANES_2021_2023_phase3/stage3_external_validation_auc.csv` | `18b4097c87277bdf…` |
-| stage3_external_transported_auc_differences.csv | `NHANES_2021_2023_phase3/stage3_external_transported_auc_differences.csv` | `f3c105e320c9d179…` |
-| stage3_frozen_validation_nri_idi.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_nri_idi.csv` | `4a53e6ad73b7033a…` |
+| stage3_external_validation_auc.csv | `NHANES_2021_2023_phase3/stage3_external_validation_auc.csv` | `9afaf61a324ba5ab…` |
+| stage3_external_transported_auc_differences.csv | `NHANES_2021_2023_phase3/stage3_external_transported_auc_differences.csv` | `d37943250a64a235…` |
+| stage3_frozen_validation_nri_idi.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_nri_idi.csv` | `eae6a13242ab42f8…` |
 | stage3_frozen_validation_thresholds.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_thresholds.csv` | `7f9511dfa96e5722…` |
 | omri_clinical_calibration_metrics.csv | `NHANES_2021_2023_phase3/omri_clinical_calibration_metrics.csv` | `fc596ae36fbc6892…` |
 | omri_clinical_calibration_deciles.csv | `NHANES_2021_2023_phase3/omri_clinical_calibration_deciles.csv` | `4b6982f2d4c3fed2…` |

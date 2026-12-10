@@ -92,6 +92,9 @@ def main() -> int:
         new = pd.read_csv(NEW_DIR[folder] / fname)
         if "metric" in keys:  # absolute-error summaries carry no CI
             old, new = old[old["metric"].notna()], new[new["metric"].notna()]
+        if "model" in keys:  # NRI/IDI rows embed their p value in the label; match on the label without it
+            for t in (old, new):
+                t["model"] = t["model"].astype(str).str.replace(r"\(p[^)]*\)", "", regex=True)
         m = old.merge(new, on=keys, suffixes=("_orig", "_new"), validate="one_to_one")
         if len(m) != len(old) or len(m) != len(new):
             raise AssertionError(f"{fname}: rows do not match ({len(old)} vs {len(new)} vs {len(m)})")

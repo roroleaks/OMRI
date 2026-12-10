@@ -188,3 +188,22 @@ No interval moved from including to excluding its null value.
 - **Boundary cases.** Proportions with replicates at 0 or 1 use a truncated identity interval, which is conservative but not exact.
 - **Phase 2 regressions** are Taylor-based and were already correct. The Phase 2 bootstrap-stability table now also
   reports a t(15) half-width, but the manuscript's Phase 2 CIs come from the Taylor fits.
+
+## Follow-up (PR #2 review, 2026-12-10): one primary p value per comparison
+
+**Problem (reviewer finding).** `svy_nri_idi()` in `phase3_clinical_and_composite.py` returned two p values for each NRI and IDI: `nri_p`/`idi_p` (normal reference, bootstrap SD with ddof = 0) and `nri_p_t_df`/`idi_p_t_df` (design-df *t*, ddof = 1). Both were Holm-adjusted, so the outputs held two competing inferential results. The AUC-difference tables had the same pattern (`p_value_wald`, `p_value_holm_14` beside `p_value_t_df`, `p_value_t_df_holm_14`), and the NRI labels in `stage3_external_validation_auc.csv` embedded the normal p value.
+
+**Decision.** The design-df *t* p value is primary. It uses the same bootstrap SE (ddof = 1) and the same *t*(design df) reference as the corrected intervals, so an interval excludes the null exactly when the unadjusted p value is below 0.05. A normal reference ignores the 15 or 25 design df and is anti-conservative.
+
+**Change (code only; no estimate, SE or interval changed).**
+- `svy_nri_idi()` now returns `nri_p_t_df`, `idi_p_t_df` (primary), `design_df` and `p_method`; the normal values are kept only as `nri_p_normal_ref_supplementary`, `idi_p_normal_ref_supplementary`.
+- Holm columns: primary `nri_p_t_df_holm_14`, `idi_p_t_df_holm_14` (Stage 3, 14 comparisons per cohort) and `nri_p_t_df_holm`, `idi_p_t_df_holm` (Stage 1, 12 comparisons; new); supplementary `*_normal_ref_holm_14_supplementary`.
+- AUC-difference tables: `p_value_wald` → `p_value_normal_ref_supplementary`, `p_value_holm_14` → `p_value_normal_ref_holm_14_supplementary`; `p_value_t_df_holm_14` stays primary; `p_method` added.
+- NRI labels in `stage3_external_validation_auc.csv` now quote the *t* p value (`p_t25=` / `p_t15=`).
+- Every renamed column holds exactly the values it held before (checked cell by cell); all *t* p values and Holm values are unchanged.
+
+**Effect on conclusions.** The manuscript (Table 9) already quoted the *t*-based Holm values, so no manuscript claim changes. Under the supplementary normal reference, one 2017–2020 comparison would have crossed 0.05: NRI of OMRI over BMI for hypertension (p_Holm 0.066 primary vs 0.044 normal). In the 2021–2023 apparent rows, IDI over WHtR for dysglycemia would have crossed (0.074 vs 0.033); the manuscript does not report that row.
+
+**Tests.** `tests/test_remediation.py::TestPrimaryPValuesAreDesignT` (4 tests) checks the returned keys and *t* computation, that normal-reference p values appear in the source only in `*_supplementary` columns, that the outputs contain no obsolete columns and that every Holm column equals `holm_adjust` of its primary column, and that Table 9 quotes the primary values. A deliberate re-introduction of an `nri_p` column was caught.
+
+**Not changed.** `audit/omri_audit_validation.py` (the historical Part 1 script) still uses a normal reference in `paired_auc_diff`; its outputs in `audit/validation_results/` are preserved as a historical record and are not cited by the manuscript.

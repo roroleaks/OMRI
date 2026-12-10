@@ -89,7 +89,7 @@ Labels used: **Confirmed** (shown by an executed analysis or by the official doc
 - `audit/OMRI_CONFIDENCE_INTERVAL_REMEDIATION.md`, `audit/OMRI_CHOLESTEROL_ROUTING_REMEDIATION.md`, `audit/OMRI_LAB_ASSAY_COMPARABILITY.md`, `audit/OMRI_FINAL_REMEDIATION_REPORT.md`
 - `audit/remediation_ci_comparison.py`, `audit/remediation_cholesterol_routing.py`, `audit/remediation_lab_assay.py`
 - `audit/remediation_outputs/` — `baseline/`, `after_remediation/`, `ci/` (6 CSVs, including `manuscript_ci_replacements.csv`), `cholesterol_routing/` (9 CSVs), `lab_assay/` (10 CSVs)
-- `tests/test_remediation.py` (21 tests)
+- `tests/test_remediation.py` (25 tests; 4 added in the PR #2 follow-up)
 
 **Not changed:** `omri_frozen_spec.json`, `omri_calculator.py`, `assets/omri.js`, `omri_cv.py`, `phase1`/feasibility scripts, `download_nhanes.py`, every outcome definition.
 
@@ -148,9 +148,9 @@ Holm-adjusted temporal conclusions (14 comparisons) are unchanged: OMRI exceeds 
 
 | Check | Command | Result |
 |---|---|---|
-| Full test suite, analysis environment | `python -m unittest discover -s tests` (venv with the analysis packages) | **74 tests, OK** |
-| Full test suite, system Python (no analysis packages) | `python3 -m unittest discover -s tests` | **74 tests, OK (32 skipped** for missing pyreadstat/scipy/data) |
-| New remediation tests | `tests/test_remediation.py` (21 tests, included above) | Pass: frozen-artefact hashes; *t* interval maths, scales and boundary fallback; agreement of CI with t p value; per-sample df; Rao–Wu PSU-within-stratum draws and weight rescaling; medication status coding in both cycles; missing never coded "no" in D1s; D1–D4 classification; NCHS TG equations and threshold arithmetic; cycle-specific TG variable names; no temporal refitting (O/E 1.0669 reproduced from stage-3 outputs); CI remediation changed only intervals (≤ 1e-12); `design_df` 15/25 in outputs |
+| Full test suite, analysis environment | `python -m unittest discover -s tests` (venv with the analysis packages) | **78 tests, OK** (0 skipped; re-run after the PR #2 follow-up) |
+| Full test suite, system Python (no analysis packages) | `python3 -m unittest discover -s tests` | **78 tests, OK (36 skipped** for missing pyreadstat/scipy/data) |
+| New remediation tests | `tests/test_remediation.py` (25 tests, included above) | Pass: frozen-artefact hashes; *t* interval maths, scales and boundary fallback; agreement of CI with t p value; per-sample df; Rao–Wu PSU-within-stratum draws and weight rescaling; medication status coding in both cycles; missing never coded "no" in D1s; D1–D4 classification; NCHS TG equations and threshold arithmetic; cycle-specific TG variable names; no temporal refitting (O/E 1.0669 reproduced from stage-3 outputs); CI remediation changed only intervals (≤ 1e-12); `design_df` 15/25 in outputs |
 | Frozen specification regenerates | `audit/part8_verify_spec.py --generated …` | **31 of 31** (max difference 8.7 × 10⁻¹¹) |
 | Frozen artefacts unchanged | `sha256sum -c audit/remediation_outputs/baseline/file_hashes_before_remediation.sha256` | spec, `omri_calculator.py`, `assets/omri.js`, `omri_cv.py`: **OK** |
 | Outputs vs preserved copies | `audit/check_against_preserved.py` | **56 of 56 identical**; participant-level hashes **4 of 4** |
@@ -185,3 +185,22 @@ No test was skipped in the analysis environment, and none failed.
 | Live calculator text mentions only the as-measured 3-point under-prediction | Not changed (deployment not authorised) |
 
 **Readiness assessment.** The acceptance criteria for the three workstreams are met: intervals were recalculated from the replicates with design df; the routing discrepancy was verified against the codebooks and the data, and sensitivity analyses were run; assay methods were checked against official documentation, and the only official harmonisation (triglycerides) was implemented as a sensitivity analysis; the pipeline was re-run and every changed number in the manuscript traces to an output file. **The manuscript is nevertheless not ready for submission**, because of the open author decision, the unverified references and declarations, and the absence of independent external validation.
+
+## Follow-up (PR #2 review, 2026-12-10): one primary p value per comparison
+
+**Problem (reviewer finding).** `svy_nri_idi()` in `phase3_clinical_and_composite.py` returned two p values for each NRI and IDI: `nri_p`/`idi_p` (normal reference, bootstrap SD with ddof = 0) and `nri_p_t_df`/`idi_p_t_df` (design-df *t*, ddof = 1). Both were Holm-adjusted, so the outputs held two competing inferential results. The AUC-difference tables had the same pattern (`p_value_wald`, `p_value_holm_14` beside `p_value_t_df`, `p_value_t_df_holm_14`), and the NRI labels in `stage3_external_validation_auc.csv` embedded the normal p value.
+
+**Decision.** The design-df *t* p value is primary. It uses the same bootstrap SE (ddof = 1) and the same *t*(design df) reference as the corrected intervals, so an interval excludes the null exactly when the unadjusted p value is below 0.05. A normal reference ignores the 15 or 25 design df and is anti-conservative.
+
+**Change (code only; no estimate, SE or interval changed).**
+- `svy_nri_idi()` now returns `nri_p_t_df`, `idi_p_t_df` (primary), `design_df` and `p_method`; the normal values are kept only as `nri_p_normal_ref_supplementary`, `idi_p_normal_ref_supplementary`.
+- Holm columns: primary `nri_p_t_df_holm_14`, `idi_p_t_df_holm_14` (Stage 3, 14 comparisons per cohort) and `nri_p_t_df_holm`, `idi_p_t_df_holm` (Stage 1, 12 comparisons; new); supplementary `*_normal_ref_holm_14_supplementary`.
+- AUC-difference tables: `p_value_wald` → `p_value_normal_ref_supplementary`, `p_value_holm_14` → `p_value_normal_ref_holm_14_supplementary`; `p_value_t_df_holm_14` stays primary; `p_method` added.
+- NRI labels in `stage3_external_validation_auc.csv` now quote the *t* p value (`p_t25=` / `p_t15=`).
+- Every renamed column holds exactly the values it held before (checked cell by cell); all *t* p values and Holm values are unchanged.
+
+**Effect on conclusions.** The manuscript (Table 9) already quoted the *t*-based Holm values, so no manuscript claim changes. Under the supplementary normal reference, one 2017–2020 comparison would have crossed 0.05: NRI of OMRI over BMI for hypertension (p_Holm 0.066 primary vs 0.044 normal). In the 2021–2023 apparent rows, IDI over WHtR for dysglycemia would have crossed (0.074 vs 0.033); the manuscript does not report that row.
+
+**Tests.** `tests/test_remediation.py::TestPrimaryPValuesAreDesignT` (4 tests) checks the returned keys and *t* computation, that normal-reference p values appear in the source only in `*_supplementary` columns, that the outputs contain no obsolete columns and that every Holm column equals `holm_adjust` of its primary column, and that Table 9 quotes the primary values. A deliberate re-introduction of an `nri_p` column was caught.
+
+**Not changed.** `audit/omri_audit_validation.py` (the historical Part 1 script) still uses a normal reference in `paired_auc_diff`; its outputs in `audit/validation_results/` are preserved as a historical record and are not cited by the manuscript.

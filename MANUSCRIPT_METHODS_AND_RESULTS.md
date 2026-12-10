@@ -211,7 +211,7 @@ Table 1 lists every variable used, with its coding in each cycle. The two cycles
 
 **Continuous traits:** ln HOMA-IR, ln HbA1c, ln triglycerides, HDL cholesterol, and mean oscillometric systolic and diastolic blood pressure.
 
-**Primary binary endpoint: non-waist MetS clustering.** At least 2 of the 4 non-anthropometric harmonised MetS traits [5]:
+**Primary binary endpoint: non-waist MetS clustering.** At least 2 of the 4 non-anthropometric traits of the joint-interim-statement ("harmonized") MetS definition [5]:
 - BP ≥ 130/85 mmHg, or antihypertensive medication;
 - fasting glucose ≥ 100 mg/dL, or diagnosed or treated diabetes;
 - triglycerides ≥ 150 mg/dL, or lipid medication;
@@ -365,7 +365,7 @@ Twenty further fold seeds were used to assess sensitivity to the fold assignment
 - B = 500 for the temporal-validation, calibration, paired-difference and nested cross-validation analyses.
 - B = 250 for the Stage 1 out-of-fold AUC and NRI/IDI tables, the normal-BMI Stage 2 tables and the Stage 3 summary AUC table.
 
-**Tests:** bootstrap Wald statistics were referred to *t* with the design df (15 or 25). For linear statistics, the bootstrap SE agreed with the Taylor-linearised SE to within 1 % (2021–2023; all 32,768 possible replicates enumerated).
+**Tests:** bootstrap Wald statistics (estimate ÷ bootstrap SE) were referred to *t* with the design df (15 or 25); every bootstrap-based p value reported for inference (AUC differences, NRI and IDI) is this design-df *t* value, Holm-adjusted within its family. Normal-reference (*z*) p values appear only where explicitly labelled as a supplementary diagnostic of the effect of the small design df. For linear statistics, the bootstrap SE agreed with the Taylor-linearised SE to within 1 % (2021–2023; all 32,768 possible replicates enumerated).
 
 **Multiplicity:** Holm adjustment [R2] within each family:
 - 7 endpoints × {BMI, WHtR} = 14 comparisons;
@@ -681,7 +681,7 @@ The full table, including PPV and NPV, is in `OMRI_VALIDATION_RESULTS.md` §5. P
 
 ### 3.11 Continuous NRI and IDI (secondary)
 
-**Table 9. Continuous NRI and IDI of age × sex + OMRI over the frozen comparator models, 2017–2020** (95 % CI; p_Holm < 0.005 unless shown).
+**Table 9. Continuous NRI and IDI of age × sex + OMRI over the frozen comparator models, 2017–2020** (95 % CI; p_Holm = design-df *t*₂₅ p value, Holm-adjusted over the 14 comparisons; p_Holm < 0.005 unless shown).
 
 | Endpoint | NRI vs BMI | IDI vs BMI | NRI vs WHtR | IDI vs WHtR |
 |---|---|---|---|---|

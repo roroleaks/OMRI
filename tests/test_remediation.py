@@ -6,6 +6,7 @@ pipeline outputs are absent. No result is reported from the constructed inputs.
 from __future__ import annotations
 
 import hashlib
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -248,3 +249,102 @@ class TestOutputsOnRealData(unittest.TestCase):
         got = d.groupby(d["cohort"].str[:9])["design_df"].unique().to_dict()
         self.assertEqual([int(x) for x in got["2021_2023"]], [15])
         self.assertEqual([int(x) for x in got["2017_2020"]], [25])
+
+
+@unittest.skipUnless(HAVE_DEPS, "analysis dependencies not installed")
+class TestPrimaryPValuesAreDesignT(unittest.TestCase):
+    """The design-df t p values are the primary inference; the pre-audit N(0,1) values exist only as
+    explicitly labelled supplementary diagnostics and never feed a Holm family, a table or the manuscript."""
+
+    OBSOLETE = {"nri_p", "idi_p", "nri_p_holm_14", "idi_p_holm_14", "p_value_wald", "p_value_holm_14"}
+
+    def _synthetic(self, seed=3):
+        rng = np.random.default_rng(seed)
+        strata = np.repeat(np.arange(15), 60)
+        psu = np.tile(np.repeat([1, 2], 30), 15)
+        x = rng.normal(size=strata.size)
+        y = (rng.random(strata.size) < 1 / (1 + np.exp(-x))).astype(float)
+        p_old = 1 / (1 + np.exp(-0.5 * x))
+        p_new = 1 / (1 + np.exp(-(x + 0.2 * rng.normal(size=x.size))))
+        w = rng.uniform(0.5, 2.0, size=x.size)
+        return y, p_old, p_new, w, strata, psu
+
+    def test_svy_nri_idi_primary_p_is_t_with_design_df(self):
+        y, po, pn, w, st, ps = self._synthetic()
+        r = p3.svy_nri_idi(y, po, pn, w, st, ps, B=200, seed=5)
+        self.assertFalse(self.OBSOLETE & set(r), "ambiguous p-value keys must not be returned")
+        self.assertEqual(r["design_df"], 15)
+        # recompute the primary p from the same replicates
+        b_nri = []
+        for idx, mult in p3.rao_wu_replicates(st, ps, 200, 5):
+            if (y[idx] == 1).sum() == 0 or (y[idx] == 0).sum() == 0:
+                continue
+            ev, ne = y[idx] == 1, y[idx] == 0
+            d = pn[idx] - po[idx]
+            ww = w[idx] * mult
+            b_nri.append(np.average((d[ev] > 0).astype(float) - (d[ev] < 0), weights=ww[ev])
+                         + np.average((d[ne] < 0).astype(float) - (d[ne] > 0), weights=ww[ne]))
+        se = np.std(b_nri, ddof=1)
+        self.assertAlmostEqual(r["nri_p_t_df"], 2 * stats.t.sf(abs(r["nri"] / se), 15), places=12)
+        self.assertIn("t(design df)", r["p_method"])
+        # CI and primary p agree about the null value 0
+        for k in ("nri", "idi"):
+            excl = r[f"{k}_ci_low"] > 0 or r[f"{k}_ci_high"] < 0
+            self.assertEqual(excl, r[f"{k}_p_t_df"] < 0.05, k)
+        # the normal-reference value is present only under its supplementary name, and is smaller
+        self.assertIn("nri_p_normal_ref_supplementary", r)
+        self.assertLessEqual(r["nri_p_normal_ref_supplementary"], r["nri_p_t_df"] + 1e-12)
+
+    def test_source_normal_reference_only_in_supplementary_columns(self):
+        src = (ROOT / "phase3_clinical_and_composite.py").read_text()
+        for line in src.splitlines():
+            if "stats.norm.sf" in line:
+                self.assertRegex(line, r"normal_ref_supplementary", f"N(0,1) p value outside a supplementary column: {line.strip()}")
+        for m in re.finditer(r'(\w+)\["([^"]+)"\]\s*=\s*holm_adjust\((?:\w+)(?:\.loc\[[^\]]*\])?\[?"?([^"\])]+)', src):
+            target, source_col = m.group(2), m.group(3)
+            if "supplementary" in target:
+                self.assertIn("normal_ref", source_col)
+            else:
+                self.assertIn("t_df", source_col, f"primary Holm family {target} built from {source_col}")
+        for name in self.OBSOLETE:
+            self.assertNotRegex(src, rf'"{name}"\s*:', f"obsolete column {name} still written")
+
+    def test_outputs_have_primary_t_holm_and_no_obsolete_columns(self):
+        files = {"stage3_frozen_validation_nri_idi.csv": [("nri_p_t_df", "nri_p_t_df_holm_14"), ("idi_p_t_df", "idi_p_t_df_holm_14")],
+                 "stage3_external_transported_auc_differences.csv": [("p_value_t_df", "p_value_t_df_holm_14")],
+                 "nested_cv_auc_differences.csv": [("p_value_t_df", "p_value_t_df_holm_14")],
+                 "stage1_nri_idi_vs_bmi_whtr.csv": [("nri_p_t_df", "nri_p_t_df_holm"), ("idi_p_t_df", "idi_p_t_df_holm")]}
+        for fname, pairs in files.items():
+            f = P3_OUT / fname
+            if not f.exists():
+                self.skipTest(f"missing {f.relative_to(ROOT)}")
+            d = pd.read_csv(f)
+            self.assertFalse(self.OBSOLETE & set(d.columns), f"{fname}: obsolete columns {self.OBSOLETE & set(d.columns)}")
+            for c in d.select_dtypes("number").columns:  # numeric p columns; p_method is a text label
+                if re.search(r"(^p_|_p_|_p$)", c):
+                    self.assertTrue("t_df" in c or c.endswith("supplementary"), f"{fname}: unlabelled p column {c}")
+            groups = [d] if "cohort" not in d.columns else [g for _, g in d.groupby("cohort")]
+            for g in groups:
+                for raw, adj in pairs:
+                    np.testing.assert_allclose(g[adj].to_numpy(), p3.holm_adjust(g[raw].to_numpy()), rtol=0, atol=1e-15)
+        lab = pd.read_csv(P3_OUT / "stage3_external_validation_auc.csv")
+        nri_labels = lab.loc[lab["eval_type"].str.startswith("NRI_IDI"), "model"]
+        self.assertTrue(len(nri_labels) and nri_labels.str.contains(r"p_t25=").all())
+
+    def test_manuscript_table9_quotes_primary_holm_values(self):
+        f = P3_OUT / "stage3_frozen_validation_nri_idi.csv"
+        if not f.exists():
+            self.skipTest("missing stage3_frozen_validation_nri_idi.csv")
+        d = pd.read_csv(f)
+        d = d[d.cohort.str.startswith("2017_2020")].set_index(["endpoint", "comparison"])
+        ms = (ROOT / "MANUSCRIPT_METHODS_AND_RESULTS.md").read_text()
+        # (endpoint row in Table 9, comparison, statistic, value quoted in the manuscript)
+        quoted = [("HOMA-IR >= 2.5", "WHtR", "nri", "0.33"), ("Dysglycemia (HbA1c>=5.7% or DM)", "WHtR", "nri", "0.021"),
+                  ("Diabetes (HbA1c>=6.5% or DM)", "WHtR", "idi", "0.048"), ("Hypertension", "BMI", "nri", "0.066"),
+                  ("Hypertension", "BMI", "idi", "0.11"), ("Hypertension", "WHtR", "nri", "0.20")]
+        for ep, ref, stat, txt in quoted:
+            row = d.loc[(ep, f"AgeSex+OMRI vs AgeSex+{ref}")]
+            dec = len(txt.split(".")[1])
+            self.assertEqual(f"{row[f'{stat}_p_t_df_holm_14']:.{dec}f}", txt, (ep, ref, stat))
+            self.assertNotEqual(f"{row[f'{stat}_p_normal_ref_holm_14_supplementary']:.{dec}f}", txt, (ep, ref, stat))
+            self.assertIn(f"p {txt}", ms)
