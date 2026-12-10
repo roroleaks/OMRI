@@ -124,8 +124,10 @@ def main() -> int:
       "listed in §9: none of them was blocked by missing raw data.\n\n")
     w("**Conventions.**\n\n"
       "- **Survey design:** all estimates are survey-weighted. Strata (`SDMVSTRA`) and PSUs (`SDMVPSU`) are respected throughout.\n"
-      "- **Confidence intervals:** 95 % percentile intervals from a Rao-Wu rescaling bootstrap of PSUs within strata "
-      "(m_h = n_h − 1, weights × n_h/m_h). Model predictions are held fixed in the bootstrap. B = 500 unless the table says otherwise.\n"
+      "- **Confidence intervals:** 95 % design-based *t* intervals from a Rao-Wu rescaling bootstrap of PSUs within strata "
+      "(m_h = n_h − 1, weights × n_h/m_h): g⁻¹(g(est) ± t(design df, 0.975) × SD of g over replicates), with g = identity, log "
+      "(O/E, OR) or logit (proportions), and df = 15 (2021–2023) or 25 (2017–2020) (remediation R1, "
+      "`audit/OMRI_CONFIDENCE_INTERVAL_REMEDIATION.md`). Model predictions are held fixed in the bootstrap. B = 500 unless the table says otherwise.\n"
       "- **p-values:** bootstrap Wald statistics referred to *t* with the design df (15 for 2021–2023, 25 for 2017–2020). "
       "Holm adjustment is applied over the 14 comparisons (7 endpoints × {BMI, WHtR}).\n"
       "- **Models:** \"AgeSex+X\" is a survey-weighted logistic model with a 4-df natural cubic age spline × sex plus index X. "
@@ -432,16 +434,16 @@ def main() -> int:
 
     # ------------------------------------------------------------------ 9 not completed
     w("## 9. Analyses not completed\n\n")
-    w("The raw NHANES files **were available**, and every analysis listed above was executed on them. The following were **not** run. "
+    w("The raw NHANES files **were available**, and every analysis listed above was executed on them. The following were **not** run, except the two marked Done (added by the 2026-12-10 remediation). "
       "None of them was blocked by missing raw NHANES data; each is either outside the repair scope or needs data that NHANES does not provide.\n\n")
     w(table(["Analysis", "Status", "What it needs"], [
         ["Validation in an independent (non-NHANES, non-US) population", "Not possible here", "External cohort data"],
         ["Prospective outcomes (incident diabetes, CVD, mortality)", "Not possible here", "Longitudinal data, e.g. NHANES–NDI linkage"],
-        ["Cross-cycle laboratory assay comparability", "Not done", "Review of CDC laboratory documentation"],
+        ["Cross-cycle laboratory assay comparability", "Done (remediation R3): see `audit/OMRI_LAB_ASSAY_COMPARABILITY.md`", "HDL-C and insulin comparability not verifiable from CDC/NCHS documentation"],
         ["Decision-curve analysis", "Not done", "Feasible with current data; a defined clinical decision"],
         ["Calibration and AUC by race/ethnicity", "Not done", "Feasible with current data (`RIDRETH3`)"],
         ["Bootstrap that refits the models in each replicate", "Not done", "Feasible; adds derivation uncertainty to the CIs"],
-        ["Lipid-medication routing sensitivity (C13)", "Not done", "Feasible; changes an outcome definition, so needs the authors' decision"],
+        ["Lipid-medication routing sensitivity (C13)", "Done (remediation R2): see `audit/OMRI_CHOLESTEROL_ROUTING_REMEDIATION.md`", "Individual-level item equivalence not verifiable (2021–2023 lacks BPQ060/BPQ090D)"],
         ["Adopting a recalibrated OMRI-Clinical", "Evaluated (§4.3), not applied", "The authors' decision; a further cohort to validate it"],
     ]))
 

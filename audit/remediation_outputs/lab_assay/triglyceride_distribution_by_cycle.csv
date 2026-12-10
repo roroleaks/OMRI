@@ -1,0 +1,3 @@
+cycle,method,n_fasting_TG,weighted_mean_TG,weighted_median_TG,weighted_pct_TG_ge_150_as_measured
+2021_2023,"new (non-glycerol-blanked, Cobas 8000)",2772,118.51372424811937,97.0,21.134229312277643
+2017_2020,"old (glycerol-blanked, Cobas 6000)",3687,109.31122239587548,88.0,19.48526287150876

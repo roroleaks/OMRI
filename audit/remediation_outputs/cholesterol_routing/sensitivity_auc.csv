@@ -1,0 +1,121 @@
+endpoint,definition,cycle,model,n,auc,ci_low,ci_high,design_df,fit
+Dyslipidemia,D1 original,2021_2023,AgeSex+OMRI,2772,0.7432003959995324,0.7159226313951121,0.7704781606039526,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D1 original,2021_2023,AgeSex+BMI,2772,0.7100525928353566,0.6855941743069048,0.7345110113638084,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D1 original,2021_2023,AgeSex+WHtR,2772,0.7263366117309499,0.7005840326179509,0.7520891908439489,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D1 original,2021_2023,AgeSex only,2772,0.6419774660020109,0.6183939381484327,0.6655609938555891,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D1 original,2017_2020,AgeSex+OMRI,3687,0.7171087606843375,0.6863787877487987,0.7478387336198763,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D1 original,2017_2020,AgeSex+BMI,3687,0.7021174221506978,0.6744682798121062,0.7297665644892894,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D1 original,2017_2020,AgeSex+WHtR,3687,0.7138019269242725,0.683293954875837,0.7443098989727079,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D1 original,2017_2020,AgeSex only,3687,0.6308004474092861,0.6023034524610384,0.6592974423575337,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D1s strict missing,2021_2023,AgeSex+OMRI,2769,0.7440603888841523,0.716546567710301,0.7715742100580035,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D1s strict missing,2021_2023,AgeSex+BMI,2769,0.7108516346140427,0.6860749678386221,0.7356283013894632,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D1s strict missing,2021_2023,AgeSex+WHtR,2769,0.727249116755823,0.7011103456315948,0.7533878878800513,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D1s strict missing,2021_2023,AgeSex only,2769,0.6426456179157772,0.6189763242044647,0.6663149116270898,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D1s strict missing,2017_2020,AgeSex+OMRI,3592,0.7227467638640076,0.6907827069543412,0.754710820773674,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D1s strict missing,2017_2020,AgeSex+BMI,3592,0.7062131750394056,0.6773821330955726,0.7350442169832386,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D1s strict missing,2017_2020,AgeSex+WHtR,3592,0.7186415635139434,0.6864991293879313,0.7507839976399554,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D1s strict missing,2017_2020,AgeSex only,3592,0.6347218190914922,0.6060076666357916,0.6634359715471927,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI,2772,0.7294690521776968,0.7027220267552311,0.7562160776001624,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+BMI,2772,0.6949175242733289,0.671227107223935,0.7186079413227228,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+WHtR,2772,0.7129596958670834,0.6871083607567764,0.7388110309773904,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex only,2772,0.6215548865508783,0.5986755610288308,0.6444342120729258,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI,3687,0.7103048176008071,0.6804602034664493,0.7401494317351649,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+BMI,3687,0.6946813679376659,0.6665342714441334,0.7228284644311984,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+WHtR,3687,0.706722569311807,0.6764790190051932,0.7369661196184207,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex only,3687,0.615893587185471,0.5857124461572161,0.646074728213726,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D3 laboratory only,2021_2023,AgeSex+OMRI,2772,0.7170209370142175,0.6870381271950814,0.7470037468333537,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D3 laboratory only,2021_2023,AgeSex+BMI,2772,0.6739147221408374,0.6469496492296405,0.7008797950520342,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D3 laboratory only,2021_2023,AgeSex+WHtR,2772,0.6963415860931885,0.6652553705390077,0.7274278016473693,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D3 laboratory only,2021_2023,AgeSex only,2772,0.546178074593596,0.5157835905573069,0.5765725586298851,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D3 laboratory only,2017_2020,AgeSex+OMRI,3687,0.7024665212558909,0.6755847222512941,0.7293483202604878,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D3 laboratory only,2017_2020,AgeSex+BMI,3687,0.6858014155381373,0.6597553588298345,0.7118474722464402,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D3 laboratory only,2017_2020,AgeSex+WHtR,3687,0.7004195760048276,0.6718342702932333,0.729004881716422,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D3 laboratory only,2017_2020,AgeSex only,3687,0.5538244539632959,0.5341243819098915,0.5735245260167003,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D4 untreated only,2021_2023,AgeSex+OMRI,1985,0.724411950683676,0.6902426223207706,0.7585812790465815,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D4 untreated only,2021_2023,AgeSex+BMI,1985,0.6841075432683273,0.6499687038082085,0.7182463827284462,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D4 untreated only,2021_2023,AgeSex+WHtR,1985,0.705563984260029,0.6695451629402959,0.7415828055797621,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D4 untreated only,2021_2023,AgeSex only,1985,0.5607700188852714,0.5224657703681883,0.5990742674023546,15,fitted on 2021-2023 under this definition
+Dyslipidemia,D4 untreated only,2017_2020,AgeSex+OMRI,2750,0.7063484285525353,0.669012147467223,0.7436847096378476,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D4 untreated only,2017_2020,AgeSex+BMI,2750,0.6878125783841991,0.6549073424545635,0.7207178143138346,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D4 untreated only,2017_2020,AgeSex+WHtR,2750,0.7046931452977855,0.6685570166940186,0.7408292739015524,25,"fitted on 2021-2023 under this definition, applied frozen"
+Dyslipidemia,D4 untreated only,2017_2020,AgeSex only,2750,0.5557186728056189,0.5255769587093364,0.5858603869019015,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D1 original,2021_2023,AgeSex+OMRI,2731,0.8246264014510984,0.8053227172762699,0.843930085625927,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D1 original,2021_2023,AgeSex+BMI,2731,0.8000599962320114,0.7838556383548778,0.816264354109145,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D1 original,2021_2023,AgeSex+WHtR,2731,0.8134250894742071,0.7935595557496459,0.8332906231987683,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D1 original,2021_2023,AgeSex only,2731,0.7511609273239832,0.7332345103916583,0.7690873442563081,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D1 original,2017_2020,AgeSex+OMRI,3413,0.8066801892340014,0.7856133828979648,0.8277469955700381,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D1 original,2017_2020,AgeSex+BMI,3413,0.794291004372128,0.7713257362611526,0.8172562724831033,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D1 original,2017_2020,AgeSex+WHtR,3413,0.8003347779451154,0.77719782448858,0.8234717314016509,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D1 original,2017_2020,AgeSex only,3413,0.7369918554307833,0.7167768026060101,0.7572069082555565,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D1s strict missing,2021_2023,AgeSex+OMRI,2731,0.8246264014510984,0.8053227172762699,0.843930085625927,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D1s strict missing,2021_2023,AgeSex+BMI,2731,0.8000599962320114,0.7838556383548778,0.816264354109145,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D1s strict missing,2021_2023,AgeSex+WHtR,2731,0.8134250894742071,0.7935595557496459,0.8332906231987683,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D1s strict missing,2021_2023,AgeSex only,2731,0.7511609273239832,0.7332345103916583,0.7690873442563081,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D1s strict missing,2017_2020,AgeSex+OMRI,3369,0.8095300458696324,0.7897451693117479,0.8293149224275169,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D1s strict missing,2017_2020,AgeSex+BMI,3369,0.7973422856020532,0.7761060341461524,0.818578537057954,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D1s strict missing,2017_2020,AgeSex+WHtR,3369,0.8032859485294984,0.7815440608184533,0.8250278362405435,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D1s strict missing,2017_2020,AgeSex only,3369,0.7399364761520719,0.7198658519202858,0.760007100383858,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI,2731,0.8193381716868727,0.8004904339680012,0.8381859094057442,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+BMI,2731,0.7945902815185277,0.7792088531296939,0.8099717099073616,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+WHtR,2731,0.8084086508556944,0.7890115942608589,0.8278057074505298,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex only,2731,0.7446056301350975,0.7267520323133267,0.7624592279568683,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI,3413,0.80712896778531,0.7879054723735216,0.8263524631970983,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+BMI,3413,0.7949719100166895,0.7738686282008713,0.8160751918325078,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+WHtR,3413,0.8007906299594376,0.7796818960667746,0.8218993638521006,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex only,3413,0.7374168656269778,0.7197611073489782,0.7550726239049774,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D3 laboratory only,2021_2023,AgeSex+OMRI,2731,0.7894141629001238,0.7690316146775598,0.8097967111226878,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D3 laboratory only,2021_2023,AgeSex+BMI,2731,0.762719198117048,0.7453268040979742,0.7801115921361218,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D3 laboratory only,2021_2023,AgeSex+WHtR,2731,0.7767822947842576,0.7569077977513848,0.7966567918171304,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D3 laboratory only,2021_2023,AgeSex only,2731,0.6991464401185948,0.6789092610865314,0.7193836191506583,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D3 laboratory only,2017_2020,AgeSex+OMRI,3413,0.7793113199031472,0.7501927347279563,0.808429905078338,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D3 laboratory only,2017_2020,AgeSex+BMI,3413,0.7711144776519469,0.7417720927495182,0.8004568625543755,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D3 laboratory only,2017_2020,AgeSex+WHtR,3413,0.775533206481192,0.7462619549305338,0.8048044580318501,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D3 laboratory only,2017_2020,AgeSex only,3413,0.7024022919372136,0.6806342861345807,0.7241702977398465,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D4 untreated only,2021_2023,AgeSex+OMRI,1952,0.7796846413180631,0.7516128653252591,0.8077564173108672,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D4 untreated only,2021_2023,AgeSex+BMI,1952,0.7518756262721329,0.7262868875885614,0.7774643649557044,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D4 untreated only,2021_2023,AgeSex+WHtR,1952,0.7680000098947019,0.7401237045356096,0.7958763152537941,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D4 untreated only,2021_2023,AgeSex only,1952,0.6703701183353169,0.6488178390769419,0.6919223975936919,15,fitted on 2021-2023 under this definition
+Non-waist MetS,D4 untreated only,2017_2020,AgeSex+OMRI,2547,0.7662611851132659,0.7365548093021719,0.7959675609243599,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D4 untreated only,2017_2020,AgeSex+BMI,2547,0.7530912989266605,0.7229051421005536,0.7832774557527674,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D4 untreated only,2017_2020,AgeSex+WHtR,2547,0.7597500532196038,0.7279882272074018,0.7915118792318058,25,"fitted on 2021-2023 under this definition, applied frozen"
+Non-waist MetS,D4 untreated only,2017_2020,AgeSex only,2547,0.669596133542682,0.6484025261714285,0.6907897409139355,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D1 original,2021_2023,AgeSex+OMRI,2731,0.8616269142614283,0.843881260506244,0.8793725680166127,15,fitted on 2021-2023 under this definition
+Full MetS,D1 original,2021_2023,AgeSex+BMI,2731,0.8286944562529094,0.8115938987872687,0.84579501371855,15,fitted on 2021-2023 under this definition
+Full MetS,D1 original,2021_2023,AgeSex+WHtR,2731,0.8457384351748333,0.8276184597078283,0.8638584106418382,15,fitted on 2021-2023 under this definition
+Full MetS,D1 original,2021_2023,AgeSex only,2731,0.7349526195822274,0.7138483952802902,0.7560568438841645,15,fitted on 2021-2023 under this definition
+Full MetS,D1 original,2017_2020,AgeSex+OMRI,3413,0.855756436096195,0.8353511101602793,0.8761617620321107,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D1 original,2017_2020,AgeSex+BMI,3413,0.8378077044766414,0.8157735887528113,0.8598418202004716,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D1 original,2017_2020,AgeSex+WHtR,3413,0.8473468597029011,0.8260877172710248,0.8686060021347775,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D1 original,2017_2020,AgeSex only,3413,0.7279934421508045,0.7018124922619178,0.7541743920396913,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D1s strict missing,2021_2023,AgeSex+OMRI,2731,0.8616269142614283,0.843881260506244,0.8793725680166127,15,fitted on 2021-2023 under this definition
+Full MetS,D1s strict missing,2021_2023,AgeSex+BMI,2731,0.8286944562529094,0.8115938987872687,0.84579501371855,15,fitted on 2021-2023 under this definition
+Full MetS,D1s strict missing,2021_2023,AgeSex+WHtR,2731,0.8457384351748333,0.8276184597078283,0.8638584106418382,15,fitted on 2021-2023 under this definition
+Full MetS,D1s strict missing,2021_2023,AgeSex only,2731,0.7349526195822274,0.7138483952802902,0.7560568438841645,15,fitted on 2021-2023 under this definition
+Full MetS,D1s strict missing,2017_2020,AgeSex+OMRI,3385,0.8598938660751905,0.8419527122551783,0.8778350198952026,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D1s strict missing,2017_2020,AgeSex+BMI,3385,0.8411814465803543,0.82139534807314,0.8609675450875687,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D1s strict missing,2017_2020,AgeSex+WHtR,3385,0.8510704731225626,0.8317338914883305,0.8704070547567946,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D1s strict missing,2017_2020,AgeSex only,3385,0.7298384524379645,0.7042329915157247,0.7554439133602043,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI,2731,0.8607430260704184,0.8432572850624884,0.8782287670783484,15,fitted on 2021-2023 under this definition
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+BMI,2731,0.8263485251725666,0.8097469023608208,0.8429501479843124,15,fitted on 2021-2023 under this definition
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+WHtR,2731,0.8444290099363685,0.8264124003449487,0.8624456195277883,15,fitted on 2021-2023 under this definition
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex only,2731,0.7266731958408431,0.7041887789409808,0.7491576127407055,15,fitted on 2021-2023 under this definition
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI,3413,0.8529155864627446,0.8339764684082827,0.8718547045172065,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+BMI,3413,0.8358041437509743,0.8142088911590767,0.857399396342872,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+WHtR,3413,0.8446054847281252,0.8243895218418649,0.8648214476143856,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex only,3413,0.7220516664406659,0.6962759697175234,0.7478273631638084,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D3 laboratory only,2021_2023,AgeSex+OMRI,2731,0.8523301322536616,0.8310214929404948,0.8736387715668285,15,fitted on 2021-2023 under this definition
+Full MetS,D3 laboratory only,2021_2023,AgeSex+BMI,2731,0.815346553549628,0.7933476354880985,0.8373454716111576,15,fitted on 2021-2023 under this definition
+Full MetS,D3 laboratory only,2021_2023,AgeSex+WHtR,2731,0.8340368682071243,0.8119951777894355,0.8560785586248131,15,fitted on 2021-2023 under this definition
+Full MetS,D3 laboratory only,2021_2023,AgeSex only,2731,0.6755784145770262,0.6496603745636121,0.7014964545904402,15,fitted on 2021-2023 under this definition
+Full MetS,D3 laboratory only,2017_2020,AgeSex+OMRI,3413,0.839726018557432,0.8158623934576894,0.8635896436571746,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D3 laboratory only,2017_2020,AgeSex+BMI,3413,0.8239615364046412,0.7968123694554691,0.8511107033538133,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D3 laboratory only,2017_2020,AgeSex+WHtR,3413,0.8335558208328432,0.8087598791801346,0.8583517624855518,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D3 laboratory only,2017_2020,AgeSex only,3413,0.6668636354099814,0.63869441796728,0.6950328528526828,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D4 untreated only,2021_2023,AgeSex+OMRI,1952,0.8458927285221715,0.8156150336731971,0.8761704233711458,15,fitted on 2021-2023 under this definition
+Full MetS,D4 untreated only,2021_2023,AgeSex+BMI,1952,0.8110130323420541,0.7784413727782967,0.8435846919058115,15,fitted on 2021-2023 under this definition
+Full MetS,D4 untreated only,2021_2023,AgeSex+WHtR,1952,0.8293959828268512,0.7982815253216649,0.8605104403320376,15,fitted on 2021-2023 under this definition
+Full MetS,D4 untreated only,2021_2023,AgeSex only,1952,0.6626696372409145,0.6317434730370377,0.6935958014447914,15,fitted on 2021-2023 under this definition
+Full MetS,D4 untreated only,2017_2020,AgeSex+OMRI,2547,0.8369921051345951,0.8141942963439998,0.8597899139251904,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D4 untreated only,2017_2020,AgeSex+BMI,2547,0.815877568771157,0.7915321833493764,0.8402229541929377,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D4 untreated only,2017_2020,AgeSex+WHtR,2547,0.8276716373118634,0.8038837870440817,0.8514594875796452,25,"fitted on 2021-2023 under this definition, applied frozen"
+Full MetS,D4 untreated only,2017_2020,AgeSex only,2547,0.6434523313642229,0.6086662981166664,0.6782383646117793,25,"fitted on 2021-2023 under this definition, applied frozen"

@@ -1,0 +1,7 @@
+cycle,group,n,n_on_meds,weighted_pct_on_lipid_meds,ci_low,ci_high,design_df,method
+2021_2023,all,2731,771,21.819733705980905,19.585826406273473,24.231656164342265,15,"survey-weighted proportion, Taylor SE, logit t(design df) CI"
+2021_2023,BPQ080 = 1 (told high cholesterol),1140,692,55.8377819881235,51.19953402904186,60.37635812024318,15,"survey-weighted proportion, Taylor SE, logit t(design df) CI"
+2021_2023,BPQ080 != 1,1591,79,3.241769965094744,2.689960270019797,3.9022368064347397,15,"survey-weighted proportion, Taylor SE, logit t(design df) CI"
+2017_2020,all,3413,741,19.715977440536868,17.153655069777166,22.556834486159296,25,"survey-weighted proportion, Taylor SE, logit t(design df) CI"
+2017_2020,BPQ080 = 1 (told high cholesterol),1227,653,49.82470239532208,42.96034605516795,56.69567311674911,25,"survey-weighted proportion, Taylor SE, logit t(design df) CI"
+2017_2020,BPQ080 != 1,2186,88,3.7863984243769395,2.5595113522374353,5.567782465151231,25,"survey-weighted proportion, Taylor SE, logit t(design df) CI"

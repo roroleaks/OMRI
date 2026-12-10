@@ -5,7 +5,7 @@ Each audit part preserved the outputs as they stood after that part; later parts
 (D2, D9-D12). This script therefore looks, for every output file of a fresh run, for its newest preserved
 copy in this order:
 
-    audit/part6_outputs/phase3_D12  >  audit/part5_outputs  >  audit/part4_outputs  >  audit/part3_outputs
+    audit/remediation_outputs/after_remediation (R1 interval change)  >  audit/part6_outputs/phase3_D12  >  audit/part5_outputs  >  audit/part4_outputs  >  audit/part3_outputs
     >  audit/part2_outputs  >  audit/repaired_outputs
 
 (audit/baseline_outputs holds the unmodified pre-audit run and is deliberately not used.)
@@ -30,6 +30,8 @@ AUDIT = Path(__file__).resolve().parent
 FOLDERS = ("NHANES_2021_2023_feasibility", "NHANES_2021_2023_phase2", "NHANES_2021_2023_phase3")
 # (preserved directory, which run folder it mirrors), newest first
 PRESERVED = [
+    (AUDIT / "remediation_outputs" / "after_remediation" / "NHANES_2021_2023_phase3", "NHANES_2021_2023_phase3"),
+    (AUDIT / "remediation_outputs" / "after_remediation" / "NHANES_2021_2023_phase2", "NHANES_2021_2023_phase2"),
     (AUDIT / "part6_outputs" / "phase3_D12", "NHANES_2021_2023_phase3"),
     (AUDIT / "part5_outputs", "NHANES_2021_2023_phase3"),
     (AUDIT / "part4_outputs" / "NHANES_2021_2023_phase3", "NHANES_2021_2023_phase3"),

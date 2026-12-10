@@ -253,9 +253,9 @@ def bootstrap_checks(cohorts: dict) -> pd.DataFrame:
         sc = s.BMI.to_numpy()
         r1 = p3.svy_auc_ci(y, sc, ww, a, b, B=500, seed=42)
         r2 = p3.svy_auc_ci(y, sc, ww, a, b, B=500, seed=42)
-        add(cyc, "(e) same seed, two runs: identical percentile CI", bool(r1 == r2))
+        add(cyc, "(e) same seed, two runs: identical 95% CI (design-based t interval since remediation R1)", bool(r1 == r2))
         lo, hi = zip(*[p3.svy_auc_ci(y, sc, ww, a, b, B=500, seed=1000 + k)[1:] for k in range(20)])
-        add(cyc, "(e) AUC(BMI) for non-waist MetS: Monte Carlo SD of 95% CI limits over 20 seeds (B=500)",
+        add(cyc, "(e) AUC(BMI) for non-waist MetS: Monte Carlo SD of 95% CI limits (design-based t interval, R1) over 20 seeds (B=500)",
             f"AUC {r1[0]:.4f}; lower limit SD {np.std(lo, ddof=1):.4f} (range {min(lo):.4f}-{max(lo):.4f}); "
             f"upper limit SD {np.std(hi, ddof=1):.4f} (range {min(hi):.4f}-{max(hi):.4f})")
     return pd.DataFrame(out)

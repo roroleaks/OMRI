@@ -1,0 +1,32 @@
+cycle,population,item,n
+2021_2023,BPQ_L file (all aged 16+),BPQ080 != 1 and BPQ101D == 1 (reported medication without a reported high-cholesterol diagnosis),272
+2017_2020,P_BPQ file (all aged 16+),BPQ080 != 1 and BPQ100D == 1 (reached via BPQ060 = 1 and BPQ090D = 1),281
+2017_2020,P_BPQ file (all aged 16+),BPQ100D asked (BPQ090D == 1),2748
+2017_2020,P_BPQ file (all aged 16+),BPQ100D structurally skipped (BPQ090D != 1),7447
+2021_2023,anthropometric cohort,medication status = no (asked),4268
+2021_2023,anthropometric cohort,medication status = yes,1610
+2021_2023,anthropometric cohort,medication status = unknown,20
+2021_2023,anthropometric cohort,BPQ080 != 1 and medication = yes,175
+2021_2023,non-waist / full MetS sample,medication status = no (asked),1952
+2021_2023,non-waist / full MetS sample,medication status = yes,771
+2021_2023,non-waist / full MetS sample,medication status = unknown,8
+2021_2023,non-waist / full MetS sample,BPQ080 != 1 and medication = yes,79
+2021_2023,dyslipidemia sample,medication status = no (asked),1985
+2021_2023,dyslipidemia sample,medication status = yes,778
+2021_2023,dyslipidemia sample,medication status = unknown,9
+2021_2023,dyslipidemia sample,BPQ080 != 1 and medication = yes,81
+2017_2020,anthropometric cohort,medication status = no (routed out),5698
+2017_2020,anthropometric cohort,medication status = yes,1722
+2017_2020,anthropometric cohort,medication status = no (asked),630
+2017_2020,anthropometric cohort,medication status = unknown,288
+2017_2020,anthropometric cohort,BPQ080 != 1 and medication = yes,223
+2017_2020,non-waist / full MetS sample,medication status = no (routed out),2262
+2017_2020,non-waist / full MetS sample,medication status = yes,741
+2017_2020,non-waist / full MetS sample,medication status = no (asked),285
+2017_2020,non-waist / full MetS sample,medication status = unknown,125
+2017_2020,non-waist / full MetS sample,BPQ080 != 1 and medication = yes,88
+2017_2020,dyslipidemia sample,medication status = no (routed out),2442
+2017_2020,dyslipidemia sample,medication status = yes,801
+2017_2020,dyslipidemia sample,medication status = no (asked),308
+2017_2020,dyslipidemia sample,medication status = unknown,136
+2017_2020,dyslipidemia sample,BPQ080 != 1 and medication = yes,102

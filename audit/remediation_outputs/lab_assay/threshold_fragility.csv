@@ -1,0 +1,13 @@
+cycle,analyte,boundary_set,n_valid,n_in_set,weighted_pct_of_valid
+2021_2023,HbA1c (%),reported value 5.6 or 5.7 (one reporting unit either side of >= 5.7),5619,876,14.833346864551219
+2021_2023,HbA1c (%),reported value 6.4 or 6.5 (one reporting unit either side of >= 6.5),5619,118,1.802082724666523
+2021_2023,HDL-C (mg/dL),classification changes if values are 0.91 % lower (Cobas 6000 -> 8000 mean difference),5358,157,3.159966239802852
+2021_2023,HDL-C (mg/dL),classification changes if values are 0.91 % higher,5358,0,0.0
+2021_2023,Fasting glucose (mg/dL),value 99 to < 101 (within 1 % of >= 100),2731,196,8.00134642166157
+2021_2023,Triglycerides (mg/dL),new-method TG >= 150 but backward-converted TG < 150 (150 <= TG < 165.75),2772,131,4.718655053230217
+2017_2020,HbA1c (%),reported value 5.6 or 5.7 (one reporting unit either side of >= 5.7),7953,1227,14.802578893736296
+2017_2020,HbA1c (%),reported value 6.4 or 6.5 (one reporting unit either side of >= 6.5),7953,188,1.8478872928876795
+2017_2020,HDL-C (mg/dL),classification changes if values are 0.91 % lower (Cobas 6000 -> 8000 mean difference),7801,246,2.7295008686845206
+2017_2020,HDL-C (mg/dL),classification changes if values are 0.91 % higher,7801,0,0.0
+2017_2020,Fasting glucose (mg/dL),value 99 to < 101 (within 1 % of >= 100),3413,243,8.568168632302537
+2017_2020,Triglycerides (mg/dL),old-method TG < 150 but forward-converted TG >= 150 (134.6 <= TG < 150),3687,187,4.916239293820287

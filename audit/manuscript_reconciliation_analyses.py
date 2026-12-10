@@ -14,7 +14,9 @@ Outputs (audit/manuscript_outputs/):
   composite_weight_cosine.csv      cosine similarity of the composite and the non-waist MetS log-odds weights
 
 Uncertainty: Rao-Wu rescaling bootstrap of PSUs within strata (the pipeline's rao_wu_replicates),
-B = 500, percentile 95 % CIs, scores held fixed; p-values from boot_wald_p_t (t with the design df);
+B = 500, scores held fixed. 95 % CIs are design-based t intervals (design_t_ci: estimate +/- t(design df) x
+replicate SD; remediation R1); the pre-remediation percentile limits are kept in *_pct_* columns. p-values from
+boot_wald_p_t (t with the design df);
 Holm adjustment within each cohort x population family (7 endpoints x {BMI, WHtR} = 14, or
 4 x 2 = 8 for the normal-BMI subgroup). 2021-2023 values are apparent (derivation cohort).
 
@@ -32,7 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import omri_calculator as oc  # noqa: E402
 from phase3_clinical_and_composite import (  # noqa: E402
-    NESTED_ENDPOINTS, boot_wald_p_t, design_df, holm_adjust, rao_wu_replicates, svy_auc)
+    NESTED_ENDPOINTS, boot_wald_p_t, design_df, design_t_ci, holm_adjust, rao_wu_replicates, svy_auc)
 
 P3 = Path("NHANES_2021_2023_phase3")
 OUT = ROOT / "audit" / "manuscript_outputs"
@@ -93,24 +95,31 @@ def main() -> int:
                     scores["OMRI-Clinical"] = s["OMRI_Clinical"].to_numpy()
                 point = {k: svy_auc(y, v, w) for k, v in scores.items()}
                 reps = boot_aucs(s, ep, wc, scores)
+                ci = {k: design_t_ci(point[k], reps[k], ddf) for k in scores}
                 if population == "all adults":
-                    r = reps["OMRI-Clinical"]
+                    c = ci["OMRI-Clinical"]
                     cross.append({"cohort": cohort, "endpoint": label, "n": len(s), "events_unw": int(y.sum()),
-                                  "auc": point["OMRI-Clinical"], "ci_low": np.percentile(r, 2.5),
-                                  "ci_high": np.percentile(r, 97.5)})
+                                  "auc": point["OMRI-Clinical"], "ci_low": c["ci_low"], "ci_high": c["ci_high"],
+                                  "ci_pct_low": c["ci_pct_low"], "ci_pct_high": c["ci_pct_high"], "design_df": ddf})
                 for comp in ("WHtR", "BMI"):
                     diff = point["OMRI-Anthro"] - point[comp]
                     bd = reps["OMRI-Anthro"] - reps[comp]
+                    cd = design_t_ci(diff, bd, ddf)
                     fam.append({"cohort": cohort, "population": population, "endpoint": label, "n": len(s),
                                 "events_unw": int(y.sum()), "auc_omri_anthro": point["OMRI-Anthro"],
-                                "auc_omri_anthro_ci_low": np.percentile(reps["OMRI-Anthro"], 2.5),
-                                "auc_omri_anthro_ci_high": np.percentile(reps["OMRI-Anthro"], 97.5),
+                                "auc_omri_anthro_ci_low": ci["OMRI-Anthro"]["ci_low"],
+                                "auc_omri_anthro_ci_high": ci["OMRI-Anthro"]["ci_high"],
                                 "comparator": comp, "auc_comparator": point[comp],
-                                "auc_comparator_ci_low": np.percentile(reps[comp], 2.5),
-                                "auc_comparator_ci_high": np.percentile(reps[comp], 97.5),
-                                "difference": diff, "diff_ci_low": np.percentile(bd, 2.5),
-                                "diff_ci_high": np.percentile(bd, 97.5), "design_df": ddf,
-                                "p_t_df": boot_wald_p_t(diff, bd, ddf)})
+                                "auc_comparator_ci_low": ci[comp]["ci_low"],
+                                "auc_comparator_ci_high": ci[comp]["ci_high"],
+                                "difference": diff, "diff_ci_low": cd["ci_low"],
+                                "diff_ci_high": cd["ci_high"], "design_df": ddf,
+                                "p_t_df": boot_wald_p_t(diff, bd, ddf),
+                                "auc_omri_anthro_ci_pct_low": ci["OMRI-Anthro"]["ci_pct_low"],
+                                "auc_omri_anthro_ci_pct_high": ci["OMRI-Anthro"]["ci_pct_high"],
+                                "auc_comparator_ci_pct_low": ci[comp]["ci_pct_low"],
+                                "auc_comparator_ci_pct_high": ci[comp]["ci_pct_high"],
+                                "diff_ci_pct_low": cd["ci_pct_low"], "diff_ci_pct_high": cd["ci_pct_high"]})
             ph = holm_adjust(np.array([r["p_t_df"] for r in fam]))
             for r, p in zip(fam, ph):
                 r["p_t_df_holm"] = p

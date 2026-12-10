@@ -1,0 +1,12 @@
+stage,unweighted_n
+BMX_L records,8860
+Adults age >= 18,6337
+Adults with all 4 anthropometrics,5932
+Adults identified pregnant,41
+Final anthropometric cohort (WTMEC2YR > 0),5898
+Cohort with HbA1c & WTPH2YR > 0,5619
+Cohort with HDL & WTPH2YR > 0,5358
+Cohort with Glucose + Insulin (raw),2962
+Cohort with Glucose + Insulin & WTSAF2YR > 0,2746
+Cohort with Triglycerides (raw),2992
+Cohort with Triglycerides & WTSAF2YR > 0,2772

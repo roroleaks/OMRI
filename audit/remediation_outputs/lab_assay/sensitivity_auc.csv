@@ -1,0 +1,61 @@
+scenario,endpoint,cycle,model,n,auc,ci_low,ci_high,design_df,fit
+T0 as measured,Dyslipidemia,2021_2023,AgeSex+OMRI,2772,0.7432003959995324,0.7159226313951121,0.7704781606039526,15,original frozen models (2021-2023 as measured)
+T0 as measured,Dyslipidemia,2021_2023,AgeSex+BMI,2772,0.7100525928353566,0.6855941743069048,0.7345110113638084,15,original frozen models (2021-2023 as measured)
+T0 as measured,Dyslipidemia,2021_2023,AgeSex+WHtR,2772,0.7263366117309499,0.7005840326179509,0.7520891908439489,15,original frozen models (2021-2023 as measured)
+T0 as measured,Dyslipidemia,2021_2023,AgeSex only,2772,0.6419774660020109,0.6183939381484327,0.6655609938555891,15,original frozen models (2021-2023 as measured)
+T0 as measured,Dyslipidemia,2017_2020,AgeSex+OMRI,3687,0.7171087606843375,0.6863787877487987,0.7478387336198763,25,original frozen models (2021-2023 as measured)
+T0 as measured,Dyslipidemia,2017_2020,AgeSex+BMI,3687,0.7021174221506978,0.6744682798121062,0.7297665644892894,25,original frozen models (2021-2023 as measured)
+T0 as measured,Dyslipidemia,2017_2020,AgeSex+WHtR,3687,0.7138019269242725,0.683293954875837,0.7443098989727079,25,original frozen models (2021-2023 as measured)
+T0 as measured,Dyslipidemia,2017_2020,AgeSex only,3687,0.6308004474092861,0.6023034524610384,0.6592974423575337,25,original frozen models (2021-2023 as measured)
+T0 as measured,Non-waist MetS,2021_2023,AgeSex+OMRI,2731,0.8246264014510984,0.8053227172762699,0.843930085625927,15,original frozen models (2021-2023 as measured)
+T0 as measured,Non-waist MetS,2021_2023,AgeSex+BMI,2731,0.8000599962320114,0.7838556383548778,0.816264354109145,15,original frozen models (2021-2023 as measured)
+T0 as measured,Non-waist MetS,2021_2023,AgeSex+WHtR,2731,0.8134250894742071,0.7935595557496459,0.8332906231987683,15,original frozen models (2021-2023 as measured)
+T0 as measured,Non-waist MetS,2021_2023,AgeSex only,2731,0.7511609273239832,0.7332345103916583,0.7690873442563081,15,original frozen models (2021-2023 as measured)
+T0 as measured,Non-waist MetS,2017_2020,AgeSex+OMRI,3413,0.8066801892340014,0.7856133828979648,0.8277469955700381,25,original frozen models (2021-2023 as measured)
+T0 as measured,Non-waist MetS,2017_2020,AgeSex+BMI,3413,0.794291004372128,0.7713257362611526,0.8172562724831033,25,original frozen models (2021-2023 as measured)
+T0 as measured,Non-waist MetS,2017_2020,AgeSex+WHtR,3413,0.8003347779451154,0.77719782448858,0.8234717314016509,25,original frozen models (2021-2023 as measured)
+T0 as measured,Non-waist MetS,2017_2020,AgeSex only,3413,0.7369918554307833,0.7167768026060101,0.7572069082555565,25,original frozen models (2021-2023 as measured)
+T0 as measured,Full MetS,2021_2023,AgeSex+OMRI,2731,0.8616269142614283,0.843881260506244,0.8793725680166127,15,original frozen models (2021-2023 as measured)
+T0 as measured,Full MetS,2021_2023,AgeSex+BMI,2731,0.8286944562529094,0.8115938987872687,0.84579501371855,15,original frozen models (2021-2023 as measured)
+T0 as measured,Full MetS,2021_2023,AgeSex+WHtR,2731,0.8457384351748333,0.8276184597078283,0.8638584106418382,15,original frozen models (2021-2023 as measured)
+T0 as measured,Full MetS,2021_2023,AgeSex only,2731,0.7349526195822274,0.7138483952802902,0.7560568438841645,15,original frozen models (2021-2023 as measured)
+T0 as measured,Full MetS,2017_2020,AgeSex+OMRI,3413,0.855756436096195,0.8353511101602793,0.8761617620321107,25,original frozen models (2021-2023 as measured)
+T0 as measured,Full MetS,2017_2020,AgeSex+BMI,3413,0.8378077044766414,0.8157735887528113,0.8598418202004716,25,original frozen models (2021-2023 as measured)
+T0 as measured,Full MetS,2017_2020,AgeSex+WHtR,3413,0.8473468597029011,0.8260877172710248,0.8686060021347775,25,original frozen models (2021-2023 as measured)
+T0 as measured,Full MetS,2017_2020,AgeSex only,3413,0.7279934421508045,0.7018124922619178,0.7541743920396913,25,original frozen models (2021-2023 as measured)
+"T1 backward (2021-2023 on old scale), models re-derived",Dyslipidemia,2021_2023,AgeSex+OMRI,2772,0.7423851940063044,0.7181212833078462,0.7666491047047627,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Dyslipidemia,2021_2023,AgeSex+BMI,2772,0.7105580365014738,0.6910470066658695,0.730069066337078,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Dyslipidemia,2021_2023,AgeSex+WHtR,2772,0.7261349208598737,0.704835103039158,0.7474347386805895,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Dyslipidemia,2021_2023,AgeSex only,2772,0.6438899457736305,0.6226606947083687,0.6651191968388922,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Dyslipidemia,2017_2020,AgeSex+OMRI,3687,0.7178750612500305,0.6871867988812198,0.7485633236188413,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Dyslipidemia,2017_2020,AgeSex+BMI,3687,0.7036546880032956,0.6756163764142645,0.7316929995923266,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Dyslipidemia,2017_2020,AgeSex+WHtR,3687,0.7148128814032955,0.6843624100843468,0.7452633527222441,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Dyslipidemia,2017_2020,AgeSex only,3687,0.6333738850067597,0.603301176918157,0.6634465930953625,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Non-waist MetS,2021_2023,AgeSex+OMRI,2731,0.8238193890504587,0.8058526020465754,0.841786176054342,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Non-waist MetS,2021_2023,AgeSex+BMI,2731,0.7989239719207633,0.7835983722236878,0.8142495716178387,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Non-waist MetS,2021_2023,AgeSex+WHtR,2731,0.8121280168171824,0.7937806240061338,0.830475409628231,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Non-waist MetS,2021_2023,AgeSex only,2731,0.751570468005417,0.7337272514326589,0.7694136845781752,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Non-waist MetS,2017_2020,AgeSex+OMRI,3413,0.8071177980311954,0.7864960483324703,0.8277395477299205,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Non-waist MetS,2017_2020,AgeSex+BMI,3413,0.7943913570419598,0.7722112969590561,0.8165714171248636,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Non-waist MetS,2017_2020,AgeSex+WHtR,3413,0.8005573114689383,0.7781053356317763,0.8230092873061002,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Non-waist MetS,2017_2020,AgeSex only,3413,0.7376073065286071,0.7173129685605482,0.757901644496666,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Full MetS,2021_2023,AgeSex+OMRI,2731,0.8609625560397337,0.8429878787206411,0.8789372333588263,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Full MetS,2021_2023,AgeSex+BMI,2731,0.8275296117013621,0.8097326736207794,0.8453265497819448,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Full MetS,2021_2023,AgeSex+WHtR,2731,0.8444740622391604,0.8256162926388901,0.8633318318394307,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Full MetS,2021_2023,AgeSex only,2731,0.7359316509370819,0.7147694250281351,0.7570938768460287,15,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Full MetS,2017_2020,AgeSex+OMRI,3413,0.8561782720514405,0.8361613728834886,0.8761951712193924,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Full MetS,2017_2020,AgeSex+BMI,3413,0.8375077270824623,0.8158608160608164,0.8591546381041083,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Full MetS,2017_2020,AgeSex+WHtR,3413,0.8474213995479044,0.8264354440005621,0.8684073550952467,25,re-derived on 2021-2023 under this scenario
+"T1 backward (2021-2023 on old scale), models re-derived",Full MetS,2017_2020,AgeSex only,3413,0.7286730016918791,0.7023493376689735,0.7549966657147847,25,re-derived on 2021-2023 under this scenario
+"T2 forward (2017-2020 on new scale), original frozen models",Dyslipidemia,2017_2020,AgeSex+OMRI,3687,0.720529005720914,0.6905592321810399,0.7504987792607882,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Dyslipidemia,2017_2020,AgeSex+BMI,3687,0.7042542909938608,0.6760482841667487,0.732460297820973,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Dyslipidemia,2017_2020,AgeSex+WHtR,3687,0.7171596165264228,0.687077589055272,0.7472416439975735,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Dyslipidemia,2017_2020,AgeSex only,3687,0.6277293785830641,0.5998522823083055,0.6556064748578228,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Non-waist MetS,2017_2020,AgeSex+OMRI,3413,0.8058285491585601,0.7835948407407753,0.8280622575763448,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Non-waist MetS,2017_2020,AgeSex+BMI,3413,0.7930966134869329,0.7689686146322864,0.8172246123415795,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Non-waist MetS,2017_2020,AgeSex+WHtR,3413,0.7996523360697545,0.7753076201192384,0.8239970520202706,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Non-waist MetS,2017_2020,AgeSex only,3413,0.7355937202480861,0.71402110352062,0.7571663369755522,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Full MetS,2017_2020,AgeSex+OMRI,3413,0.8583649997979151,0.8380293083972051,0.8787006911986252,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Full MetS,2017_2020,AgeSex+BMI,3413,0.8392207485240285,0.816714784334779,0.861726712713278,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Full MetS,2017_2020,AgeSex+WHtR,3413,0.8499927871388941,0.8283949529375263,0.871590621340262,25,original frozen models (2021-2023 as measured)
+"T2 forward (2017-2020 on new scale), original frozen models",Full MetS,2017_2020,AgeSex only,3413,0.7257634519768188,0.6986938013070376,0.7528331026466,25,original frozen models (2021-2023 as measured)

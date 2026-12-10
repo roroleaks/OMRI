@@ -1,13 +1,16 @@
 # Development and Temporal Validation of an Outcome-Informed Allometric Residual Composite Index (OMRI) for Current Cardiometabolic Trait Clustering: A Cross-Sectional Analysis of Two NHANES Cycles
 
-> **Manuscript status (OMRI v1.2, reconciliation draft of 2026-12-09).**
+> **Manuscript status (OMRI v1.2, remediation draft of 2026-12-10).**
 > - **Numbers:** every number in this draft was checked against the output files of the audited v1.2 pipeline. `OMRI_FINAL_MANUSCRIPT_RECONCILIATION.md` maps each result to its source file and lists every value that changed.
 > - **Frozen model:** the frozen OMRI equation, coefficients, reference distribution and OMRI-Clinical v1.1 model are unchanged.
-> - **Earlier versions:** the pre-audit text is at commit `e171b52`; the previous revision is at `6245f8a`.
-> - **Open author decisions:** three decisions are flagged **[AUTHOR DECISION REQUIRED]** or **[AUTHOR INPUT REQUIRED]** in the text.
+> - **Earlier versions:** the pre-audit text is at commit `e171b52`; the reconciliation draft is at `feeafbf`.
+> - **Remediation of 2026-12-10** (`audit/OMRI_FINAL_REMEDIATION_REPORT.md`):
+>   - R1: every bootstrap confidence interval was recomputed as a design-based *t* interval with the design degrees of freedom of its own sample (§2.11). Point estimates and p values are unchanged.
+>   - R2: the cholesterol-medication routing was verified against the NHANES codebooks, and medication sensitivity analyses were run (§2.4, §3.13).
+>   - R3: laboratory assay comparability was checked against the CDC/NCHS documentation, and the official triglyceride bridging equation was applied as a sensitivity analysis (§2.4, §3.13).
+> - **Open author decisions:** two decisions are flagged **[AUTHOR DECISION REQUIRED]** or **[AUTHOR INPUT REQUIRED]** in the text.
 >   1. Whether to adopt a recalibrated OMRI-Clinical (§3.9).
->   2. Whether to run the lipid-medication routing sensitivity analysis (§2.4).
->   3. Author list, affiliations, funding, competing interests and ethics statements (Declarations).
+>   2. Author list, affiliations, funding, competing interests and ethics statements (Declarations).
 
 ---
 
@@ -48,12 +51,14 @@
   - Frozen temporal-validation AUCs ranged from 0.717 to 0.856.
   - Against age × sex + BMI in temporal validation, the AUC gains were +0.005 to +0.019. They remained significant after Holm adjustment only for full MetS (+0.018, p_Holm = 0.007) and diabetes (+0.019, p_Holm = 0.002).
   - Against age × sex + WHtR, the gains were ≤ 0.008, and none was significant.
-- **OMRI-Anthro alone:** WHtR had a higher AUC than OMRI-Anthro on six of seven endpoints in both cycles. In 2017–2020 the differences ranged from −0.022 to −0.067, and all six were significant. The exception was HOMA-IR ≥ 2.5: 0.814 vs 0.809, a difference of +0.005 (95 % CI −0.004 to +0.014).
+- **OMRI-Anthro alone:** WHtR had a higher AUC than OMRI-Anthro on six of seven endpoints in both cycles. In 2017–2020 the differences ranged from −0.022 to −0.067, and all six were significant. The exception was HOMA-IR ≥ 2.5: 0.814 vs 0.809, a difference of +0.005 (95 % CI −0.005 to +0.015).
 - **OMRI-Clinical in temporal validation:**
-  - It discriminated well (AUC 0.807, 95 % CI 0.788–0.825).
-  - It under-predicted absolute probability: observed 51.2 % vs mean predicted 48.0 %; O/E 1.067 (1.030–1.109); calibration-in-the-large +0.19; slope 0.92.
-  - The under-prediction was largest at ages 18–39 (O/E 1.17, 1.05–1.28).
-  - Every model, including age × sex alone, under-predicted both MetS definitions by a similar amount.
+  - It discriminated well (AUC 0.807, 95 % CI 0.787–0.826).
+  - It under-predicted absolute probability: observed 51.2 % vs mean predicted 48.0 %; O/E 1.067 (1.023–1.112); calibration-in-the-large +0.19; slope 0.92.
+  - The under-prediction was largest at ages 18–39 (O/E 1.17, 1.06–1.30).
+  - Every model, including age × sex alone, under-predicted non-waist MetS by a similar amount; for full MetS the shortfall was borderline as measured (O/E 1.05, 1.00–1.11).
+  - The triglyceride assay changed between cycles. With the official NCHS bridging equation applied, the under-prediction was larger (OMRI-Clinical O/E 1.097, 1.055–1.141), and discrimination was unchanged (AUC change ≤ 0.004).
+  - Ignoring cholesterol-medication information, whose questionnaire routing differed between cycles, did not remove the under-prediction (O/E 1.089).
 - **Normal-BMI adults (18.5 ≤ BMI < 25 kg/m²), HOMA-IR ≥ 2.5:**
   - 2021–2023: OMRI-Anthro 0.726, WHtR 0.597, BMI 0.494.
   - 2017–2020: 0.687, 0.669 and 0.641; the differences were not significant.
@@ -62,7 +67,7 @@
 **Conclusions.**
 - **With age and sex modelled:** OMRI gave small, consistent increments in discrimination over BMI and negligible increments over WHtR.
 - **Alone:** OMRI-Anthro did not outperform WHtR, except, non-significantly, for insulin resistance.
-- **OMRI-Clinical:** its discrimination held in an earlier survey cycle, but its absolute probabilities were too low, particularly in young adults. A recalibration decision is pending.
+- **OMRI-Clinical:** its discrimination held in an earlier survey cycle, but its absolute probabilities were too low, particularly in young adults, and the shortfall persisted after cross-cycle triglyceride harmonisation and without medication information. A recalibration decision is pending.
 - **Scope:** OMRI estimates current trait clustering. It has not been shown to predict future disease.
 - **Next step:** validation in independent, non-NHANES populations is required.
 
@@ -166,9 +171,22 @@
 Table 1 lists every variable used, with its coding in each cycle. The two cycles differ in:
 - the wording and routing of the blood-pressure medication question;
 - the routing of the cholesterol-medication question;
+- the triglyceride assay;
 - the availability of a phlebotomy weight.
 
-Laboratory assay comparability between cycles was **not verified** against CDC laboratory documentation (§4.7, limitation 11).
+**Cholesterol medication.** The routing was verified against the official NHANES codebooks (`P_BPQ`, `BPQ_L`) and the public files (`audit/OMRI_CHOLESTEROL_ROUTING_REMEDIATION.md`).
+- In 2017–2020, `BPQ100D` ("now following this advice to take prescribed medicine?") was asked only of adults who reported being told to take medicine (`BPQ090D = 1`; in the whole file, ages 16 and over, 2,748 asked and 7,447 structurally skipped; 2,747 of those asked were adults). `BPQ090D` was reached through a reported diagnosis (`BPQ080`) or a reported cholesterol check (`BPQ060`).
+- In 2021–2023, `BPQ090D` and `BPQ100D` were dropped, and `BPQ101D` ("now taking any medication prescribed … to lower … blood cholesterol?") was asked of everyone aged 16 and over.
+- Both cycles contain treated adults (all aged 18 or over) who did not report a diagnosis: 272 in 2021–2023 (257 answered "no" and 15 "don't know" to `BPQ080`) and 281 in 2017–2020 (268 "no", 12 "don't know", 1 refused), all of whom in 2017–2020 reached the medication item through a reported cholesterol check. The weighted share on medication among adults without a reported diagnosis was similar (3.24 %, 2.69–3.90, vs 3.79 %, 2.56–5.57).
+- Individual-level equivalence of the two items cannot be established, because 2021–2023 has no `BPQ060` or `BPQ090D`. The primary definition (any reported current use) is unchanged; sensitivity definitions and results are in §3.13.
+
+**Laboratory assays.** The CDC/NCHS laboratory codebooks for both cycles were reviewed (`audit/OMRI_LAB_ASSAY_COMPARABILITY.md`).
+- **Triglycerides:** the method changed (glycerol-blanked to non-blanked enzymatic) and the analyser changed (Cobas 6000 to 8000). NCHS publishes bridging equations (weighted Deming, n = 89); the forward equation is LBXTLG = 12.45 + 1.022 × LBXTR. At the 150 mg/dL cut-off, new-method values read about 15 mg/dL higher.
+- **HbA1c:** same method and laboratory. Within 2021–2023, part of the specimens were run on a Bio-Rad D-100 instead of the Tosoh G8 (G8 values 2.3 % higher); NCHS judged no adjustment necessary. Which specimens were run on which instrument is not in the public files.
+- **Fasting glucose:** same method, analyser and laboratory; NCHS: no adjustment.
+- **HDL cholesterol:** NCHS states no method change and no adjustment for a within-2021–2023 analyser change (0.91 %), but the two codebooks describe different reagent chemistries and no cross-cycle bridging study is reported. Cross-cycle comparability is **not verifiable from the available documentation**.
+- **Insulin:** the same assay is named in both cycles, but no comparability statement exists. **Not verifiable from the available documentation.**
+- Following NCHS, no correction was applied to HbA1c, HDL cholesterol, glucose or insulin. The primary analysis uses triglycerides as measured, because the frozen models were derived on as-measured 2021–2023 values; the official forward equation was applied in a sensitivity analysis (§3.13).
 
 **Table 1. Harmonisation of NHANES variables between the derivation (2021–2023) and temporal-validation (2017–March 2020) cycles.**
 
@@ -180,13 +198,13 @@ Laboratory assay comparability between cycles was **not verified** against CDC l
 | Pregnancy | `RIDEXPRG` | `RIDEXPRG` | Examination, women 20–44 | 1 = pregnant (excluded) | Missing / "cannot ascertain" retained | — | None | Small; sensitivity analysis §3.13 |
 | Blood pressure | `BPXOSY1–3`, `BPXODI1–3` (`BPXO_L`) | Same names (`P_BPXO`) | Oscillometric | Mean of available readings | Missing → endpoint missing unless on BP medication | `WTMEC2YR` / `WTMECPRP` | None identified | None expected |
 | BP medication | `BPQ150`, taking medication for high BP (`BPQ_L`) | `BPQ050A`, now taking prescribed medicine for high BP, asked only if `BPQ040A = 1` (`P_BPQ`) | Questionnaire | 1 = yes; otherwise no | Not asked → "no" | — | **Different question and routing** (audit C8) | May shift hypertension and the BP component of MetS between cycles; not quantified |
-| Cholesterol medication | `BPQ101D`, taking medication to lower blood cholesterol, asked of **all** adults with a BPQ interview (8,150) | `BPQ100D`, asked only of adults told by a doctor to take a prescription (`BPQ090D = 1`; 2,747) | Questionnaire | 1 = yes; otherwise no | Not asked → "no" | — | **Different routing** (audit C13). In 2021–2023, 272 adults never told they had high cholesterol reported taking such medication | Can raise `on_lipid_meds` in 2021–2023 relative to 2017–2020, and so dyslipidemia, non-waist MetS and full MetS prevalence, and possibly performance. **Size not measurable** from public files (2021–2023 has no `BPQ090D`). **Sensitivity analysis not run [AUTHOR DECISION REQUIRED]** |
+| Cholesterol medication | `BPQ101D`, taking medication to lower blood cholesterol, asked of **all** adults with a BPQ interview (8,150) | `BPQ100D`, asked only of adults told by a doctor to take a prescription (`BPQ090D = 1`; 2,747) | Questionnaire | 1 = yes; otherwise no | Not asked → "no" in the primary definition; unknown status handled explicitly in sensitivity definition D1s | — | **Different question wording and routing** (verified against the codebooks; audit C13). Treated adults without a reported diagnosis: 272 (2021–2023) and 281 (2017–2020) | Harmonised (D2), laboratory-only (D3) and untreated-only (D4) sensitivity analyses run (§3.13): prevalence changes ≤ 1.7 points under D2; calibration conclusions unchanged; individual-level equivalence not verifiable |
 | Diabetes diagnosis / medication | `DIQ010`, `DIQ050`, `DIQ070` (`DIQ_L`) | Same (`P_DIQ`) | Questionnaire | 1 = yes | Not asked → "no" | — | None identified | None expected |
-| HbA1c | `LBXGH` (`GHB_L`) | `LBXGH` (`P_GHB`) | Laboratory | % | Missing → excluded from HbA1c analyses | `WTPH2YR` / `WTMECPRP` | Weight differs (no phlebotomy weight in 2017–2020); assay comparability not checked | Weighting difference documented; any assay change unknown |
-| HDL cholesterol | `LBDHDD` (`HDL_L`) | `LBDHDD` (`P_HDL`) | Laboratory | mg/dL | As HbA1c | `WTPH2YR` / `WTMECPRP`; fasting weight for dyslipidemia and MetS | As HbA1c | As HbA1c |
-| Fasting glucose | `LBXGLU` (`GLU_L`) | `LBXGLU` (`P_GLU`) | Laboratory, fasting subsample | mg/dL | Positive fasting weight required | `WTSAF2YR` / `WTSAFPRP` | Assay comparability not checked | Unknown |
-| Fasting insulin | `LBXIN` (`INS_L`) | `LBXIN` (`P_INS`) | Laboratory, fasting subsample | µU/mL; HOMA-IR = glucose × insulin / 405 [4] | As glucose | `WTSAF2YR` / `WTSAFPRP` | Assay comparability not checked | Unknown |
-| Triglycerides | `LBXTLG` (`TRIGLY_L`) | `LBXTR` (`P_TRIGLY`) | Laboratory, fasting subsample | mg/dL | As glucose | `WTSAF2YR` / `WTSAFPRP` | **Variable name differs**; units identical (labels checked) | None from the naming; assay not checked |
+| HbA1c | `LBXGH` (`GHB_L`) | `LBXGH` (`P_GHB`) | Laboratory | % | Missing → excluded from HbA1c analyses | `WTPH2YR` / `WTMECPRP` | Weight differs (no phlebotomy weight in 2017–2020). Same HPLC method and laboratory; within-2021–2023 instrument change (G8 values 2.3 % higher than D-100), NCHS: no adjustment | 14.8 % of each cycle lies within one reporting unit of 5.7 %, so dysglycemia is threshold-sensitive; instrument assignment not public; diabetes (6.5 %) robust |
+| HDL cholesterol | `LBDHDD` (`HDL_L`) | `LBDHDD` (`P_HDL`) | Laboratory | mg/dL | As HbA1c | `WTPH2YR` / `WTMECPRP`; fasting weight for dyslipidemia and MetS | Codebooks describe different reagent chemistries; NCHS states no method change; within-2021–2023 analyser change 0.91 %, no adjustment | Cross-cycle comparability not verifiable; about 3 % of participants lie within 0.91 % of a cut-off |
+| Fasting glucose | `LBXGLU` (`GLU_L`) | `LBXGLU` (`P_GLU`) | Laboratory, fasting subsample | mg/dL | Positive fasting weight required | `WTSAF2YR` / `WTSAFPRP` | None: same method, Cobas C311 analyser and laboratory 2017–2023 (NCHS) | None expected |
+| Fasting insulin | `LBXIN` (`INS_L`) | `LBXIN` (`P_INS`) | Laboratory, fasting subsample | µU/mL; HOMA-IR = glucose × insulin / 405 [4] | As glucose | `WTSAF2YR` / `WTSAFPRP` | Same assay named; no comparability statement | Not verifiable; affects the HOMA-IR endpoint only |
+| Triglycerides | `LBXTLG` (`TRIGLY_L`) | `LBXTR` (`P_TRIGLY`) | Laboratory, fasting subsample | mg/dL | As glucose | `WTSAF2YR` / `WTSAFPRP` | **Variable name differs**; units identical. **Assay method and analyser changed**; official NCHS bridging equations | New-method values about 15 mg/dL higher at 150 mg/dL; forward-equation sensitivity analysis (§3.13) |
 | Design | `SDMVSTRA`, `SDMVPSU` | Same | — | — | — | — | 15 × 2 PSUs vs 24 strata / 49 PSUs | Design df 15 vs 25 |
 
 ### 2.5 Clinical endpoints
@@ -337,8 +355,12 @@ Twenty further fold seeds were used to assess sensitivity to the fold assignment
 
 **Reclassification:** continuous (category-free) NRI and IDI [6] were computed as **secondary, descriptive** measures, because both are known to overstate incremental value [13, 14].
 
-**Uncertainty:** a Rao–Wu rescaling bootstrap of PSUs within strata [R1], with percentile 95 % CIs.
+**Uncertainty:** a Rao–Wu rescaling bootstrap of PSUs within strata [R1].
 - m_h = n_h − 1, and weights multiplied by n_h/m_h.
+- 95 % CIs are design-based *t* intervals: g⁻¹(g(θ̂) ± t_df,0.975 × SD_rep[g(θ̂*)]), where SD_rep is the standard deviation of the bootstrap replicates and df is the design degrees of freedom of the sample in which the estimate was computed (15 for 2021–2023, 25 for 2017–2020).
+- g is the identity for AUCs, AUC differences, calibration intercepts and slopes, Brier scores, NRI and IDI; the log for O/E ratios; and the logit for proportions. Where an interval on the identity scale would cross a natural boundary, it was truncated.
+- These intervals use the same bootstrap standard error and reference distribution as the reported p values, so an interval excludes the null value exactly when the unadjusted p value is below 0.05. Earlier drafts reported percentile intervals, which ignore the small design df and were a median 8–12 % too narrow (`audit/OMRI_CONFIDENCE_INTERVAL_REMEDIATION.md`).
+- Survey-logistic regression coefficients and odds ratios use Taylor-linearised standard errors with *t*(df) critical values.
 - Model predictions were held fixed within each replicate.
 - B = 500 for the temporal-validation, calibration, paired-difference and nested cross-validation analyses.
 - B = 250 for the Stage 1 out-of-fold AUC and NRI/IDI tables, the normal-BMI Stage 2 tables and the Stage 3 summary AUC table.
@@ -382,7 +404,7 @@ Twenty further fold seeds were used to assess sensitivity to the fold assignment
 | Aged ≥ 80 (top-coded), n (weighted %) | 288 (4.0 %) | 476 (3.9 %) |
 | HOMA-IR sample (fasting weight > 0), n (events) | 2,746 (1,314) | 3,672 (1,920) |
 | Non-waist / full MetS sample, n (events) | 2,731 (1,460 / 1,248) | 3,413 (1,907 / 1,613) |
-| Non-waist MetS weighted prevalence, % (95 % CI) | 47.7 (44.6–51.2) | 51.2 (48.7–53.9) |
+| Non-waist MetS weighted prevalence, % (95 % CI) | 47.7 (44.0–51.4) | 51.2 (48.5–54.0) |
 | Dysglycemia / diabetes sample, n (events) | 5,621 (2,230 / 938) | 7,999 (3,548 / 1,520) |
 | Dyslipidemia sample, n (events) | 2,772 (1,423) | 3,687 (1,828) |
 | Hypertension sample, n (events) | 5,835 (3,088) | 7,856 (4,301) |
@@ -398,11 +420,11 @@ Twenty further fold seeds were used to assess sensitivity to the fold assignment
 - The age-spline × sex interaction was significant for hip (F₄,₁₂ = 56.85, p = 1.06 × 10⁻⁷).
 - Adding ln WC to the hip equation did not improve fit (F₁,₁₅ = 1.02, p = 0.328; R² 0.91420 → 0.91423).
 
-**Exponents** (Taylor 95 % CI; 500-replicate PSU-bootstrap CI shown for weight):
+**Exponents** (Taylor 95 % CI, *t*₁₅; for weight, also the 500-replicate PSU-bootstrap design-based *t*₁₅ interval):
 
 | Equation | ln H | ln W | R² |
 |---|---|---|---|
-| Weight | 1.912 (1.726–2.098; bootstrap 1.764–2.083) | — | 0.2279 |
+| Weight | 1.912 (1.726–2.098; bootstrap 1.732–2.093) | — | 0.2279 |
 | Waist | −0.790 (−0.837 to −0.743) | 0.665 (0.656–0.674) | 0.9073 |
 | Hip | −0.359 (−0.395 to −0.323) | 0.503 (0.496–0.511) | 0.9142 |
 
@@ -465,13 +487,13 @@ The bands are reference quarters and were not designed as clinical thresholds.
 
 | Endpoint | OMRI apparent | OMRI nested | BMI nested | WHtR nested | Age × sex only | Nested OMRI − WHtR (p_Holm) | Nested OMRI − BMI (p_Holm) |
 |---|---|---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 0.825 | 0.820 (0.793–0.841) | 0.804 | 0.823 | 0.541 | −0.003 (1.00) | +0.017 (0.34) |
-| Non-waist MetS | 0.825 | 0.820 (0.802–0.836) | 0.795 | 0.809 | 0.744 | +0.011 (< 0.001) | +0.026 (< 0.001) |
-| Full MetS | 0.862 | 0.857 (0.840–0.871) | 0.823 | 0.841 | 0.727 | +0.016 (< 0.001) | +0.034 (< 0.001) |
-| Dysglycemia | 0.789 | 0.785 (0.767–0.803) | 0.773 | 0.781 | 0.730 | +0.004 (0.34) | +0.012 (0.010) |
-| Diabetes | 0.811 | 0.805 (0.788–0.824) | 0.779 | 0.794 | 0.717 | +0.010 (0.072) | +0.025 (0.003) |
-| Dyslipidemia | 0.743 | 0.733 (0.709–0.755) | 0.698 | 0.715 | 0.625 | +0.018 (< 0.001) | +0.035 (0.002) |
-| Hypertension | 0.791 | 0.788 (0.776–0.800) | 0.787 | 0.788 | 0.746 | −0.000 (1.00) | +0.001 (1.00) |
+| HOMA-IR ≥ 2.5 | 0.825 | 0.820 (0.795–0.846) | 0.804 | 0.823 | 0.541 | −0.003 (1.00) | +0.017 (0.34) |
+| Non-waist MetS | 0.825 | 0.820 (0.802–0.839) | 0.795 | 0.809 | 0.744 | +0.011 (< 0.001) | +0.026 (< 0.001) |
+| Full MetS | 0.862 | 0.857 (0.840–0.874) | 0.823 | 0.841 | 0.727 | +0.016 (< 0.001) | +0.034 (< 0.001) |
+| Dysglycemia | 0.789 | 0.785 (0.763–0.806) | 0.773 | 0.781 | 0.730 | +0.004 (0.34) | +0.012 (0.010) |
+| Diabetes | 0.811 | 0.805 (0.785–0.825) | 0.779 | 0.794 | 0.717 | +0.010 (0.072) | +0.025 (0.003) |
+| Dyslipidemia | 0.743 | 0.733 (0.707–0.759) | 0.698 | 0.715 | 0.625 | +0.018 (< 0.001) | +0.035 (0.002) |
+| Hypertension | 0.791 | 0.788 (0.775–0.801) | 0.787 | 0.788 | 0.746 | −0.000 (1.00) | +0.001 (1.00) |
 
 **Optimism.**
 - The fully nested estimates were 0.003–0.010 below the apparent ones.
@@ -489,25 +511,25 @@ The bands are reference quarters and were not designed as clinical thresholds.
 
 | Endpoint | n (events) | Age × sex + OMRI | Age × sex + BMI | Age × sex + WHtR | Age × sex only |
 |---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 3,672 (1,920) | 0.821 (0.799–0.842) | 0.809 (0.784–0.833) | 0.817 (0.798–0.837) | 0.544 |
-| Non-waist MetS | 3,413 (1,907) | 0.807 (0.786–0.826) | 0.794 (0.772–0.815) | 0.800 (0.778–0.822) | 0.737 |
-| Full MetS | 3,413 (1,613) | 0.856 (0.837–0.874) | 0.838 (0.817–0.858) | 0.847 (0.827–0.867) | 0.728 |
-| Dysglycemia | 7,999 (3,548) | 0.792 (0.777–0.806) | 0.784 (0.766–0.800) | 0.790 (0.773–0.805) | 0.746 |
-| Diabetes | 7,999 (1,520) | 0.810 (0.793–0.825) | 0.791 (0.779–0.803) | 0.802 (0.788–0.815) | 0.738 |
-| Dyslipidemia | 3,687 (1,828) | 0.717 (0.688–0.745) | 0.702 (0.677–0.728) | 0.714 (0.685–0.742) | 0.631 |
-| Hypertension | 7,856 (4,301) | 0.793 (0.780–0.806) | 0.788 (0.774–0.801) | 0.791 (0.778–0.804) | 0.759 |
+| HOMA-IR ≥ 2.5 | 3,672 (1,920) | 0.821 (0.798–0.843) | 0.809 (0.784–0.834) | 0.817 (0.796–0.838) | 0.544 |
+| Non-waist MetS | 3,413 (1,907) | 0.807 (0.786–0.828) | 0.794 (0.771–0.817) | 0.800 (0.777–0.823) | 0.737 |
+| Full MetS | 3,413 (1,613) | 0.856 (0.835–0.876) | 0.838 (0.816–0.860) | 0.847 (0.826–0.869) | 0.728 |
+| Dysglycemia | 7,999 (3,548) | 0.792 (0.777–0.807) | 0.784 (0.766–0.802) | 0.790 (0.773–0.806) | 0.746 |
+| Diabetes | 7,999 (1,520) | 0.810 (0.792–0.828) | 0.791 (0.778–0.805) | 0.802 (0.787–0.817) | 0.738 |
+| Dyslipidemia | 3,687 (1,828) | 0.717 (0.686–0.748) | 0.702 (0.674–0.730) | 0.714 (0.683–0.745) | 0.631 |
+| Hypertension | 7,856 (4,301) | 0.793 (0.779–0.807) | 0.788 (0.773–0.802) | 0.791 (0.777–0.805) | 0.759 |
 
-**Table 6. Paired AUC differences, frozen models, 2017–2020** (95 % CI; Holm adjustment over 14 comparisons; *t*₂₅ reference).
+**Table 6. Paired AUC differences, frozen models, 2017–2020** (95 % CI, design-based *t*₂₅, not adjusted for multiplicity; Holm adjustment over 14 comparisons for p values).
 
 | Endpoint | OMRI − BMI | p_Holm | OMRI − WHtR | p_Holm |
 |---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | +0.012 (−0.002, +0.025) | 0.51 | +0.003 (−0.004, +0.011) | 1.00 |
-| Non-waist MetS | +0.012 (+0.004, +0.020) | 0.096 | +0.006 (+0.000, +0.011) | 0.26 |
-| Full MetS | +0.018 (+0.009, +0.026) | **0.007** | +0.008 (+0.002, +0.014) | 0.096 |
-| Dysglycemia | +0.008 (+0.001, +0.016) | 0.26 | +0.002 (−0.002, +0.007) | 1.00 |
-| Diabetes | +0.019 (+0.010, +0.026) | **0.002** | +0.008 (+0.002, +0.014) | 0.13 |
-| Dyslipidemia | +0.015 (+0.004, +0.024) | 0.091 | +0.003 (−0.003, +0.010) | 1.00 |
-| Hypertension | +0.005 (+0.002, +0.008) | 0.089 | +0.002 (−0.001, +0.005) | 1.00 |
+| HOMA-IR ≥ 2.5 | +0.012 (−0.002, +0.026) | 0.51 | +0.003 (−0.005, +0.012) | 1.00 |
+| Non-waist MetS | +0.012 (+0.003, +0.021) | 0.096 | +0.006 (+0.000, +0.012) | 0.26 |
+| Full MetS | +0.018 (+0.009, +0.027) | **0.007** | +0.008 (+0.002, +0.015) | 0.096 |
+| Dysglycemia | +0.008 (+0.000, +0.016) | 0.26 | +0.002 (−0.002, +0.007) | 1.00 |
+| Diabetes | +0.019 (+0.010, +0.027) | **0.002** | +0.008 (+0.002, +0.015) | 0.13 |
+| Dyslipidemia | +0.015 (+0.004, +0.026) | 0.091 | +0.003 (−0.003, +0.010) | 1.00 |
+| Hypertension | +0.005 (+0.002, +0.009) | 0.089 | +0.002 (−0.002, +0.005) | 1.00 |
 
 **Interpretation.**
 - **Point estimates:** age × sex + OMRI had the highest AUC on all seven endpoints, but the margins were small.
@@ -522,27 +544,27 @@ The bands are reference quarters and were not designed as clinical thresholds.
 
 | Endpoint | Cohort | OMRI-Anthro | WHtR | BMI | OMRI-Anthro − WHtR (p_Holm) | OMRI-Anthro − BMI (p_Holm) |
 |---|---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 2021–2023 | 0.818 | 0.809 | 0.802 | +0.009 (−0.003, +0.020) (0.52) | +0.016 (−0.002, +0.032) (0.43) |
-| | 2017–2020 | 0.814 | 0.809 | 0.805 | +0.005 (−0.004, +0.014) (1.00) | +0.009 (−0.006, +0.024) (1.00) |
-| Non-waist MetS | 2021–2023 | 0.707 | 0.749 | 0.690 | −0.041 (−0.050, −0.034) (< 0.001) | +0.018 (+0.003, +0.032) (0.24) |
-| | 2017–2020 | 0.695 | 0.740 | 0.697 | −0.045 (−0.056, −0.034) (< 0.001) | −0.002 (−0.018, +0.012) (1.00) |
-| Full MetS | 2021–2023 | 0.776 | 0.812 | 0.754 | −0.036 (−0.045, −0.028) (< 0.001) | +0.021 (+0.009, +0.034) (0.040) |
-| | 2017–2020 | 0.774 | 0.821 | 0.774 | −0.047 (−0.057, −0.036) (< 0.001) | +0.000 (−0.012, +0.010) (1.00) |
-| Dysglycemia | 2021–2023 | 0.656 | 0.709 | 0.650 | −0.052 (−0.063, −0.041) (< 0.001) | +0.007 (−0.006, +0.019) (0.53) |
-| | 2017–2020 | 0.647 | 0.708 | 0.657 | −0.061 (−0.070, −0.052) (< 0.001) | −0.010 (−0.023, +0.003) (0.98) |
-| Diabetes | 2021–2023 | 0.707 | 0.743 | 0.687 | −0.036 (−0.048, −0.026) (< 0.001) | +0.020 (+0.005, +0.033) (0.12) |
-| | 2017–2020 | 0.680 | 0.728 | 0.674 | −0.048 (−0.058, −0.040) (< 0.001) | +0.006 (−0.004, +0.015) (1.00) |
-| Dyslipidemia | 2021–2023 | 0.698 | 0.704 | 0.661 | −0.006 (−0.017, +0.004) (0.53) | +0.037 (+0.020, +0.052) (0.005) |
-| | 2017–2020 | 0.676 | 0.698 | 0.666 | −0.022 (−0.031, −0.011) (0.002) | +0.010 (−0.003, +0.022) (0.98) |
-| Hypertension | 2021–2023 | 0.649 | 0.705 | 0.660 | −0.056 (−0.064, −0.048) (< 0.001) | −0.011 (−0.018, −0.005) (0.038) |
-| | 2017–2020 | 0.630 | 0.697 | 0.649 | −0.067 (−0.075, −0.059) (< 0.001) | −0.019 (−0.025, −0.012) (< 0.001) |
+| HOMA-IR ≥ 2.5 | 2021–2023 | 0.818 | 0.809 | 0.802 | +0.009 (−0.005, +0.023) (0.52) | +0.016 (−0.004, +0.036) (0.43) |
+| | 2017–2020 | 0.814 | 0.809 | 0.805 | +0.005 (−0.005, +0.015) (1.00) | +0.009 (−0.007, +0.025) (1.00) |
+| Non-waist MetS | 2021–2023 | 0.707 | 0.749 | 0.690 | −0.041 (−0.051, −0.032) (< 0.001) | +0.018 (+0.000, +0.035) (0.24) |
+| | 2017–2020 | 0.695 | 0.740 | 0.697 | −0.045 (−0.056, −0.033) (< 0.001) | −0.002 (−0.018, +0.014) (1.00) |
+| Full MetS | 2021–2023 | 0.776 | 0.812 | 0.754 | −0.036 (−0.045, −0.027) (< 0.001) | +0.021 (+0.007, +0.035) (0.040) |
+| | 2017–2020 | 0.774 | 0.821 | 0.774 | −0.047 (−0.057, −0.036) (< 0.001) | +0.000 (−0.012, +0.012) (1.00) |
+| Dysglycemia | 2021–2023 | 0.656 | 0.709 | 0.650 | −0.052 (−0.064, −0.040) (< 0.001) | +0.007 (−0.007, +0.021) (0.53) |
+| | 2017–2020 | 0.647 | 0.708 | 0.657 | −0.061 (−0.071, −0.050) (< 0.001) | −0.010 (−0.024, +0.004) (0.98) |
+| Diabetes | 2021–2023 | 0.707 | 0.743 | 0.687 | −0.036 (−0.050, −0.023) (< 0.001) | +0.020 (+0.004, +0.036) (0.12) |
+| | 2017–2020 | 0.680 | 0.728 | 0.674 | −0.048 (−0.057, −0.039) (< 0.001) | +0.006 (−0.004, +0.016) (1.00) |
+| Dyslipidemia | 2021–2023 | 0.698 | 0.704 | 0.661 | −0.006 (−0.018, +0.005) (0.53) | +0.037 (+0.019, +0.055) (0.005) |
+| | 2017–2020 | 0.676 | 0.698 | 0.666 | −0.022 (−0.033, −0.011) (0.002) | +0.010 (−0.003, +0.023) (0.98) |
+| Hypertension | 2021–2023 | 0.649 | 0.705 | 0.660 | −0.056 (−0.064, −0.047) (< 0.001) | −0.011 (−0.019, −0.004) (0.038) |
+| | 2017–2020 | 0.630 | 0.697 | 0.649 | −0.067 (−0.075, −0.059) (< 0.001) | −0.019 (−0.026, −0.011) (< 0.001) |
 
 2021–2023 values are apparent; nested OMRI-Anthro AUCs differ from them by ≤ 0.002. 2017–2020 values use the frozen scoring parameters.
 
 **Against WHtR.** Used alone, OMRI-Anthro had a **lower AUC than WHtR on six of seven endpoints in both cycles**.
 - In 2017–2020, all six differences were significant (−0.022 to −0.067).
 - In 2021–2023, five were significant; dyslipidemia was not (−0.006).
-- The exception was **HOMA-IR ≥ 2.5**, where OMRI-Anthro was numerically higher in both cycles but not significantly (2017–2020: +0.005, 95 % CI −0.004 to +0.014).
+- The exception was **HOMA-IR ≥ 2.5**, where OMRI-Anthro was numerically higher in both cycles but not significantly (2017–2020: +0.005, 95 % CI −0.005 to +0.015).
 
 **Against BMI.**
 - In 2021–2023, OMRI-Anthro was significantly better for full MetS and dyslipidemia, and significantly worse for hypertension.
@@ -559,21 +581,22 @@ The bands are reference quarters and were not designed as clinical thresholds.
 
 | Endpoint | Calibration-in-the-large (95 % CI) | Slope (95 % CI) | O/E (95 % CI) | Brier | Scaled Brier |
 |---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | −0.02 (−0.13 to 0.11) | 1.00 (0.88–1.14) | 0.99 (0.95–1.04) | 0.173 | 0.308 |
-| Non-waist MetS | 0.19 (0.08–0.30) | 0.92 (0.83–1.02) | 1.07 (1.03–1.11) | 0.180 | 0.279 |
-| Full MetS | 0.15 (0.01–0.28) | 0.97 (0.89–1.08) | 1.05 (1.00–1.10) | 0.155 | 0.368 |
-| Dysglycemia | 0.02 (−0.07 to 0.11) | 1.03 (0.96–1.11) | 1.01 (0.96–1.06) | 0.175 | 0.236 |
-| Diabetes | 0.04 (−0.05 to 0.13) | 1.00 (0.92–1.08) | 1.03 (0.96–1.10) | 0.103 | 0.157 |
-| Dyslipidemia | 0.01 (−0.07 to 0.10) | 0.88 (0.76–1.00) | 1.00 (0.97–1.04) | 0.215 | 0.140 |
-| Hypertension | 0.03 (−0.06 to 0.12) | 1.03 (0.96–1.11) | 1.01 (0.97–1.05) | 0.185 | 0.259 |
+| HOMA-IR ≥ 2.5 | −0.02 (−0.15 to 0.10) | 1.00 (0.87–1.13) | 0.99 (0.95–1.04) | 0.173 | 0.308 |
+| Non-waist MetS | 0.19 (0.06–0.31) | 0.92 (0.82–1.02) | 1.07 (1.02–1.11) | 0.180 | 0.279 |
+| Full MetS | 0.15 (−0.00 to 0.30) | 0.97 (0.87–1.08) | 1.05 (1.00–1.11) | 0.155 | 0.368 |
+| Dysglycemia | 0.02 (−0.09 to 0.12) | 1.03 (0.95–1.11) | 1.01 (0.96–1.06) | 0.175 | 0.236 |
+| Diabetes | 0.04 (−0.05 to 0.14) | 1.00 (0.91–1.08) | 1.03 (0.96–1.10) | 0.103 | 0.157 |
+| Dyslipidemia | 0.01 (−0.09 to 0.11) | 0.88 (0.74–1.01) | 1.00 (0.96–1.05) | 0.215 | 0.140 |
+| Hypertension | 0.03 (−0.07 to 0.12) | 1.03 (0.96–1.11) | 1.01 (0.97–1.05) | 0.185 | 0.259 |
 
-**Five endpoints were well calibrated.** For HOMA-IR, dysglycemia, diabetes, dyslipidemia and hypertension, the calibration-in-the-large CIs included 0, and the slopes were 0.88–1.03.
+**Five endpoints were well calibrated as measured.** For HOMA-IR, dysglycemia, diabetes, dyslipidemia and hypertension, the calibration-in-the-large CIs included 0, and the slopes were 0.88–1.03.
 
-**Both MetS definitions were under-predicted by every model.**
+**Non-waist MetS was under-predicted by every model; full MetS borderline.**
 - Non-waist MetS intercepts: OMRI 0.19, BMI 0.20, WHtR 0.19, age × sex alone 0.20.
-- Full MetS intercepts: 0.15–0.16 for all models.
+- Full MetS intercepts: 0.15–0.16 for all models. For the OMRI model the intercept CI just includes 0 (−0.00 to 0.30) and the O/E CI has a lower limit of 1.00.
 - Age × sex alone is under-predicted by the same amount, so the shortfall reflects a difference in MetS prevalence at a given age and sex between cycles. It is not specific to OMRI.
-- The lipid-medication routing difference (Table 1) is one candidate contributor, but its size could not be measured.
+- **Triglyceride assay.** As measured, the newer triglyceride method's higher values partly offset the shortfall. With 2017–2020 values put on the 2021–2023 scale by the NCHS forward equation, the OMRI model's full MetS intercept was 0.21 (0.06–0.35, O/E 1.08) and dyslipidemia became under-predicted (O/E 1.05, 1.01–1.09) (§3.13).
+- **Cholesterol medication.** The shortfall persisted when medication information was ignored (non-waist MetS O/E 1.09, 1.04–1.15), so the routing difference does not explain it (§3.13).
 
 **Scaled Brier score.** It was higher for age × sex + OMRI than for the BMI and WHtR models on every endpoint (`stage3_frozen_validation_metrics.csv`).
 
@@ -581,23 +604,23 @@ The bands are reference quarters and were not designed as clinical thresholds.
 
 | Measure | 2021–2023 (apparent) | 2017–2020 (temporal) |
 |---|---|---|
-| AUC (95 % CI) | 0.825 (0.807–0.839) | 0.807 (0.788–0.825) |
+| AUC (95 % CI) | 0.825 (0.806–0.843) | 0.807 (0.787–0.826) |
 | Observed / mean predicted | 0.477 / 0.477 | 0.512 / 0.480 |
-| O/E (95 % CI) | 1.000ᵃ | 1.067 (1.030–1.109) |
-| Calibration-in-the-large (95 % CI) | 0.000ᵃ | 0.187 (0.083–0.309) |
-| Calibration slope (95 % CI) | 1.000ᵃ | 0.920 (0.832–1.015) |
+| O/E (95 % CI) | 1.000ᵃ | 1.067 (1.023–1.112) |
+| Calibration-in-the-large (95 % CI) | 0.000ᵃ | 0.187 (0.064–0.309) |
+| Calibration slope (95 % CI) | 1.000ᵃ | 0.920 (0.823–1.017) |
 | Brier / scaled Brier | 0.170 / 0.319 | 0.180 / 0.279 |
 
 ᵃ By construction of the fit.
 
 **Where OMRI-Clinical under-predicted in 2017–2020.**
 - **By decile:** probabilities were too low in deciles 2–4 (predicted 13.0–32.9 % vs observed 17.5–37.5 %).
-- **By age:** O/E was 1.17 (1.05–1.28) at ages 18–39, 1.05 (0.97–1.13) at 40–59 and 1.03 (0.99–1.08) at 60–80.
-- **By sex:** O/E was 1.08 (1.00–1.17) in women and 1.05 (0.99–1.10) in men.
+- **By age:** O/E was 1.17 (1.06–1.30) at ages 18–39, 1.05 (0.96–1.14) at 40–59 and 1.03 (0.99–1.08) at 60–80.
+- **By sex:** O/E was 1.08 (0.99–1.19) in women and 1.05 (0.99–1.11) in men.
 
 **OMRI-Clinical scored against other endpoints** (temporal AUCs):
-- full MetS 0.847 (0.827–0.867);
-- diabetes 0.806 (0.789–0.821);
+- full MetS 0.847 (0.826–0.868);
+- diabetes 0.806 (0.788–0.824);
 - hypertension 0.787;
 - dysglycemia 0.786;
 - HOMA-IR 0.739;
@@ -621,10 +644,10 @@ Its probabilities refer only to non-waist MetS clustering and are not calibrated
 | Candidate | Parameters (95 % CI) | Evaluated in | O/E | Calibration-in-the-large | Slope | Mean absolute decile error |
 |---|---|---|---|---|---|---|
 | None (v1.1) | — | 2017–2020 | 1.067 | +0.187 | 0.920 | 0.033 |
-| M1, intercept-only, estimated in 2017–2020 | a = +0.187 (0.074–0.299) | 2017–2020, PSU-grouped out-of-fold | 1.000 | +0.001 | 0.919 | 0.018 |
+| M1, intercept-only, estimated in 2017–2020 | a = +0.187 (0.067–0.306) | 2017–2020, PSU-grouped out-of-fold | 1.000 | +0.001 | 0.919 | 0.018 |
 | | | 2021–2023 (applied back) | 0.937 | −0.187 | 1.000 | 0.033 |
 | M1, estimated in pooled 2017–2023 | a = +0.094 | 2017–2020 / 2021–2023 (apparent) | 1.032 / 0.968 | +0.093 / −0.094 | 0.920 / 1.000 | 0.022 / 0.022 |
-| M2, intercept + slope, estimated in 2017–2020 | a = +0.180 (0.071–0.291), b = 0.920 (0.829–1.024) | 2017–2020, out-of-fold | 1.001 | +0.002 | 0.994 | 0.016 |
+| M2, intercept + slope, estimated in 2017–2020 | a = +0.180 (0.064–0.295), b = 0.920 (0.817–1.023) | 2017–2020, out-of-fold | 1.001 | +0.002 | 0.994 | 0.016 |
 | | | 2021–2023 (applied back) | 0.937 | −0.180 | 1.087 | 0.036 |
 | M2, estimated in pooled 2017–2023 | a = +0.092, b = 0.958 | 2017–2020 / 2021–2023 (apparent) | 1.032 / 0.968 | +0.091 / −0.092 | 0.961 / 1.044 | 0.019 / 0.024 |
 
@@ -640,6 +663,7 @@ Its probabilities refer only to non-waist MetS clustering and are not calibrated
 
 **What adoption would require.**
 - The authors must choose the target population: pre-pandemic, post-pandemic or pooled.
+- Triglycerides should first be put on a common scale with the NCHS bridging equation (§2.4, §3.13). The candidates above were estimated on as-measured values; on a common scale the 2017–2020 shortfall is larger (O/E 1.097), so they would partly absorb an assay artefact and would need to be re-estimated.
 - Any adopted update should be released as a separately versioned model and validated in an independent cohort.
 
 ### 3.10 Classification at pre-specified thresholds (2017–2020)
@@ -661,13 +685,13 @@ The full table, including PPV and NPV, is in `OMRI_VALIDATION_RESULTS.md` §5. P
 
 | Endpoint | NRI vs BMI | IDI vs BMI | NRI vs WHtR | IDI vs WHtR |
 |---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 0.22 (0.11, 0.33) | 0.028 (0.016, 0.040) | 0.07 (−0.07, 0.20); p 0.33 | 0.001 (−0.007, 0.009); p 1.00 |
-| Non-waist MetS | 0.46 (0.36, 0.55) | 0.035 (0.026, 0.042) | 0.37 (0.29, 0.44) | 0.016 (0.010, 0.021) |
-| Full MetS | 0.58 (0.50, 0.65) | 0.057 (0.048, 0.066) | 0.47 (0.39, 0.54) | 0.026 (0.019, 0.032) |
-| Dysglycemia | 0.27 (0.19, 0.35) | 0.016 (0.011, 0.021) | 0.11 (0.04, 0.17); p 0.021 | 0.002 (−0.001, 0.006); p 0.65 |
-| Diabetes | 0.49 (0.40, 0.58) | 0.029 (0.021, 0.037) | 0.32 (0.23, 0.41) | 0.011 (0.004, 0.017); p 0.048 |
-| Dyslipidemia | 0.43 (0.31, 0.54) | 0.037 (0.027, 0.046) | 0.32 (0.25, 0.38) | 0.018 (0.014, 0.023) |
-| Hypertension | 0.08 (0.02, 0.13); p 0.066 | 0.004 (0.001, 0.008); p 0.11 | 0.06 (−0.01, 0.11); p 0.20 | −0.000 (−0.003, 0.003); p 1.00 |
+| HOMA-IR ≥ 2.5 | 0.22 (0.10, 0.33) | 0.028 (0.015, 0.041) | 0.07 (−0.07, 0.21); p 0.33 | 0.001 (−0.009, 0.010); p 1.00 |
+| Non-waist MetS | 0.46 (0.35, 0.56) | 0.035 (0.026, 0.043) | 0.37 (0.29, 0.45) | 0.016 (0.010, 0.021) |
+| Full MetS | 0.58 (0.50, 0.67) | 0.057 (0.048, 0.067) | 0.47 (0.39, 0.54) | 0.026 (0.019, 0.032) |
+| Dysglycemia | 0.27 (0.18, 0.36) | 0.016 (0.010, 0.021) | 0.11 (0.04, 0.18); p 0.021 | 0.002 (−0.001, 0.006); p 0.65 |
+| Diabetes | 0.49 (0.40, 0.59) | 0.029 (0.021, 0.038) | 0.32 (0.22, 0.42) | 0.011 (0.003, 0.019); p 0.048 |
+| Dyslipidemia | 0.43 (0.31, 0.55) | 0.037 (0.027, 0.046) | 0.32 (0.24, 0.39) | 0.018 (0.013, 0.024) |
+| Hypertension | 0.08 (0.01, 0.14); p 0.066 | 0.004 (0.000, 0.008); p 0.11 | 0.06 (−0.01, 0.12); p 0.20 | −0.000 (−0.003, 0.003); p 1.00 |
 
 **How to read Table 9.**
 - Continuous NRI values of 0.32–0.47 over WHtR accompany AUC gains of ≤ 0.008 that are not statistically significant.
@@ -682,14 +706,14 @@ The full table, including PPV and NPV, is in `OMRI_VALIDATION_RESULTS.md` §5. P
 
 | Endpoint | Cohort | n (events) | OMRI-Anthro | WHtR | BMI | OMRI-Anthro − WHtR (p_Holm) | OMRI-Anthro − BMI (p_Holm) |
 |---|---|---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 2021–2023 | 760 (114) | 0.726 (0.674–0.776) | 0.597 (0.545–0.652) | 0.494 (0.420–0.570) | +0.129 (+0.057, +0.198) (0.012) | +0.232 (+0.134, +0.326) (0.004) |
-| | 2017–2020 | 941 (170) | 0.687 (0.614–0.761) | 0.669 (0.601–0.743) | 0.641 (0.569–0.713) | +0.018 (−0.028, +0.055) (1.00) | +0.045 (−0.029, +0.129) (1.00) |
-| Non-waist MetS | 2021–2023 | 762 (245) | 0.657 (0.613–0.706) | 0.777 (0.725–0.818) | 0.574 (0.512–0.636) | −0.119 (−0.172, −0.046) (0.012) | +0.083 (+0.021, +0.155) (0.074) |
-| | 2017–2020 | 878 (291) | 0.646 (0.566–0.716) | 0.761 (0.701–0.806) | 0.612 (0.544–0.674) | −0.115 (−0.164, −0.070) (< 0.001) | +0.034 (−0.034, +0.096) (1.00) |
-| Dysglycemia | 2021–2023 | 1,497 (366) | 0.596 (0.556–0.628) | 0.706 (0.659–0.742) | 0.546 (0.515–0.578) | −0.110 (−0.138, −0.085) (< 0.001) | +0.050 (+0.015, +0.078) (0.019) |
-| | 2017–2020 | 1,999 (567) | 0.561 (0.518–0.607) | 0.711 (0.674–0.750) | 0.572 (0.528–0.614) | −0.150 (−0.176, −0.124) (< 0.001) | −0.011 (−0.052, +0.028) (1.00) |
-| Dyslipidemia | 2021–2023 | 770 (254) | 0.656 (0.605–0.708) | 0.711 (0.674–0.753) | 0.551 (0.515–0.592) | −0.054 (−0.101, −0.002) (0.074) | +0.105 (+0.053, +0.160) (0.012) |
-| | 2017–2020 | 946 (280) | 0.650 (0.572–0.718) | 0.717 (0.649–0.774) | 0.562 (0.507–0.615) | −0.067 (−0.115, −0.023) (0.049) | +0.087 (+0.017, +0.147) (0.078) |
+| HOMA-IR ≥ 2.5 | 2021–2023 | 760 (114) | 0.726 (0.669–0.783) | 0.597 (0.537–0.658) | 0.494 (0.406–0.582) | +0.129 (+0.052, +0.205) (0.012) | +0.232 (+0.119, +0.345) (0.004) |
+| | 2017–2020 | 941 (170) | 0.687 (0.606–0.768) | 0.669 (0.594–0.744) | 0.641 (0.566–0.717) | +0.018 (−0.027, +0.063) (1.00) | +0.045 (−0.039, +0.130) (1.00) |
+| Non-waist MetS | 2021–2023 | 762 (245) | 0.657 (0.604–0.711) | 0.777 (0.726–0.827) | 0.574 (0.503–0.646) | −0.119 (−0.188, −0.051) (0.012) | +0.083 (+0.006, +0.160) (0.074) |
+| | 2017–2020 | 878 (291) | 0.646 (0.563–0.728) | 0.761 (0.704–0.818) | 0.612 (0.542–0.682) | −0.115 (−0.166, −0.065) (< 0.001) | +0.034 (−0.037, +0.105) (1.00) |
+| Dysglycemia | 2021–2023 | 1,497 (366) | 0.596 (0.556–0.636) | 0.706 (0.659–0.752) | 0.546 (0.511–0.581) | −0.110 (−0.139, −0.080) (< 0.001) | +0.050 (+0.016, +0.083) (0.019) |
+| | 2017–2020 | 1,999 (567) | 0.561 (0.516–0.606) | 0.711 (0.672–0.750) | 0.572 (0.527–0.617) | −0.150 (−0.177, −0.122) (< 0.001) | −0.011 (−0.054, +0.032) (1.00) |
+| Dyslipidemia | 2021–2023 | 770 (254) | 0.656 (0.599–0.714) | 0.711 (0.668–0.753) | 0.551 (0.507–0.595) | −0.054 (−0.112, 0.004) (0.074) | +0.105 (+0.045, +0.166) (0.012) |
+| | 2017–2020 | 946 (280) | 0.650 (0.573–0.727) | 0.717 (0.649–0.784) | 0.562 (0.505–0.620) | −0.067 (−0.115, −0.019) (0.049) | +0.087 (+0.018, +0.157) (0.078) |
 
 Source: `audit/manuscript_outputs/pure_score_paired_auc.csv` (B = 500). The AUC point estimates match the Stage 2 tables. The CIs differ slightly from the B = 250 Stage 2 tables in `OMRI_VALIDATION_RESULTS.md` §6.
 
@@ -720,6 +744,22 @@ In 2017–2020, the corresponding odds ratios were 3.44, 3.39, 2.51 and 1.45 (al
 - **Pregnancy status:** excluding women whose pregnancy status was unreleased or could not be ascertained changed temporal AUCs by ≤ 0.004 and O/E by ≤ 0.002.
 - **Bootstrap weight rescaling** (audit D11): the corrected rescaling moved CI limits by ≤ 0.002 and did not change point estimates.
 - **Bootstrap reproducibility:** CIs reproduced exactly with fixed seeds. Across 20 seeds, the SD of CI limits was ≤ 0.002.
+- **Interval method (R1):** replacing percentile intervals with design-based *t* intervals widened the 2,503 bootstrap intervals by a median of 11 % (df 15) and 8 % (df 25). Point estimates, p values and every Holm-adjusted conclusion were unchanged. Four intervals that had excluded the null value no longer do: the full MetS calibration intercept of the OMRI model in 2017–2020 (above), the age × sex-only diabetes slope, the nested internal dysglycemia OMRI − WHtR difference (+0.004, −0.000 to 0.008) and the 2021–2023 normal-BMI dyslipidemia OMRI-Anthro − WHtR difference (−0.054, −0.112 to +0.004).
+
+**Cholesterol-medication definitions (R2).** Models were fitted on 2021–2023 under each definition and applied unchanged to 2017–2020 (B = 500; Holm within the 6 lipid-endpoint comparisons):
+- **D1** primary; **D1s** unknown medication status never treated as "no"; **D2** medication counted only with a reported diagnosis (`BPQ080 = 1`), a criterion asked of everyone in both cycles; **D3** laboratory criteria only, ignoring medication (a different construct: measured rather than treated-or-untreated dyslipidemia); **D4** untreated participants only. A routing-comparable subgroup could not be defined, because 2021–2023 lacks `BPQ060` and `BPQ090D`.
+- **Prevalence:** D2 changed prevalence by ≤ 1.7 points in either cycle. The 2017–2020 excess of non-waist MetS was 3.5 points under D1 and 4.4 points under D3.
+- **Discrimination:** Age × sex + OMRI AUCs changed by ≤ 0.014 and comparator AUCs by ≤ 0.020; the ranking OMRI ≥ WHtR > BMI > age × sex was the same under every definition.
+- **Paired differences:** OMRI's advantage over BMI for full MetS held under D3 (+0.016, +0.005 to +0.027) and D4. For non-waist MetS it did not (D3: +0.008, −0.002 to +0.019; p_Holm-6 0.40). No definition gave OMRI a significant advantage over WHtR for non-waist MetS.
+- **Calibration:** the OMRI model's non-waist MetS O/E in 2017–2020 was 1.067 (D1), 1.063 (D2), 1.089 (D3) and 1.106 (D4).
+- **Association:** the odds ratio per SD of Z_OMRI in 2021–2023 for non-waist MetS was 2.66 (D1) and 2.50–2.63 under the alternatives.
+
+**Triglyceride assay harmonisation (R3).** Official NCHS bridging equations; frozen models unchanged:
+- **Forward (T2, primary sensitivity analysis):** 2017–2020 values put on the 2021–2023 scale. Prevalence in 2017–2020 rose to 50.1 % (dyslipidemia), 52.7 % (non-waist MetS) and 43.9 % (full MetS); the non-waist MetS excess over 2021–2023 widened from 3.5 to 5.0 points.
+- **OMRI-Clinical v1.1:** AUC 0.806 (0.784–0.828); O/E 1.097 (1.055–1.141); calibration-in-the-large 0.270 (0.152–0.389).
+- **Discrimination:** AUCs changed by ≤ 0.004 and paired differences by ≤ 0.002; no Holm-6 conclusion changed.
+- **Backward (T1):** 2021–2023 values put on the 2017–2020 scale, with the comparison models re-derived. Results were similar (full MetS O/E 1.077, dyslipidemia 1.048). The non-waist MetS OMRI − WHtR difference crossed the Holm-6 threshold (p 0.045 vs 0.065 as measured); in the primary 14-comparison family OMRI does not exceed WHtR.
+- **HbA1c bound:** rescaling every 2021–2023 HbA1c by +2.3 % onto the Tosoh G8 scale used in 2017–2020, as if all had been run on the D-100, raised dysglycemia from 34.5 % to 42.5 % and diabetes from 13.6 % to 14.3 %. This is a worst-case bound, not a correction: the as-measured cycle means are close (5.68 % vs 5.67 %) and NCHS found no adjustment necessary.
 
 ---
 
@@ -781,7 +821,9 @@ None of these establishes clinical superiority.
 **The shortfall reflects the cycle, not overfitting.**
 - Internal nested calibration was essentially perfect (O/E 1.000), so overfitting does not explain it.
 - The age × sex-only model showed an identical shortfall, which points to a difference in MetS prevalence between cycles.
-- Contributors could include genuine population change and cross-cycle measurement differences (Table 1).
+- Two measurement differences were examined. Ignoring cholesterol-medication information did not remove the shortfall (O/E 1.09). Putting triglycerides on a common scale with the official NCHS equation made it larger (OMRI-Clinical O/E 1.097), because the newer assay's higher values had partly masked it.
+- Genuine population change between the pre-pandemic and post-pandemic cycles remains a plausible contributor, but these data cannot separate it from other unmeasured differences.
+- Any recalibration to 2017–2020 or to pooled data should first harmonise triglycerides; the existing recalibration proposal was estimated on as-measured values and would absorb part of an assay artefact.
 
 **Why recalibration is an author decision.**
 - Updating methods can correct calibration-in-the-large without changing discrimination [8].
@@ -823,9 +865,11 @@ None of these establishes clinical superiority.
    - Excluding them changed temporal AUCs by ≤ 0.004.
 10. **Insulin-resistance surrogate.** HOMA-IR is a fasting surrogate, not a clamp measurement [4].
 11. **Cross-cycle measurement differences.**
-    - The blood-pressure and cholesterol-medication questions were routed differently between cycles (Table 1).
-    - Laboratory assay comparability was not verified.
-    - The lipid-medication routing could affect dyslipidemia and both MetS endpoints, and its sensitivity analysis was not run.
+    - The blood-pressure medication question differed in wording and routing; its effect on hypertension and the MetS blood-pressure component was not quantified.
+    - The cholesterol-medication question differed in routing. Sensitivity analyses changed no conclusion except that OMRI's advantage over BMI for non-waist MetS is not robust to ignoring medication, but individual-level equivalence of the two items is not verifiable.
+    - The triglyceride assay changed between cycles. The as-measured primary analysis understates the cross-cycle calibration gap; harmonised results are reported in §3.13.
+    - Cross-cycle comparability of HDL cholesterol and insulin is not verifiable from the CDC/NCHS documentation, and the laboratory procedure manuals were not reviewed.
+    - The HbA1c 5.7 % threshold is sensitive to small analytical differences (14.8 % of participants within one reporting unit), and the within-2021–2023 instrument assignment is not public.
 12. **Comparative performance.**
     - Used alone, OMRI-Anthro is outperformed by WHtR on most endpoints.
     - With age and sex modelled, OMRI's gains over WHtR are not statistically significant.
@@ -833,8 +877,8 @@ None of these establishes clinical superiority.
     - subgroup performance by race and ethnicity;
     - decision-curve analysis;
     - bootstrap intervals that also re-estimate the derivation models;
-    - cross-cycle assay verification.
-14. **Interval coverage.** The percentile bootstrap intervals do not use the design-df correction that is applied to the p values, so they may be about 5–9 % too narrow.
+    - an analysis of the blood-pressure medication routing difference.
+14. **Interval estimation.** Confidence intervals are design-based *t* intervals from a PSU bootstrap with model predictions held fixed. They reflect sampling uncertainty in the validation sample, not uncertainty in the frozen derivation models, and with 15 and 25 design degrees of freedom they are necessarily wide relative to the AUC differences of interest.
 
 ---
 
@@ -851,7 +895,7 @@ None of these establishes clinical superiority.
 - It is not meaningfully better than WHtR once age and sex are modelled.
 - Used alone, it is outperformed by WHtR on six of seven endpoints, and on most endpoints among normal-BMI adults.
 
-**Status of OMRI-Clinical.** It discriminates well. In the earlier cycle, however, it under-estimated the probability of current trait clustering, especially in young adults. Whether to adopt a recalibrated version is an open decision.
+**Status of OMRI-Clinical.** It discriminates well. In the earlier cycle, however, it under-estimated the probability of current trait clustering, especially in young adults. The shortfall is not explained by the cholesterol-medication routing and is larger after official triglyceride harmonisation. Whether to adopt a recalibrated version is an open decision.
 
 **What is still required.**
 - Validation in independent, non-NHANES populations.
@@ -865,13 +909,13 @@ OMRI should currently be regarded as a research tool for describing body shape a
 ## Figure legends
 
 **Figure 1.** Calibration of the frozen 2021–2023 age × sex + index models in NHANES 2017–2020, for seven endpoints.
-- Points are observed vs mean predicted probability by weighted decile, with 95 % PSU-bootstrap CIs (B = 500).
+- Points are observed vs mean predicted probability by weighted decile, with 95 % design-based *t* intervals (logit scale, df 25) from the PSU bootstrap (B = 500).
 - The diagonal indicates perfect calibration.
-- File: `audit/part3_outputs/NHANES_2021_2023_phase3/figures/calibration_frozen_models_2017_2020.png`.
+- File: `audit/remediation_outputs/after_remediation/NHANES_2021_2023_phase3/figures/calibration_frozen_models_2017_2020.png`.
 
 **Figure 2.** Calibration of OMRI-Clinical v1.1 (non-waist MetS clustering) in the derivation cohort (apparent) and in the 2017–2020 temporal-validation cohort (frozen).
-- Weighted deciles of predicted probability, with 95 % PSU-bootstrap CIs.
-- File: `audit/part4_outputs/NHANES_2021_2023_phase3/figures/omri_clinical_calibration.png`.
+- Weighted deciles of predicted probability, with 95 % design-based *t* intervals from the PSU bootstrap (df 15 and 25).
+- File: `audit/remediation_outputs/after_remediation/NHANES_2021_2023_phase3/figures/omri_clinical_calibration.png`.
 
 ---
 

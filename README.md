@@ -45,7 +45,7 @@ A higher hip residual was inversely associated with HOMA-IR, HbA1c, triglyceride
 
 These are the audited results. Every model was fitted in 2021–2023 and applied to 2017–2020 without refitting. See [`audit/AUDIT_REPORT.md`](audit/AUDIT_REPORT.md), §6 and §11. CIs come from a Rao-Wu PSU bootstrap with B = 500.
 
-- **OMRI-Clinical:** AUC 0.807 (95 % CI 0.788–0.825). It under-predicts: observed 51.2 % vs predicted 48.0 %, observed/expected 1.067 (1.030–1.109), calibration slope 0.92 (0.83–1.02), and O/E 1.17 at ages 18–39. The BMI, WHtR and age/sex-only models under-predict metabolic syndrome by a similar amount, which points to a difference between the two survey cycles. Calibration is close to ideal for the other five endpoints. A recalibrated version has been evaluated but **not adopted**; that is an open author decision.
+- **OMRI-Clinical:** AUC 0.807 (95 % CI 0.787–0.826). It under-predicts: observed 51.2 % vs predicted 48.0 %, observed/expected 1.067 (1.023–1.112), calibration slope 0.92 (0.82–1.02), and O/E 1.17 (1.06–1.30) at ages 18–39. The BMI, WHtR and age/sex-only models under-predict non-waist metabolic syndrome by a similar amount, which points to a difference between the two survey cycles. Calibration is close to ideal for the other five endpoints. A recalibrated version has been evaluated but **not adopted**; that is an open author decision.
 - **Against BMI:** `Age + Sex + OMRI` scored a higher AUC than `Age + Sex + BMI` on all 7 endpoints, by 0.005 to 0.019. After multiplicity adjustment, with p-values referred to t on the survey's 25 design degrees of freedom, the difference is significant only for full metabolic syndrome and diabetes (audit D12).
 - **Against WHtR:** gains over `Age + Sex + WHtR` are small (≤ 0.008) and none is significant after adjustment.
 - **OMRI-Anthro alone vs WHtR alone:** WHtR had the higher AUC on 6 of 7 endpoints in both cycles (all six significant in 2017–2020, by 0.022–0.067). The exception is insulin resistance (HOMA-IR ≥ 2.5: 0.814 vs 0.809, not significant). OMRI-Anthro is not a better stand-alone screen than WHtR.
@@ -208,7 +208,9 @@ These come from [`MANUSCRIPT_METHODS_AND_RESULTS.md`](MANUSCRIPT_METHODS_AND_RES
 - HOMA-IR is a fasting surrogate for insulin resistance, not a clamp measurement.
 - The validation is temporal, within the same US survey programme; validation in independent populations is still needed. OMRI-Clinical under-predicts in 2017–2020, most in adults under 40.
 - Used alone, OMRI-Anthro is outperformed by WHtR on most endpoints.
-- The blood-pressure and cholesterol-medication questions were routed differently in the two cycles, and lab-assay comparability was not checked.
+- The blood-pressure and cholesterol-medication questions were routed differently in the two cycles. Medication sensitivity analyses changed no main conclusion, but individual-level equivalence of the two cholesterol-medication items cannot be verified.
+- The triglyceride assay changed between cycles. With the official NCHS bridging equation, OMRI-Clinical's under-prediction in 2017–2020 is larger (O/E 1.097 vs 1.067). Cross-cycle comparability of HDL cholesterol and insulin is not verifiable from CDC/NCHS documentation.
+- Confidence intervals are design-based *t* intervals with 15 (2021–2023) or 25 (2017–2020) design degrees of freedom.
 - Methodological concerns raised by the audit are listed in [`audit/AUDIT_REPORT.md`](audit/AUDIT_REPORT.md), §5.
 
 ---

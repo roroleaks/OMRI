@@ -1,0 +1,3 @@
+equation,intercept,slope,old_value_equivalent_to_new_150,new_value_of_old_150,source
+forward (old -> new),12.45,1.022,134.58904109589042,165.75,NCHS TRIGLY_L documentation
+backward (new -> old),-12.19,0.9785,134.585,165.75370464997445,NCHS TRIGLY_L documentation

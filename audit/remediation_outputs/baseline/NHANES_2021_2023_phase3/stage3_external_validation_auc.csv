@@ -1,0 +1,148 @@
+cohort,endpoint,n,events_unw,eval_type,model,auc,ci_low,ci_high,logit_fit_source
+2021_2023_Derivation,HOMA-IR >= 2.5,2746,1314,Pure Score (No Age/Sex),OMRI_0_100,0.8181606198432743,0.7903335839867364,0.8389814497914722,no logit; frozen 2021-2023 scoring parameters
+2021_2023_Derivation,HOMA-IR >= 2.5,2746,1314,Pure Score (No Age/Sex),BMI,0.8019216649664144,0.7806010155814437,0.8184714554462238,no fitted parameters
+2021_2023_Derivation,HOMA-IR >= 2.5,2746,1314,Pure Score (No Age/Sex),WHtR,0.8087650273497095,0.7842786142568463,0.8258560787033513,no fitted parameters
+2021_2023_Derivation,HOMA-IR >= 2.5,2746,1314,Pure Score (No Age/Sex),WHR,0.7359971644721303,0.7027510945228802,0.7627804843287593,no fitted parameters
+2021_2023_Derivation,HOMA-IR >= 2.5,2746,1314,Pure Score (No Age/Sex),ABSI,0.6169010430264674,0.579863245454349,0.6495196980262443,no fitted parameters
+2021_2023_Derivation,HOMA-IR >= 2.5,2746,1314,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.8252250622197721,0.7967373666923323,0.8458519135095209,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,HOMA-IR >= 2.5,2746,1314,Adjusted (Age*Sex + Index),AgeSex+BMI,0.8101343674895642,0.7891974396831577,0.8269120611863557,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,HOMA-IR >= 2.5,2746,1314,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.8285816828967626,0.8054901983464428,0.8464237194779322,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Non-Waist MetS (>=2 of 4),2731,1460,Pure Score (No Age/Sex),OMRI_0_100,0.7074370412985083,0.6713410033746502,0.7324961869956482,no logit; frozen 2021-2023 scoring parameters
+2021_2023_Derivation,Non-Waist MetS (>=2 of 4),2731,1460,Pure Score (No Age/Sex),BMI,0.6896657011391096,0.6635494202525047,0.7098876226640348,no fitted parameters
+2021_2023_Derivation,Non-Waist MetS (>=2 of 4),2731,1460,Pure Score (No Age/Sex),WHtR,0.7487551595011851,0.7131616035406827,0.7720860485111278,no fitted parameters
+2021_2023_Derivation,Non-Waist MetS (>=2 of 4),2731,1460,Pure Score (No Age/Sex),WHR,0.7628306370202137,0.727313742264469,0.7920645007150006,no fitted parameters
+2021_2023_Derivation,Non-Waist MetS (>=2 of 4),2731,1460,Pure Score (No Age/Sex),ABSI,0.7155989724766613,0.6769874528694462,0.7500219154443203,no fitted parameters
+2021_2023_Derivation,Non-Waist MetS (>=2 of 4),2731,1460,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.8246264014510984,0.8043128952534417,0.8410940847973665,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Non-Waist MetS (>=2 of 4),2731,1460,Adjusted (Age*Sex + Index),AgeSex+BMI,0.8000599962320114,0.7821205762817925,0.8133624013548343,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Non-Waist MetS (>=2 of 4),2731,1460,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.8134250894742071,0.7942373891985355,0.830782616797166,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Full MetS (>=3 of 5),2731,1248,Pure Score (No Age/Sex),OMRI_0_100,0.7755836188636608,0.7488892323211944,0.7974381769032723,no logit; frozen 2021-2023 scoring parameters
+2021_2023_Derivation,Full MetS (>=3 of 5),2731,1248,Pure Score (No Age/Sex),BMI,0.7543539570370366,0.7338889628722932,0.7742953669484297,no fitted parameters
+2021_2023_Derivation,Full MetS (>=3 of 5),2731,1248,Pure Score (No Age/Sex),WHtR,0.8115972138752564,0.7892195169538145,0.8299115942405706,no fitted parameters
+2021_2023_Derivation,Full MetS (>=3 of 5),2731,1248,Pure Score (No Age/Sex),WHR,0.7748020459188695,0.7365273550711905,0.806150704957189,no fitted parameters
+2021_2023_Derivation,Full MetS (>=3 of 5),2731,1248,Pure Score (No Age/Sex),ABSI,0.7217216915596878,0.6859345978236849,0.7554624386814095,no fitted parameters
+2021_2023_Derivation,Full MetS (>=3 of 5),2731,1248,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.8616269142614283,0.8417266936800808,0.8764503319158786,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Full MetS (>=3 of 5),2731,1248,Adjusted (Age*Sex + Index),AgeSex+BMI,0.8286944562529094,0.8095395287898784,0.8429757512243437,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Full MetS (>=3 of 5),2731,1248,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.8457384351748333,0.8261844881127708,0.8615685175669207,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Dysglycemia (HbA1c>=5.7% or DM),5621,2230,Pure Score (No Age/Sex),OMRI_0_100,0.6564519004676167,0.6309224477970867,0.6747817152324093,no logit; frozen 2021-2023 scoring parameters
+2021_2023_Derivation,Dysglycemia (HbA1c>=5.7% or DM),5621,2230,Pure Score (No Age/Sex),BMI,0.6495923294250082,0.6323556985502716,0.6624737489684033,no fitted parameters
+2021_2023_Derivation,Dysglycemia (HbA1c>=5.7% or DM),5621,2230,Pure Score (No Age/Sex),WHtR,0.7085257610892594,0.6885691654043495,0.7244857678635089,no fitted parameters
+2021_2023_Derivation,Dysglycemia (HbA1c>=5.7% or DM),5621,2230,Pure Score (No Age/Sex),WHR,0.7030570517031276,0.6779875860283323,0.7241632487315741,no fitted parameters
+2021_2023_Derivation,Dysglycemia (HbA1c>=5.7% or DM),5621,2230,Pure Score (No Age/Sex),ABSI,0.6721110066237589,0.645760184360193,0.695655654287304,no fitted parameters
+2021_2023_Derivation,Dysglycemia (HbA1c>=5.7% or DM),5621,2230,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.7886039291522982,0.7711520364013564,0.8046375516307739,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Dysglycemia (HbA1c>=5.7% or DM),5621,2230,Adjusted (Age*Sex + Index),AgeSex+BMI,0.7774818228200491,0.7615703191983848,0.793726845225741,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Dysglycemia (HbA1c>=5.7% or DM),5621,2230,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.7853331828720864,0.7676838916455783,0.8014452052469191,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Diabetes (HbA1c>=6.5% or DM),5621,938,Pure Score (No Age/Sex),OMRI_0_100,0.7067126883379706,0.6793130880018322,0.7326170343831568,no logit; frozen 2021-2023 scoring parameters
+2021_2023_Derivation,Diabetes (HbA1c>=6.5% or DM),5621,938,Pure Score (No Age/Sex),BMI,0.6870842165935731,0.6636215413486091,0.7124811724312787,no fitted parameters
+2021_2023_Derivation,Diabetes (HbA1c>=6.5% or DM),5621,938,Pure Score (No Age/Sex),WHtR,0.7427476760224091,0.7220829697295759,0.7620384329013404,no fitted parameters
+2021_2023_Derivation,Diabetes (HbA1c>=6.5% or DM),5621,938,Pure Score (No Age/Sex),WHR,0.73273810956636,0.7006464151287727,0.7627003049917768,no fitted parameters
+2021_2023_Derivation,Diabetes (HbA1c>=6.5% or DM),5621,938,Pure Score (No Age/Sex),ABSI,0.6905142130554783,0.6680430191500231,0.7134018819738711,no fitted parameters
+2021_2023_Derivation,Diabetes (HbA1c>=6.5% or DM),5621,938,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.8114516956396329,0.794473872364762,0.8268925046225761,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Diabetes (HbA1c>=6.5% or DM),5621,938,Adjusted (Age*Sex + Index),AgeSex+BMI,0.7872858071679014,0.7660935107811402,0.8061033346615725,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Diabetes (HbA1c>=6.5% or DM),5621,938,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.8011723133362164,0.7846648687089391,0.8159077383072251,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Dyslipidemia,2772,1423,Pure Score (No Age/Sex),OMRI_0_100,0.6980336787445918,0.6627607343802486,0.7206188145311299,no logit; frozen 2021-2023 scoring parameters
+2021_2023_Derivation,Dyslipidemia,2772,1423,Pure Score (No Age/Sex),BMI,0.6607271345878843,0.6372045154781304,0.6796912236738267,no fitted parameters
+2021_2023_Derivation,Dyslipidemia,2772,1423,Pure Score (No Age/Sex),WHtR,0.7042440571847967,0.6745563007661723,0.7263369126660009,no fitted parameters
+2021_2023_Derivation,Dyslipidemia,2772,1423,Pure Score (No Age/Sex),WHR,0.7014749444690188,0.6704246315845592,0.727298574417731,no fitted parameters
+2021_2023_Derivation,Dyslipidemia,2772,1423,Pure Score (No Age/Sex),ABSI,0.6527606956132433,0.6133190955251728,0.689793221692458,no fitted parameters
+2021_2023_Derivation,Dyslipidemia,2772,1423,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.7432003959995324,0.7197207847092614,0.765339582828036,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Dyslipidemia,2772,1423,Adjusted (Age*Sex + Index),AgeSex+BMI,0.7100525928353566,0.688196037762919,0.7287910466260885,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Dyslipidemia,2772,1423,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.7263366117309499,0.7029157885018145,0.7452350233521176,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Hypertension,5835,3088,Pure Score (No Age/Sex),OMRI_0_100,0.6488830826088481,0.6268220952071735,0.666596580458469,no logit; frozen 2021-2023 scoring parameters
+2021_2023_Derivation,Hypertension,5835,3088,Pure Score (No Age/Sex),BMI,0.6603387192743598,0.6410348435479208,0.6780934561545929,no fitted parameters
+2021_2023_Derivation,Hypertension,5835,3088,Pure Score (No Age/Sex),WHtR,0.7048589334844007,0.6869062110845555,0.7221729130843141,no fitted parameters
+2021_2023_Derivation,Hypertension,5835,3088,Pure Score (No Age/Sex),WHR,0.6971522595896498,0.6753374047347553,0.7141872205554296,no fitted parameters
+2021_2023_Derivation,Hypertension,5835,3088,Pure Score (No Age/Sex),ABSI,0.6653635614195941,0.6444190196284316,0.6842675936057768,no fitted parameters
+2021_2023_Derivation,Hypertension,5835,3088,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.791289649101791,0.7801108409832859,0.8023562467869927,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Hypertension,5835,3088,Adjusted (Age*Sex + Index),AgeSex+BMI,0.7908390319614262,0.779392430636319,0.8029104510695875,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2021_2023_Derivation,Hypertension,5835,3088,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.7917121867144744,0.7797681443485082,0.803840525477071,"frozen_2021_2023 = derivation fit (apparent, in-sample)"
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,Pure Score (No Age/Sex),OMRI_0_100,0.8141848316184805,0.7910524751411167,0.8391805976808951,no logit; frozen 2021-2023 scoring parameters
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,Pure Score (No Age/Sex),BMI,0.8054185570118609,0.7822775357078894,0.8324380538903233,no fitted parameters
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,Pure Score (No Age/Sex),WHtR,0.8089563363659811,0.7884727773145861,0.8317798878557253,no fitted parameters
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,Pure Score (No Age/Sex),WHR,0.726756581274503,0.6932117434540592,0.7574868639437986,no fitted parameters
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,Pure Score (No Age/Sex),ABSI,0.6104629840550085,0.5863058764699637,0.6393015753925753,no fitted parameters
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.820654047878682,0.7989671044011942,0.8443942816436997,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,Adjusted (Age*Sex + Index),AgeSex+BMI,0.809011429104553,0.78711167568645,0.8334160640513338,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.8172845457208753,0.798744266410176,0.8379650820773206,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+OMRI,0.8255492441678648,0.8049260222335601,0.8494023431364572,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+BMI,0.8143527692040066,0.7939183112058626,0.8384600086141686,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+WHtR,0.8222330944518441,0.8058758181915836,0.8421308531141922,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,NRI_IDI_vs_BMI,NRI=0.215(p=0.0003)|IDI=0.0281(p=0.0001),0.2152741893225936,0.09871093653752826,0.32430616778496274,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,HOMA-IR >= 2.5,3672,1920,NRI_IDI_vs_WHtR,NRI=0.069(p=0.3476)|IDI=0.0007(p=0.8868),0.06860287774499253,-0.07357871940798984,0.20129686367211905,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,Pure Score (No Age/Sex),OMRI_0_100,0.6949492754394307,0.6668440474786622,0.7232776540935736,no logit; frozen 2021-2023 scoring parameters
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,Pure Score (No Age/Sex),BMI,0.6968063735986806,0.6661066970563242,0.7234307945561634,no fitted parameters
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,Pure Score (No Age/Sex),WHtR,0.7398197159631613,0.7082283045719676,0.7701115303767252,no fitted parameters
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,Pure Score (No Age/Sex),WHR,0.7419526340666305,0.7202437233158279,0.7646256209533743,no fitted parameters
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,Pure Score (No Age/Sex),ABSI,0.6919722518999735,0.6716030662451955,0.7121552767910628,no fitted parameters
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.8066801892340014,0.7871284461756375,0.8269505077203398,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,Adjusted (Age*Sex + Index),AgeSex+BMI,0.794291004372128,0.7728046227600144,0.8159413741654878,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.8003347779451154,0.7794285013640967,0.8235674420788803,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+OMRI,0.8105501854800728,0.7925964411051639,0.8300457615687187,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+BMI,0.7970376971916536,0.7793128868604929,0.8156787184074757,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+WHtR,0.803262385616929,0.7843582037955578,0.824874383235891,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,NRI_IDI_vs_BMI,NRI=0.458(p=0.0000)|IDI=0.0346(p=0.0000),0.45794948344820013,0.35268322026890186,0.553423699999851,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Non-Waist MetS (>=2 of 4),3413,1907,NRI_IDI_vs_WHtR,NRI=0.370(p=0.0000)|IDI=0.0156(p=0.0000),0.3702845946801172,0.2866271540239622,0.44008885383814095,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,Pure Score (No Age/Sex),OMRI_0_100,0.7738866098353397,0.7474455362821818,0.7991867819590296,no logit; frozen 2021-2023 scoring parameters
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,Pure Score (No Age/Sex),BMI,0.7737594149834316,0.7424544687785645,0.7998492488245295,no fitted parameters
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,Pure Score (No Age/Sex),WHtR,0.8205586048785609,0.7953101225767348,0.843583662930158,no fitted parameters
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,Pure Score (No Age/Sex),WHR,0.7654710082513554,0.743895048086815,0.7869841354070143,no fitted parameters
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,Pure Score (No Age/Sex),ABSI,0.7065651531235572,0.6819285299650082,0.7278988220741386,no fitted parameters
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.855756436096195,0.8351215348662112,0.8741183271091272,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,Adjusted (Age*Sex + Index),AgeSex+BMI,0.8378077044766414,0.8171349286753758,0.8587626755363968,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.8473468597029011,0.8246275039133153,0.865848217985025,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+OMRI,0.8613705095154137,0.8411909490421243,0.878191807093512,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+BMI,0.8434839097112938,0.8224907224419464,0.8634663796781642,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+WHtR,0.8524959070846302,0.8307070952232779,0.8702688160281385,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,NRI_IDI_vs_BMI,NRI=0.583(p=0.0000)|IDI=0.0574(p=0.0000),0.5832595578948899,0.49714274028672195,0.6644739859219151,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Full MetS (>=3 of 5),3413,1613,NRI_IDI_vs_WHtR,NRI=0.465(p=0.0000)|IDI=0.0256(p=0.0000),0.4653889185091354,0.3931872869370086,0.534069290099144,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,Pure Score (No Age/Sex),OMRI_0_100,0.6471683831144726,0.6320603980986225,0.6635282975927107,no logit; frozen 2021-2023 scoring parameters
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,Pure Score (No Age/Sex),BMI,0.6569536253277589,0.6352761288806758,0.6778329930124863,no fitted parameters
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,Pure Score (No Age/Sex),WHtR,0.7078779821422938,0.6899987382597937,0.7248736166647851,no fitted parameters
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,Pure Score (No Age/Sex),WHR,0.6976952605607635,0.6815722810404495,0.7117099770007834,no fitted parameters
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,Pure Score (No Age/Sex),ABSI,0.6748607851008249,0.6518051682443045,0.6971235854748182,no fitted parameters
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.7920243404141267,0.7747095374570632,0.8060385193688652,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,Adjusted (Age*Sex + Index),AgeSex+BMI,0.7840906975937798,0.7640994659858836,0.8010581240987991,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.789749066659559,0.7709478376636842,0.8049474333196113,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+OMRI,0.7970199621096669,0.7774182418667996,0.812420345460756,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+BMI,0.7878798243438289,0.7649874538328406,0.8048066040045218,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+WHtR,0.7939209997070893,0.7723706985809174,0.8100707849651864,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,NRI_IDI_vs_BMI,NRI=0.272(p=0.0000)|IDI=0.0159(p=0.0000),0.27188713984787577,0.1964371323765329,0.3489619296513117,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dysglycemia (HbA1c>=5.7% or DM),7999,3548,NRI_IDI_vs_WHtR,NRI=0.108(p=0.0009)|IDI=0.0024(p=0.2199),0.10839572707173296,0.04856953623457481,0.17029871531439336,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,Pure Score (No Age/Sex),OMRI_0_100,0.67990542031435,0.6555447179503715,0.7007423796237477,no logit; frozen 2021-2023 scoring parameters
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,Pure Score (No Age/Sex),BMI,0.673852307313691,0.6522887120041794,0.6934228927294066,no fitted parameters
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,Pure Score (No Age/Sex),WHtR,0.7282010191650273,0.7032287538564318,0.7479084942990554,no fitted parameters
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,Pure Score (No Age/Sex),WHR,0.7289395968047604,0.7025511736117263,0.7527529407462595,no fitted parameters
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,Pure Score (No Age/Sex),ABSI,0.7017571186521343,0.6800375201498979,0.7214983333647345,no fitted parameters
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.809967151573702,0.7913389183206171,0.8258292267686274,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,Adjusted (Age*Sex + Index),AgeSex+BMI,0.7913459821177773,0.7773096494895052,0.803409699196992,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.8018619428595225,0.7852212325662559,0.8141612864146087,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+OMRI,0.8153250621707799,0.7986398917885147,0.8302552418077449,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+BMI,0.7940485403898166,0.782463404524171,0.8057990458532293,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+WHtR,0.8058836671687505,0.7923283881188807,0.8178384477361031,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,NRI_IDI_vs_BMI,NRI=0.493(p=0.0000)|IDI=0.0294(p=0.0000),0.4926122929909884,0.405445894843053,0.569654861624063,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Diabetes (HbA1c>=6.5% or DM),7999,1520,NRI_IDI_vs_WHtR,NRI=0.318(p=0.0000)|IDI=0.0108(p=0.0036),0.3179986358852479,0.22504003397705477,0.4084023235260381,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dyslipidemia,3687,1828,Pure Score (No Age/Sex),OMRI_0_100,0.6761090143144806,0.6456127006537173,0.7027499930043963,no logit; frozen 2021-2023 scoring parameters
+2017_2020_External,Dyslipidemia,3687,1828,Pure Score (No Age/Sex),BMI,0.6664223872012401,0.6419894743458513,0.688308783410148,no fitted parameters
+2017_2020_External,Dyslipidemia,3687,1828,Pure Score (No Age/Sex),WHtR,0.6981253067157842,0.66489161955327,0.7271032951438668,no fitted parameters
+2017_2020_External,Dyslipidemia,3687,1828,Pure Score (No Age/Sex),WHR,0.6697017945541791,0.6410713145428675,0.6969142674251776,no fitted parameters
+2017_2020_External,Dyslipidemia,3687,1828,Pure Score (No Age/Sex),ABSI,0.6317895507202181,0.5989899062905201,0.6598218727715279,no fitted parameters
+2017_2020_External,Dyslipidemia,3687,1828,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.7171087606843375,0.6896426550444563,0.7443968503537112,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dyslipidemia,3687,1828,Adjusted (Age*Sex + Index),AgeSex+BMI,0.7021174221506978,0.6768716419197497,0.7248436461932918,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dyslipidemia,3687,1828,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.7138019269242725,0.6848569393356989,0.7394504603789579,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dyslipidemia,3687,1828,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+OMRI,0.7200897197154752,0.693743774809372,0.7448851972418586,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Dyslipidemia,3687,1828,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+BMI,0.7062573880793538,0.682849853888774,0.7285226546948744,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Dyslipidemia,3687,1828,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+WHtR,0.7166426301288956,0.6900334237729303,0.7404449122166102,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Dyslipidemia,3687,1828,NRI_IDI_vs_BMI,NRI=0.428(p=0.0000)|IDI=0.0368(p=0.0000),0.42798493967682694,0.29668301869861075,0.539220651458704,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Dyslipidemia,3687,1828,NRI_IDI_vs_WHtR,NRI=0.317(p=0.0000)|IDI=0.0185(p=0.0000),0.3166358511901044,0.2396905824346771,0.3821882867792473,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Hypertension,7856,4301,Pure Score (No Age/Sex),OMRI_0_100,0.6298422384505192,0.6156108563246845,0.64606769572555,no logit; frozen 2021-2023 scoring parameters
+2017_2020_External,Hypertension,7856,4301,Pure Score (No Age/Sex),BMI,0.6485060205416523,0.6322218899362658,0.6631173440872723,no fitted parameters
+2017_2020_External,Hypertension,7856,4301,Pure Score (No Age/Sex),WHtR,0.6966808698087862,0.6808866797192565,0.7118421924909,no fitted parameters
+2017_2020_External,Hypertension,7856,4301,Pure Score (No Age/Sex),WHR,0.6925444653022802,0.676596199366558,0.7098174473373728,no fitted parameters
+2017_2020_External,Hypertension,7856,4301,Pure Score (No Age/Sex),ABSI,0.6785628738452554,0.6657814895254742,0.6920354425931063,no fitted parameters
+2017_2020_External,Hypertension,7856,4301,Adjusted (Age*Sex + Index),AgeSex+OMRI,0.7931722511312987,0.780990096459711,0.8058045411173624,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Hypertension,7856,4301,Adjusted (Age*Sex + Index),AgeSex+BMI,0.7878730889227255,0.7749480852706977,0.8004655213101574,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Hypertension,7856,4301,Adjusted (Age*Sex + Index),AgeSex+WHtR,0.7912873155061577,0.7790307596847307,0.8039508509730395,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Hypertension,7856,4301,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+OMRI,0.7968408875722396,0.7851202999661441,0.8080638843340894,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Hypertension,7856,4301,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+BMI,0.7919292322286128,0.7795597682591442,0.8031940544132425,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Hypertension,7856,4301,"Adjusted, REFIT in validation cohort [contrast only, NOT frozen validation]",AgeSex+WHtR,0.7948175986274926,0.7833625228473646,0.8058443878939511,"refit_in_this_cohort (apparent, in-sample)"
+2017_2020_External,Hypertension,7856,4301,NRI_IDI_vs_BMI,NRI=0.076(p=0.0130)|IDI=0.0042(p=0.0175),0.07619778581718713,0.018244477439250333,0.13818989619988392,"frozen_2021_2023 (strict temporal validation, no refitting)"
+2017_2020_External,Hypertension,7856,4301,NRI_IDI_vs_WHtR,NRI=0.055(p=0.0790)|IDI=-0.0001(p=0.9611),0.05503385503907912,-0.008491525642054434,0.11603068872691129,"frozen_2021_2023 (strict temporal validation, no refitting)"
