@@ -142,6 +142,30 @@ These produce the manuscript's pure-score paired AUC comparisons (Table 7, Table
 python3 audit/manuscript_reconciliation_analyses.py
 ```
 
+### 5b. Remediation analyses (2026-12-10)
+
+These need the Phase 3 outputs and the downloaded NHANES files, and are run from the repository root. Each writes to its own folder under `audit/remediation_outputs/`.
+
+```bash
+python3 audit/remediation_ci_comparison.py
+```
+
+R1: compares every bootstrap interval in the preserved pre-remediation outputs (`audit/remediation_outputs/baseline/`) with the current ones, and checks that only the intervals changed (about 1 s; writes `ci/`).
+
+```bash
+python3 audit/remediation_cholesterol_routing.py
+```
+
+R2: verified routing counts and the D1, D1s, D2, D3 and D4 cholesterol-medication definitions (about 30 s; B = 500, seed 2031; writes `cholesterol_routing/`).
+
+```bash
+python3 audit/remediation_lab_assay.py
+```
+
+R3: the NCHS triglyceride bridging-equation scenarios, threshold fragility and the within-2021–2023 instrument bounds (about 20 s; writes `lab_assay/`).
+
+The CDC/NCHS codebooks on which R2 and R3 rely are cited by URL in `audit/OMRI_CHOLESTEROL_ROUTING_REMEDIATION.md` and `audit/OMRI_LAB_ASSAY_COMPARABILITY.md`; the scripts do not download them.
+
 ---
 
 ## 6. Run the automated tests

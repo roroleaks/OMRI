@@ -1,0 +1,31 @@
+scenario,cycle,model,metric,estimate,ci_low,ci_high,design_df
+T0 as measured,2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",auc,0.8246264014510984,0.8053227172762699,0.843930085625927,15
+T0 as measured,2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",observed,0.4770237977997047,0.440232174939788,0.5140664574500278,15
+T0 as measured,2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",mean_predicted,0.4770237977997047,0.45068138820225023,0.5034946501757156,15
+T0 as measured,2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",O_E_ratio,1.0,0.9515108460624483,1.0509601694381203,15
+T0 as measured,2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_intercept,6.771074220549195e-17,-0.13919624982632942,0.13919624982632953,15
+T0 as measured,2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_slope,1.0,0.8932856538847909,1.1067143461152091,15
+T0 as measured,2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",auc,0.8066801892340014,0.7856133828979648,0.8277469955700381,25
+T0 as measured,2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",observed,0.5124470875129261,0.4860935926034736,0.5387315640830703,25
+T0 as measured,2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",mean_predicted,0.48032627949681095,0.4604078063544531,0.5003074901425033,25
+T0 as measured,2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",O_E_ratio,1.066872893254487,1.0214753402347065,1.1142880552551266,25
+T0 as measured,2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_intercept,0.1866608902873261,0.05880944789902423,0.31451233267562795,25
+T0 as measured,2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_slope,0.9200405130891826,0.8172430509411155,1.0228379752372496,25
+"T1 backward (2021-2023 on old scale), models re-derived",2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",auc,0.823451281806776,0.8055220473296205,0.8413805162839314,15
+"T1 backward (2021-2023 on old scale), models re-derived",2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",observed,0.4658501397928366,0.42773167210224705,0.5043716476122977,15
+"T1 backward (2021-2023 on old scale), models re-derived",2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",mean_predicted,0.4770237977997047,0.45068138820225023,0.5034946501757156,15
+"T1 backward (2021-2023 on old scale), models re-derived",2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",O_E_ratio,0.9765763090680022,0.9256072421979163,1.0303520153626442,15
+"T1 backward (2021-2023 on old scale), models re-derived",2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_intercept,-0.06539726600594915,-0.21229152257355566,0.08149699056165736,15
+"T1 backward (2021-2023 on old scale), models re-derived",2021_2023,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_slope,0.9982590031778633,0.9009304903109424,1.0955875160447843,15
+"T1 backward (2021-2023 on old scale), models re-derived",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",auc,0.8066801892340014,0.7856133828979648,0.8277469955700381,25
+"T1 backward (2021-2023 on old scale), models re-derived",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",observed,0.5124470875129261,0.4860935926034736,0.5387315640830703,25
+"T1 backward (2021-2023 on old scale), models re-derived",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",mean_predicted,0.48032627949681095,0.4604078063544531,0.5003074901425033,25
+"T1 backward (2021-2023 on old scale), models re-derived",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",O_E_ratio,1.066872893254487,1.0214753402347065,1.1142880552551266,25
+"T1 backward (2021-2023 on old scale), models re-derived",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_intercept,0.1866608902873261,0.05880944789902423,0.31451233267562795,25
+"T1 backward (2021-2023 on old scale), models re-derived",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_slope,0.9200405130891826,0.8172430509411155,1.0228379752372496,25
+"T2 forward (2017-2020 on new scale), original frozen models",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",auc,0.8058285491585601,0.7835948407407753,0.8280622575763448,25
+"T2 forward (2017-2020 on new scale), original frozen models",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",observed,0.526792795513545,0.4997145263205348,0.5537143614329874,25
+"T2 forward (2017-2020 on new scale), original frozen models",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",mean_predicted,0.48032627949681095,0.4604078063544531,0.5003074901425033,25
+"T2 forward (2017-2020 on new scale), original frozen models",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",O_E_ratio,1.0967394831392783,1.054530835886028,1.1406375735480265,25
+"T2 forward (2017-2020 on new scale), original frozen models",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_intercept,0.27049524826314225,0.151738228486444,0.3892522680398405,25
+"T2 forward (2017-2020 on new scale), original frozen models",2017_2020,"deployed OMRI-Clinical v1.1 (frozen, fitted on T0)",calibration_slope,0.9159488321384286,0.8063350057177852,1.025562658559072,25

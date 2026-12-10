@@ -124,8 +124,10 @@ def main() -> int:
       "listed in §9: none of them was blocked by missing raw data.\n\n")
     w("**Conventions.**\n\n"
       "- **Survey design:** all estimates are survey-weighted. Strata (`SDMVSTRA`) and PSUs (`SDMVPSU`) are respected throughout.\n"
-      "- **Confidence intervals:** 95 % percentile intervals from a Rao-Wu rescaling bootstrap of PSUs within strata "
-      "(m_h = n_h − 1, weights × n_h/m_h). Model predictions are held fixed in the bootstrap. B = 500 unless the table says otherwise.\n"
+      "- **Confidence intervals:** 95 % design-based *t* intervals from a Rao-Wu rescaling bootstrap of PSUs within strata "
+      "(m_h = n_h − 1, weights × n_h/m_h): g⁻¹(g(est) ± t(design df, 0.975) × SD of g over replicates), with g = identity, log "
+      "(O/E, OR) or logit (proportions), and df = 15 (2021–2023) or 25 (2017–2020) (remediation R1, "
+      "`audit/OMRI_CONFIDENCE_INTERVAL_REMEDIATION.md`). Model predictions are held fixed in the bootstrap. B = 500 unless the table says otherwise.\n"
       "- **p-values:** bootstrap Wald statistics referred to *t* with the design df (15 for 2021–2023, 25 for 2017–2020). "
       "Holm adjustment is applied over the 14 comparisons (7 endpoints × {BMI, WHtR}).\n"
       "- **Models:** \"AgeSex+X\" is a survey-weighted logistic model with a 4-df natural cubic age spline × sex plus index X. "
@@ -221,10 +223,10 @@ def main() -> int:
         r = []
         for ref in ("BMI", "WHtR"):
             x = tdiff[(tdiff.endpoint == e) & (tdiff.comparison == f"AgeSex+OMRI vs AgeSex+{ref}")].iloc[0]
-            r += [sdiff(x.auc_difference, x.diff_ci_low, x.diff_ci_high), pv(x.p_value_t_df_holm_14), pv(x.p_value_holm_14)]
+            r += [sdiff(x.auc_difference, x.diff_ci_low, x.diff_ci_high), pv(x.p_value_t_df_holm_14), pv(x.p_value_normal_ref_holm_14_supplementary)]
         rows.append([EP[e]] + r)
-    w(table(["Endpoint", "OMRI − BMI (95 % CI)", "p_Holm (t₂₅)", "p_Holm (z)", "OMRI − WHtR (95 % CI)", "p_Holm (t₂₅)", "p_Holm (z)"], rows))
-    w("\n`p_Holm (t₂₅)` is the preferred value (design-df reference, D12). `p_Holm (z)` is the normal-reference value the code used originally, kept for traceability.\n\n")
+    w(table(["Endpoint", "OMRI − BMI (95 % CI)", "p_Holm (t₂₅), primary", "p_Holm (z), supplementary", "OMRI − WHtR (95 % CI)", "p_Holm (t₂₅), primary", "p_Holm (z), supplementary"], rows))
+    w("\n`p_Holm (t₂₅)` is the primary inferential result (design-df reference, the same SE and reference distribution as the CI). `p_Holm (z)` is the pre-audit normal-reference value, shown only as a supplementary diagnostic of how much the design df matter; it is not used for any conclusion.\n\n")
     w("### 3.2 Internal (nested) paired differences\n\nSee §1.\n\n")
     w("### 3.3 Continuous NRI and IDI, frozen models in 2017–2020 (`stage3_frozen_validation_nri_idi.csv`)\n\n")
     rows = []
@@ -236,6 +238,8 @@ def main() -> int:
                   f"{x.idi:.3f} ({x.idi_ci_low:.3f}, {x.idi_ci_high:.3f}); p_Holm {pv(x.idi_p_t_df_holm_14)}"]
         rows.append([EP[e]] + r)
     w(table(["Endpoint", "NRI vs BMI", "IDI vs BMI", "NRI vs WHtR", "IDI vs WHtR"], rows))
+    w("\n`p_Holm`: primary design-df *t*₂₅ p values (`nri_p_t_df_holm_14`, `idi_p_t_df_holm_14`), Holm-adjusted over the 14 comparisons. "
+      "The pre-audit normal-reference values are kept in the CSV only as `*_normal_ref_supplementary` diagnostics.\n")
     w("\nContinuous (category-free) NRI is known to be inflated: it reports large gains where the AUC differences are small. "
       "These values should not be read as evidence of clinically meaningful reclassification.\n\n")
 
@@ -432,16 +436,16 @@ def main() -> int:
 
     # ------------------------------------------------------------------ 9 not completed
     w("## 9. Analyses not completed\n\n")
-    w("The raw NHANES files **were available**, and every analysis listed above was executed on them. The following were **not** run. "
+    w("The raw NHANES files **were available**, and every analysis listed above was executed on them. The following were **not** run, except the two marked Done (added by the 2026-12-10 remediation). "
       "None of them was blocked by missing raw NHANES data; each is either outside the repair scope or needs data that NHANES does not provide.\n\n")
     w(table(["Analysis", "Status", "What it needs"], [
         ["Validation in an independent (non-NHANES, non-US) population", "Not possible here", "External cohort data"],
         ["Prospective outcomes (incident diabetes, CVD, mortality)", "Not possible here", "Longitudinal data, e.g. NHANES–NDI linkage"],
-        ["Cross-cycle laboratory assay comparability", "Not done", "Review of CDC laboratory documentation"],
+        ["Cross-cycle laboratory assay comparability", "Done (remediation R3): see `audit/OMRI_LAB_ASSAY_COMPARABILITY.md`", "HDL-C and insulin comparability not verifiable from CDC/NCHS documentation"],
         ["Decision-curve analysis", "Not done", "Feasible with current data; a defined clinical decision"],
         ["Calibration and AUC by race/ethnicity", "Not done", "Feasible with current data (`RIDRETH3`)"],
         ["Bootstrap that refits the models in each replicate", "Not done", "Feasible; adds derivation uncertainty to the CIs"],
-        ["Lipid-medication routing sensitivity (C13)", "Not done", "Feasible; changes an outcome definition, so needs the authors' decision"],
+        ["Lipid-medication routing sensitivity (C13)", "Done (remediation R2): see `audit/OMRI_CHOLESTEROL_ROUTING_REMEDIATION.md`", "Individual-level item equivalence not verifiable (2021–2023 lacks BPQ060/BPQ090D)"],
         ["Adopting a recalibrated OMRI-Clinical", "Evaluated (§4.3), not applied", "The authors' decision; a further cohort to validate it"],
     ]))
 

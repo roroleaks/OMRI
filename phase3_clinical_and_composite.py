@@ -155,15 +155,89 @@ def svy_auc(y: np.ndarray, score: np.ndarray, w: np.ndarray) -> float:
     return float(concordance / (np.sum(w_pos) * total_w_neg))
 
 
-def svy_auc_ci(y: np.ndarray, score: np.ndarray, w: np.ndarray, strata: np.ndarray, psu: np.ndarray, B: int = 300, seed: int = 42) -> tuple[float, float, float]:
-    """Weighted AUC with Rao-Wu PSU bootstrap (m_h = n_h - 1, rescaled weights) percentile 95% CI."""
+# ---------------------------------------------------------------------------
+# Remediation R1 (confidence intervals): design-based t intervals from replicate SEs
+# ---------------------------------------------------------------------------
+# Before remediation every bootstrap CI was a PERCENTILE interval of the Rao-Wu replicates. A
+# percentile interval behaves like estimate +/- z_0.975 * SE: it uses the replicate spread for the SE
+# but a NORMAL reference, so it ignores that the variance estimate itself rests on only
+# (#PSUs - #strata) degrees of freedom (15 in 2021-2023, 25 in 2017-2020). NCHS analytic guidance and
+# Korn & Graubard (1999) refer design-based statistics to t with the design df. The corrected interval is
+#     g^-1( g(estimate) +/- t_{df, 0.975} * SD_r[ g(estimate_r) ] )
+# with SD over the SAME Rao-Wu replicates (ddof = 1) and a scale g chosen per statistic: identity for
+# AUCs, differences, calibration intercepts/slopes, Brier scores, NRI and IDI; log for ratios (O/E, odds
+# ratios); logit for proportions (prevalence, sensitivity, specificity, PPV, NPV, observed risk). This is
+# the same reference distribution the pipeline already used for bootstrap p-values (boot_wald_p_t, audit
+# D12), so CIs and p-values now agree. The percentile limits are kept as ci_pct_low / ci_pct_high.
+CI_METHOD = ("design-based t interval: g^-1(g(est) +/- t(design df, 0.975) * SD of g over Rao-Wu PSU-bootstrap "
+             "replicates [m_h = n_h - 1, weights x n_h/m_h]); g = identity/log/logit by statistic (remediation R1)")
+# Primary p values (remediation R1 follow-up): bootstrap Wald statistic referred to t(design df), Holm-adjusted
+# within each stated family. Columns named *_normal_ref_*_supplementary hold the pre-audit N(0,1) values and are
+# diagnostics only; no table, manuscript statement or conclusion may use them.
+P_METHOD = "bootstrap Wald (Rao-Wu PSU-bootstrap SE, ddof=1) referred to t(design df); Holm-adjusted within the stated family"
+_LOG_METRICS = {"O_E_ratio", "OR", "odds_ratio"}
+_LOGIT_METRICS = {"observed", "observed_prevalence", "mean_predicted", "sensitivity", "specificity", "ppv", "npv",
+                  "positive_fraction", "prevalence", "observed_logistic_curve"}
+
+
+def metric_scale(metric: str) -> str:
+    """Scale on which the t interval of `metric` is formed (see CI_METHOD)."""
+    if metric in _LOG_METRICS:
+        return "log"
+    if metric in _LOGIT_METRICS:
+        return "logit"
+    return "identity"
+
+
+def design_t_ci(estimate: float, replicates, ddf: int, scale: str = "identity", level: float = 0.95) -> dict:
+    """Design-based CI from replicate estimates; also returns the old percentile limits for comparison."""
+    reps = np.asarray(replicates, dtype=float)
+    reps = reps[np.isfinite(reps)]
+    out = {"ci_low": np.nan, "ci_high": np.nan, "se_rep": np.nan, "se_scale": np.nan, "t_crit": np.nan,
+           "design_df": int(ddf), "ci_scale": scale, "ci_pct_low": np.nan, "ci_pct_high": np.nan,
+           "n_replicates": int(len(reps))}
+    if len(reps) < 2 or not np.isfinite(estimate):
+        return out
+    a = (1.0 - level) / 2.0
+    out["ci_pct_low"], out["ci_pct_high"] = float(np.percentile(reps, 100 * a)), float(np.percentile(reps, 100 * (1 - a)))
+    fwd, inv = {
+        "identity": (lambda x: x, lambda x: x),
+        "log": (np.log, np.exp),
+        "logit": (lambda x: np.log(x / (1.0 - x)), lambda x: 1.0 / (1.0 + np.exp(-x))),
+    }[scale]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        g0, gr = fwd(estimate), fwd(reps)
+    bounds = {"identity": (-np.inf, np.inf), "log": (0.0, np.inf), "logit": (0.0, 1.0)}[scale]
+    if not (np.isfinite(g0) and np.all(np.isfinite(gr))):  # boundary value (a proportion of 0 or 1 in some replicate)
+        out["ci_scale"] = scale = "identity (boundary fallback, truncated)"
+        fwd, inv = (lambda x: x, lambda x: x)
+        g0, gr = estimate, reps
+    se = float(np.std(gr, ddof=1))
+    tq = float(stats.t.ppf(1.0 - a, ddf))
+    lo, hi = float(inv(g0 - tq * se)), float(inv(g0 + tq * se))
+    lo, hi = max(lo, bounds[0]), min(hi, bounds[1])
+    # se_rep is always the replicate SD on the natural scale; se_scale is the SD on the CI scale
+    out.update({"ci_low": lo, "ci_high": hi, "se_rep": float(np.std(reps, ddof=1)), "se_scale": se, "t_crit": tq})
+    return out
+
+
+def svy_auc_ci_cols(y: np.ndarray, score: np.ndarray, w: np.ndarray, strata: np.ndarray, psu: np.ndarray,
+                    B: int = 300, seed: int = 42) -> dict:
+    """Weighted AUC with a design-based t 95% CI from Rao-Wu PSU-bootstrap replicates (see CI_METHOD)."""
     auc_pt = svy_auc(y, score, w)
-    boots = []
-    for idx, mult in rao_wu_replicates(strata, psu, B, seed):
-        a = svy_auc(y[idx], score[idx], w[idx] * mult)
-        if np.isfinite(a):
-            boots.append(a)
-    return auc_pt, float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
+    boots = [svy_auc(y[idx], score[idx], w[idx] * mult) for idx, mult in rao_wu_replicates(strata, psu, B, seed)]
+    return {"auc": auc_pt, **design_t_ci(auc_pt, boots, design_df(strata, psu))}
+
+
+def ci_extra(c: dict) -> dict:
+    """The CI columns of a svy_auc_ci_cols() result (everything except the point estimate)."""
+    return {k: v for k, v in c.items() if k != "auc"}
+
+
+def svy_auc_ci(y: np.ndarray, score: np.ndarray, w: np.ndarray, strata: np.ndarray, psu: np.ndarray, B: int = 300, seed: int = 42) -> tuple[float, float, float]:
+    """(AUC, CI low, CI high); the CI is the design-based t interval (remediation R1)."""
+    c = svy_auc_ci_cols(y, score, w, strata, psu, B=B, seed=seed)
+    return c["auc"], c["ci_low"], c["ci_high"]
 
 
 def svy_nri_idi(y: np.ndarray, p_old: np.ndarray, p_new: np.ndarray, w: np.ndarray, strata: np.ndarray, psu: np.ndarray, B: int = 300, seed: int = 99) -> dict:
@@ -188,15 +262,23 @@ def svy_nri_idi(y: np.ndarray, p_old: np.ndarray, p_new: np.ndarray, w: np.ndarr
         rn, _, _, ri = _calc(y[idx], p_old[idx], p_new[idx], w[idx] * mult)
         b_nri.append(rn)
         b_idi.append(ri)
-    se_nri, se_idi = np.std(b_nri), np.std(b_idi)
     ddf = design_df(strata, psu)
-    p_nri = float(2.0 * stats.norm.sf(abs(nri / se_nri))) if se_nri > 0 else np.nan
-    p_idi = float(2.0 * stats.norm.sf(abs(idi / se_idi))) if se_idi > 0 else np.nan
+    c_nri, c_idi = design_t_ci(nri, b_nri, ddf), design_t_ci(idi, b_idi, ddf)
+    # Primary inference: bootstrap Wald statistic (SE with ddof=1) referred to t(design df), the same SE and
+    # reference distribution as the design-based t CI, so CI and p agree. The pre-audit N(0,1) p values
+    # (SE with ddof=0) are kept only as a labelled supplementary diagnostic and must not be reported as results.
+    se_nri0, se_idi0 = np.std(b_nri), np.std(b_idi)
     return {
         "nri": nri, "nri_event": nri_ev, "nri_nonevent": nri_ne,
-        "nri_ci_low": float(np.percentile(b_nri, 2.5)), "nri_ci_high": float(np.percentile(b_nri, 97.5)), "nri_p": p_nri,
-        "idi": idi, "idi_ci_low": float(np.percentile(b_idi, 2.5)), "idi_ci_high": float(np.percentile(b_idi, 97.5)), "idi_p": p_idi,
+        "nri_ci_low": c_nri["ci_low"], "nri_ci_high": c_nri["ci_high"],
+        "idi": idi, "idi_ci_low": c_idi["ci_low"], "idi_ci_high": c_idi["ci_high"],
         "nri_p_t_df": boot_wald_p_t(nri, b_nri, ddf), "idi_p_t_df": boot_wald_p_t(idi, b_idi, ddf), "design_df": ddf,
+        "p_method": P_METHOD,
+        "nri_p_normal_ref_supplementary": float(2.0 * stats.norm.sf(abs(nri / se_nri0))) if se_nri0 > 0 else np.nan,
+        "idi_p_normal_ref_supplementary": float(2.0 * stats.norm.sf(abs(idi / se_idi0))) if se_idi0 > 0 else np.nan,
+        "nri_ci_pct_low": c_nri["ci_pct_low"], "nri_ci_pct_high": c_nri["ci_pct_high"],
+        "idi_ci_pct_low": c_idi["ci_pct_low"], "idi_ci_pct_high": c_idi["ci_pct_high"],
+        "ci_method": CI_METHOD,
     }
 
 
@@ -584,11 +666,11 @@ def run_stage1(df21: pd.DataFrame):
                 eta = np.clip(dm[te] @ fit["beta"], -25.0, 25.0)
                 pred[te] = 1.0 / (1.0 + np.exp(-eta))
             oof_preds[mname] = pred
-            a_pt, a_lo, a_hi = svy_auc_ci(y, pred, w, strata, psu, B=250)
+            c = svy_auc_ci_cols(y, pred, w, strata, psu, B=250)
             auc_rows.append({
                 "endpoint": ep_label, "n": len(sub), "events_unw": int(y.sum()),
                 "group": "Adjusted (Age*Sex + Anthro)", "model": mname,
-                "oof_auc": a_pt, "ci_low": a_lo, "ci_high": a_hi,
+                "oof_auc": c["auc"], **ci_extra(c),
             })
 
         # Pure anthropometric (NO Age/Sex in classifier)
@@ -606,11 +688,11 @@ def run_stage1(df21: pd.DataFrame):
                     fit = svy_logit(y[tr], dm[tr], w_tr, strata[tr], psu[tr])
                     eta = np.clip(dm[te] @ fit["beta"], -25.0, 25.0)
                     pred[te] = 1.0 / (1.0 + np.exp(-eta))
-            a_pt, a_lo, a_hi = svy_auc_ci(y, pred, w, strata, psu, B=250)
+            c = svy_auc_ci_cols(y, pred, w, strata, psu, B=250)
             auc_rows.append({
                 "endpoint": ep_label, "n": len(sub), "events_unw": int(y.sum()),
                 "group": "Pure Anthropometry (No Age/Sex)", "model": mname,
-                "oof_auc": a_pt, "ci_low": a_lo, "ci_high": a_hi,
+                "oof_auc": c["auc"], **ci_extra(c),
             })
 
         # NRI and IDI of AgeSex_ModelA_3Res vs AgeSex_BMI and vs AgeSex_WHtR
@@ -620,7 +702,12 @@ def run_stage1(df21: pd.DataFrame):
             nri_rows.append(stats_ni)
 
     pd.DataFrame(auc_rows).to_csv(OUT_DIR / "stage1_clinical_oof_auc.csv", index=False)
-    pd.DataFrame(nri_rows).to_csv(OUT_DIR / "stage1_nri_idi_vs_bmi_whtr.csv", index=False)
+    nri1 = pd.DataFrame(nri_rows)
+    # primary: Holm over all endpoint x reference comparisons of the design-df t p values
+    nri1["nri_p_t_df_holm"] = holm_adjust(nri1["nri_p_t_df"])
+    nri1["idi_p_t_df_holm"] = holm_adjust(nri1["idi_p_t_df"])
+    nri1["holm_family_size"] = len(nri1)
+    nri1.to_csv(OUT_DIR / "stage1_nri_idi_vs_bmi_whtr.csv", index=False)
 
 
 # ---------------------------------------------------------------------------
@@ -749,11 +836,11 @@ def run_stage2_normal_bmi(df: pd.DataFrame, label: str, out_prefix: str):
                 ("Z_OMRI (0-100 Score)", "OMRI_0_100"),
                 ("Waist Residual (z_eps_WC_W)", "z_eps_WC_W"),
             ]:
-                a_pt, a_lo, a_hi = svy_auc_ci(y, s[col_name].to_numpy(), w, strata, psu, B=250)
+                c = svy_auc_ci_cols(y, s[col_name].to_numpy(), w, strata, psu, B=250)
                 auc_rows.append({
                     "cohort": label, "subgroup": sub_name, "endpoint": ep_label,
                     "n": len(s), "events_unw": int(y.sum()), "svy_prev": prev, "svy_prev_se": prev_se,
-                    "predictor": idx_name, "auc": a_pt, "ci_low": a_lo, "ci_high": a_hi,
+                    "predictor": idx_name, "auc": c["auc"], **ci_extra(c),
                 })
 
             # Within-subgroup Age*Sex adjusted logistic OR per 1 SD of Z_OMRI and quartile prevalence
@@ -855,11 +942,11 @@ def run_stage3_external_validation(df21: pd.DataFrame, df17: pd.DataFrame, cal: 
             # Pure unadjusted AUCs (no Age/Sex in score!). OMRI_0_100 uses the frozen 2021-2023
             # allometry, standardisation, weights and calibration; raw indices have no parameters.
             for pname, pcol in [("OMRI_0_100", "OMRI_0_100"), ("BMI", "BMI"), ("WHtR", "WHtR"), ("WHR", "WHR"), ("ABSI", "ABSI")]:
-                a_pt, a_lo, a_hi = svy_auc_ci(y, sub[pcol].to_numpy(), w, strata, psu, B=250)
+                c = svy_auc_ci_cols(y, sub[pcol].to_numpy(), w, strata, psu, B=250)
                 val_rows.append({
                     "cohort": cohort_name, "endpoint": ep_label, "n": len(sub), "events_unw": int(y.sum()),
                     "eval_type": "Pure Score (No Age/Sex)", "model": pname,
-                    "auc": a_pt, "ci_low": a_lo, "ci_high": a_hi,
+                    "auc": c["auc"], **ci_extra(c),
                     "logit_fit_source": "no logit; frozen 2021-2023 scoring parameters" if pname == "OMRI_0_100" else "no fitted parameters",
                 })
 
@@ -885,11 +972,11 @@ def run_stage3_external_validation(df21: pd.DataFrame, df17: pd.DataFrame, cal: 
                 ]
             for eval_type, source, preds in versions:
                 for mname, pred in preds.items():
-                    a_pt, a_lo, a_hi = svy_auc_ci(y, pred, w, strata, psu, B=250)
+                    c = svy_auc_ci_cols(y, pred, w, strata, psu, B=250)
                     val_rows.append({
                         "cohort": cohort_name, "endpoint": ep_label, "n": len(sub), "events_unw": int(y.sum()),
                         "eval_type": eval_type, "model": mname,
-                        "auc": a_pt, "ci_low": a_lo, "ci_high": a_hi,
+                        "auc": c["auc"], **ci_extra(c),
                         "logit_fit_source": source,
                     })
 
@@ -899,13 +986,13 @@ def run_stage3_external_validation(df21: pd.DataFrame, df17: pd.DataFrame, cal: 
                 ni_whtr = svy_nri_idi(y, frozen["AgeSex+WHtR"], frozen["AgeSex+OMRI"], w, strata, psu, B=250)
                 val_rows.append({
                     "cohort": cohort_name, "endpoint": ep_label, "n": len(sub), "events_unw": int(y.sum()),
-                    "eval_type": "NRI_IDI_vs_BMI", "model": f"NRI={ni_bmi['nri']:.3f}(p={ni_bmi['nri_p']:.4f})|IDI={ni_bmi['idi']:.4f}(p={ni_bmi['idi_p']:.4f})",
+                    "eval_type": "NRI_IDI_vs_BMI", "model": f"NRI={ni_bmi['nri']:.3f}(p_t{ni_bmi['design_df']}={ni_bmi['nri_p_t_df']:.4f})|IDI={ni_bmi['idi']:.4f}(p_t{ni_bmi['design_df']}={ni_bmi['idi_p_t_df']:.4f})",
                     "auc": ni_bmi["nri"], "ci_low": ni_bmi["nri_ci_low"], "ci_high": ni_bmi["nri_ci_high"],
                     "logit_fit_source": "frozen_2021_2023 (strict temporal validation, no refitting)",
                 })
                 val_rows.append({
                     "cohort": cohort_name, "endpoint": ep_label, "n": len(sub), "events_unw": int(y.sum()),
-                    "eval_type": "NRI_IDI_vs_WHtR", "model": f"NRI={ni_whtr['nri']:.3f}(p={ni_whtr['nri_p']:.4f})|IDI={ni_whtr['idi']:.4f}(p={ni_whtr['idi_p']:.4f})",
+                    "eval_type": "NRI_IDI_vs_WHtR", "model": f"NRI={ni_whtr['nri']:.3f}(p_t{ni_whtr['design_df']}={ni_whtr['nri_p_t_df']:.4f})|IDI={ni_whtr['idi']:.4f}(p_t{ni_whtr['design_df']}={ni_whtr['idi_p_t_df']:.4f})",
                     "auc": ni_whtr["nri"], "ci_low": ni_whtr["nri_ci_low"], "ci_high": ni_whtr["nri_ci_high"],
                     "logit_fit_source": "frozen_2021_2023 (strict temporal validation, no refitting)",
                 })
@@ -1038,21 +1125,24 @@ def run_stage3_transported_validation(df21: pd.DataFrame, df17: pd.DataFrame, B:
                               for ii, mm in _psu_boot_index_sets(st, ps, B, seed=7)])
             d0 = auc["OMRI"] - auc[ref]
             se = diffs.std(ddof=1)
+            ci = design_t_ci(d0, diffs, design_df(st, ps))
             rows.append({
                 "endpoint": label, "n": len(va), "events_unw": int(y.sum()),
                 "comparison": f"AgeSex+OMRI vs AgeSex+{ref}",
                 "auc_omri_transported": auc["OMRI"], "auc_ref_transported": auc[ref],
                 "auc_difference": d0,
-                "diff_ci_low": float(np.percentile(diffs, 2.5)), "diff_ci_high": float(np.percentile(diffs, 97.5)),
-                "p_value_wald": float(2.0 * stats.norm.sf(abs(d0 / se))) if se > 0 else np.nan,
+                "diff_ci_low": ci["ci_low"], "diff_ci_high": ci["ci_high"],
+                "diff_ci_pct_low": ci["ci_pct_low"], "diff_ci_pct_high": ci["ci_pct_high"], "se_rep": ci["se_rep"],
                 "p_value_t_df": boot_wald_p_t(d0, diffs, design_df(st, ps)), "design_df": design_df(st, ps),
+                "p_value_normal_ref_supplementary": float(2.0 * stats.norm.sf(abs(d0 / se))) if se > 0 else np.nan,
                 "B": B,
             })
     tab = pd.DataFrame(rows)
-    tab["p_value_holm_14"] = holm_adjust(tab["p_value_wald"])  # 7 endpoints x {BMI, WHtR}
-    tab["p_value_t_df_holm_14"] = holm_adjust(tab["p_value_t_df"])  # audit D12: preferred (design df)
-    tab["uncertainty_method"] = (f"{UNCERTAINTY_METHOD}; B={B}; p_value_wald: bootstrap SE vs N(0,1) (pre-audit); "
-                                 "p_value_t_df: bootstrap SE vs t(design df) (audit D12, preferred)")
+    tab["p_value_t_df_holm_14"] = holm_adjust(tab["p_value_t_df"])  # primary: 7 endpoints x {BMI, WHtR}
+    tab["p_value_normal_ref_holm_14_supplementary"] = holm_adjust(tab["p_value_normal_ref_supplementary"])  # diagnostic only
+    tab["p_method"] = P_METHOD
+    tab["uncertainty_method"] = (f"{UNCERTAINTY_METHOD}; B={B}; CI: {CI_METHOD}; primary p: p_value_t_df(_holm_14); "
+                                 "p_value_normal_ref_*_supplementary: pre-audit N(0,1) reference, diagnostic only")
     tab.to_csv(OUT_DIR / "stage3_external_transported_auc_differences.csv", index=False)
 
     # Frozen OMRI-Clinical (the model deployed in the calculators), applied without refitting
@@ -1078,8 +1168,7 @@ def run_stage3_transported_validation(df21: pd.DataFrame, df17: pd.DataFrame, B:
         for k, m in enumerate(["auc", "observed_prevalence", "mean_predicted", "O_E_ratio",
                                "calibration_in_the_large", "calibration_slope"]):
             cal_rows.append({"cohort": cohort_name, "n": len(s), "events_unw": int(y.sum()), "metric": m,
-                             "estimate": point[k], "ci_low": float(np.percentile(boots[:, k], 2.5)),
-                             "ci_high": float(np.percentile(boots[:, k], 97.5))})
+                             "estimate": point[k], **design_t_ci(point[k], boots[:, k], design_df(st, ps), metric_scale(m))})
         order = np.argsort(p)
         dec = np.minimum((np.cumsum(w[order]) / w.sum() * 10).astype(int), 9)
         for d in range(10):
@@ -1105,8 +1194,8 @@ PURE_THRESHOLDS = [
     ("WHtR", "WHtR", 0.5, "Ashwell 'consider action'"),
     ("WHtR", "WHtR", 0.6, "Ashwell 'take action'"),
 ]
-UNCERTAINTY_METHOD = ("Rao-Wu rescaling bootstrap of PSUs within strata (m_h = n_h - 1, weights x n_h/m_h), "
-                      "percentile 95% CI; predictions of the frozen models are held fixed (conditional on the frozen model)")
+UNCERTAINTY_METHOD = ("Rao-Wu rescaling bootstrap of PSUs within strata (m_h = n_h - 1, weights x n_h/m_h); "
+                      "predictions of the frozen models are held fixed (conditional on the frozen model)")
 
 
 def _binary_metrics(y, pred_pos, w):
@@ -1185,28 +1274,33 @@ def run_stage3_frozen_temporal_validation(df21: pd.DataFrame, df17: pd.DataFrame
             point = _all(np.arange(len(y)), np.ones(len(y)))
             reps = [_all(ii, mm) for ii, mm in rao_wu_replicates(st, ps, B, seed=23)]
 
-            def _ci(key):
-                v = np.array([r[key] for r in reps], dtype=float)
-                v = v[np.isfinite(v)]
-                return (float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))) if len(v) else (np.nan, np.nan)
+            ddf = design_df(st, ps)
+
+            def _ci(key, val):
+                metric = "observed" if key[1] == "dec" else key[-1]
+                return design_t_ci(val, [r[key] for r in reps], ddf, metric_scale(metric))
 
             base = {"cohort": cohort_name, "endpoint": label, "n": len(s), "events_unw": int(y.sum())}
             for key, val in point.items():
-                lo, hi = _ci(key)
+                c = _ci(key, val)
+                lo, hi = c["ci_low"], c["ci_high"]
+                extra = {"ci_pct_low": c["ci_pct_low"], "ci_pct_high": c["ci_pct_high"], "se_rep": c["se_rep"],
+                         "design_df": ddf, "ci_scale": c["ci_scale"]}
                 if len(key) == 2:
-                    metric_rows.append({**base, "model": key[0], "metric": key[1], "estimate": val, "ci_low": lo, "ci_high": hi})
+                    metric_rows.append({**base, "model": key[0], "metric": key[1], "estimate": val, "ci_low": lo, "ci_high": hi, **extra})
                 elif key[1] == "thr" and len(key) == 3:
                     thr_rows.append({**base, "model": key[0], "threshold_rule": "predicted risk >= 2021-2023 weighted prevalence",
-                                     "threshold": prev21, "metric": key[2], "estimate": val, "ci_low": lo, "ci_high": hi})
+                                     "threshold": prev21, "metric": key[2], "estimate": val, "ci_low": lo, "ci_high": hi, **extra})
                 elif key[1] == "thr":
                     rule = next(r for pn, _, t, r in PURE_THRESHOLDS if f"Pure {pn}" == key[0] and t == key[2])
                     thr_rows.append({**base, "model": key[0], "threshold_rule": rule, "threshold": key[2],
-                                     "metric": key[3], "estimate": val, "ci_low": lo, "ci_high": hi})
+                                     "metric": key[3], "estimate": val, "ci_low": lo, "ci_high": hi, **extra})
                 elif key[1] == "dec":
                     m = dec[key[0]] == key[2]
                     dec_rows.append({**base, "model": key[0], "decile": key[2] + 1, "n_decile": int(m.sum()),
                                      "mean_predicted": float(np.average(preds[key[0]][m], weights=w[m])),
-                                     "observed": val, "observed_ci_low": lo, "observed_ci_high": hi})
+                                     "observed": val, "observed_ci_low": lo, "observed_ci_high": hi,
+                                     "observed_ci_pct_low": c["ci_pct_low"], "observed_ci_pct_high": c["ci_pct_high"]})
             # NRI / IDI, frozen models only
             for ref in ("AgeSex+BMI", "AgeSex+WHtR"):
                 r = svy_nri_idi(y, preds[ref], preds["AgeSex+OMRI"], w, st, ps, B=B, seed=29)
@@ -1214,14 +1308,16 @@ def run_stage3_frozen_temporal_validation(df21: pd.DataFrame, df17: pd.DataFrame
     nri_df = pd.DataFrame(nri_rows)
     for cohort_name in nri_df["cohort"].unique():
         m = nri_df["cohort"] == cohort_name
-        nri_df.loc[m, "nri_p_holm_14"] = holm_adjust(nri_df.loc[m, "nri_p"])
-        nri_df.loc[m, "idi_p_holm_14"] = holm_adjust(nri_df.loc[m, "idi_p"])
+        # primary: Holm over the 14 comparisons (7 endpoints x {BMI, WHtR}) of the design-df t p values
         nri_df.loc[m, "nri_p_t_df_holm_14"] = holm_adjust(nri_df.loc[m, "nri_p_t_df"])
         nri_df.loc[m, "idi_p_t_df_holm_14"] = holm_adjust(nri_df.loc[m, "idi_p_t_df"])
+        # supplementary diagnostic only (pre-audit normal reference)
+        nri_df.loc[m, "nri_p_normal_ref_holm_14_supplementary"] = holm_adjust(nri_df.loc[m, "nri_p_normal_ref_supplementary"])
+        nri_df.loc[m, "idi_p_normal_ref_holm_14_supplementary"] = holm_adjust(nri_df.loc[m, "idi_p_normal_ref_supplementary"])
     nri_rows = nri_df.to_dict("records")
     for rows in (metric_rows, thr_rows, nri_rows, dec_rows):
         for r in rows:
-            r["uncertainty_method"] = f"{UNCERTAINTY_METHOD}; B={B}"
+            r["uncertainty_method"] = f"{UNCERTAINTY_METHOD}; B={B}; CI: {CI_METHOD}"
     pd.DataFrame(metric_rows).to_csv(OUT_DIR / "stage3_frozen_validation_metrics.csv", index=False)
     pd.DataFrame(thr_rows).to_csv(OUT_DIR / "stage3_frozen_validation_thresholds.csv", index=False)
     pd.DataFrame(nri_rows).to_csv(OUT_DIR / "stage3_frozen_validation_nri_idi.csv", index=False)
@@ -1342,22 +1438,27 @@ def run_omri_clinical_calibration_audit(df21: pd.DataFrame, df17: pd.DataFrame, 
         point = _rep(np.arange(len(y)), np.ones(len(y)))
         reps = [_rep(ii, mm) for ii, mm in rao_wu_replicates(st, ps, B, seed=31)]
 
-        def _ci(k):
-            v = np.array([r[k] for r in reps], dtype=float)
-            v = v[np.isfinite(v)]
-            return float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))
+        ddf = design_df(st, ps)
+
+        def _ci(k, v):
+            metric = k if isinstance(k, str) else ("observed" if k[0] == "dec" else "observed_logistic_curve")
+            return design_t_ci(v, [r[k] for r in reps], ddf, metric_scale(metric))
 
         for k, v in point.items():
-            lo, hi = _ci(k)
+            c = _ci(k, v)
+            lo, hi = c["ci_low"], c["ci_high"]
+            pct = {"ci_pct_low": c["ci_pct_low"], "ci_pct_high": c["ci_pct_high"], "design_df": ddf, "ci_scale": c["ci_scale"]}
             if isinstance(k, str):
-                if k.endswith("decile_error"):  # absolute-error summaries: percentile CIs are biased, report point only
+                if k.endswith("decile_error"):  # absolute-error summaries: replicate-based CIs are biased, report point only
                     lo = hi = np.nan
-                rows.append({"cohort": name, "n": len(s), "events_unw": int(y.sum()), "metric": k, "estimate": v, "ci_low": lo, "ci_high": hi})
+                    pct = {"ci_pct_low": np.nan, "ci_pct_high": np.nan, "design_df": ddf, "ci_scale": "none"}
+                rows.append({"cohort": name, "n": len(s), "events_unw": int(y.sum()), "metric": k, "estimate": v, "ci_low": lo, "ci_high": hi, **pct})
             elif k[0] == "dec":
                 m = dec == k[1]
                 dec_rows.append({"cohort": name, "decile": k[1] + 1, "n": int(m.sum()),
                                  "mean_predicted": float(np.average(p[m], weights=w[m])),
-                                 "observed": v, "observed_ci_low": lo, "observed_ci_high": hi})
+                                 "observed": v, "observed_ci_low": lo, "observed_ci_high": hi,
+                                 "observed_ci_pct_low": c["ci_pct_low"], "observed_ci_pct_high": c["ci_pct_high"]})
             else:
                 curve_rows.append({"cohort": name, "predicted": k[1], "observed_logistic_curve": v, "ci_low": lo, "ci_high": hi})
 
@@ -1375,10 +1476,10 @@ def run_omri_clinical_calibration_audit(df21: pd.DataFrame, df17: pd.DataFrame, 
             bs = np.array([_g(ii, mm) for ii, mm in rao_wu_replicates(st, ps, B, seed=37)])
             for j, mname in enumerate(["observed", "mean_predicted", "O_E_ratio", "calibration_intercept"]):
                 sub_rows.append({"cohort": name, "subgroup": gname, "n": int(gm.sum()), "metric": mname, "estimate": pt[j],
-                                 "ci_low": float(np.percentile(bs[:, j], 2.5)), "ci_high": float(np.percentile(bs[:, j], 97.5))})
+                                 **design_t_ci(pt[j], bs[:, j], ddf, metric_scale(mname))})
 
     for r in rows + sub_rows + dec_rows + curve_rows:
-        r["uncertainty_method"] = f"{UNCERTAINTY_METHOD}; B={B}"
+        r["uncertainty_method"] = f"{UNCERTAINTY_METHOD}; B={B}; CI: {CI_METHOD}"
     pd.DataFrame(rows).to_csv(OUT_DIR / "omri_clinical_calibration_metrics.csv", index=False)
     pd.DataFrame(sub_rows).to_csv(OUT_DIR / "omri_clinical_calibration_subgroups.csv", index=False)
     pd.DataFrame(dec_rows).to_csv(OUT_DIR / "omri_clinical_calibration_deciles.csv", index=False)
@@ -1426,10 +1527,14 @@ def omri_clinical_recalibration_proposal(data: dict, beta, di, B: int = 500) -> 
         ab17 = _fit(y17, p17, w17, method)
         abpool = _fit(y_pool, p_pool, w_pool, method)
         boots = np.array([_fit(y17[ii], p17[ii], w17[ii] * mm, method) for ii, mm in rao_wu_replicates(st, ps, B, seed=41)])
+        ca, cb = design_t_ci(ab17[0], boots[:, 0], design_df(st, ps)), design_t_ci(ab17[1], boots[:, 1], design_df(st, ps))
         params[method] = {
             "estimated_in_2017_2020": {"a": float(ab17[0]), "b": float(ab17[1]),
-                                       "a_ci95": [float(np.percentile(boots[:, 0], 2.5)), float(np.percentile(boots[:, 0], 97.5))],
-                                       "b_ci95": [float(np.percentile(boots[:, 1], 2.5)), float(np.percentile(boots[:, 1], 97.5))]},
+                                       "a_ci95": [ca["ci_low"], ca["ci_high"]],
+                                       "b_ci95": [cb["ci_low"], cb["ci_high"]] if method == "M2" else [1.0, 1.0],
+                                       "a_ci95_percentile_pre_remediation": [ca["ci_pct_low"], ca["ci_pct_high"]],
+                                       "b_ci95_percentile_pre_remediation": [cb["ci_pct_low"], cb["ci_pct_high"]],
+                                       "design_df": design_df(st, ps)},
             "estimated_in_pooled_2017_2023": {"a": float(abpool[0]), "b": float(abpool[1])},
         }
         # out-of-fold (PSU-grouped) within 2017-2020
@@ -1459,7 +1564,7 @@ def omri_clinical_recalibration_proposal(data: dict, beta, di, B: int = 500) -> 
         "methods": {"M1": "intercept-only update (b fixed at 1)", "M2": "logistic recalibration (intercept and slope)"},
         "parameters": params,
         "evaluation_file": "omri_clinical_recalibration_evaluation.csv",
-        "uncertainty_method": f"{UNCERTAINTY_METHOD}; B={B}",
+        "uncertainty_method": f"{UNCERTAINTY_METHOD}; B={B}; CI: {CI_METHOD}",
         "decision_required": "Choose the target population (pre-pandemic 2017-2020, post-pandemic 2021-2023, or pooled) "
                              "before adopting any update; see audit/AUDIT_REPORT.md section 12.",
     }
@@ -1671,9 +1776,9 @@ def run_nested_psu_cv(raw21: pd.DataFrame, df21_frozen: pd.DataFrame, seed: int 
         for raw in ("BMI", "WHtR"):
             preds[("No fitted parameters", f"Pure {raw}")] = df.loc[m, raw].to_numpy()
         for (approach, model), p in preds.items():
-            a, lo, hi = svy_auc_ci(y, p, w, st, ps, B=B)
+            c = svy_auc_ci_cols(y, p, w, st, ps, B=B)
             auc_rows.append({"endpoint": label, "n": int(m.sum()), "events_unw": int(y.sum()), "approach": approach,
-                             "model": model, "auc": a, "ci_low": lo, "ci_high": hi, "fold_seed": seed})
+                             "model": model, "auc": c["auc"], **ci_extra(c), "fold_seed": seed})
         c_key = "C. Fully nested, PSU-grouped OOF"
         for ref in ("BMI", "WHtR"):
             p_new, p_ref = preds[(c_key, "AgeSex+OMRI")], preds[(c_key, f"AgeSex+{ref}")]
@@ -1681,10 +1786,12 @@ def run_nested_psu_cv(raw21: pd.DataFrame, df21_frozen: pd.DataFrame, seed: int 
                           for ii, mm in _psu_boot_index_sets(st, ps, B, seed=7)])
             d0 = svy_auc(y, p_new, w) - svy_auc(y, p_ref, w)
             se = d.std(ddof=1)
+            ci = design_t_ci(d0, d, design_df(st, ps))
             diff_rows.append({"endpoint": label, "comparison": f"AgeSex+OMRI vs AgeSex+{ref}", "approach": c_key,
-                              "auc_difference": d0, "ci_low": float(np.percentile(d, 2.5)), "ci_high": float(np.percentile(d, 97.5)),
-                              "p_value_wald": float(2 * stats.norm.sf(abs(d0 / se))) if se > 0 else np.nan,
-                              "p_value_t_df": boot_wald_p_t(d0, d, design_df(st, ps)), "design_df": design_df(st, ps)})
+                              "auc_difference": d0, "ci_low": ci["ci_low"], "ci_high": ci["ci_high"],
+                              "ci_pct_low": ci["ci_pct_low"], "ci_pct_high": ci["ci_pct_high"], "se_rep": ci["se_rep"],
+                              "p_value_t_df": boot_wald_p_t(d0, d, design_df(st, ps)), "design_df": design_df(st, ps),
+                              "p_value_normal_ref_supplementary": float(2 * stats.norm.sf(abs(d0 / se))) if se > 0 else np.nan})
         if ep == "ep_MetS_NonWaist":
             p = preds[(c_key, "AgeSex+OMRI")]
             lp = np.log(p / (1 - p))
@@ -1705,13 +1812,14 @@ def run_nested_psu_cv(raw21: pd.DataFrame, df21_frozen: pd.DataFrame, seed: int 
                 ("No fitted parameters", "Pure BMI", df.loc[nb, "BMI"].to_numpy()),
                 ("No fitted parameters", "Pure WHtR", df.loc[nb, "WHtR"].to_numpy()),
             ]:
-                a, lo, hi = svy_auc_ci(yy, sc, ww, s2, p2, B=B)
+                c = svy_auc_ci_cols(yy, sc, ww, s2, p2, B=B)
                 nb_rows.append({"subgroup": "Normal BMI 18.5-25", "endpoint": label, "n": int(nb.sum()), "events_unw": int(yy.sum()),
-                                "approach": approach, "model": model, "auc": a, "ci_low": lo, "ci_high": hi})
+                                "approach": approach, "model": model, "auc": c["auc"], **ci_extra(c)})
     pd.DataFrame(auc_rows).to_csv(OUT_DIR / "nested_cv_auc.csv", index=False)
     diff = pd.DataFrame(diff_rows)
-    diff["p_value_holm_14"] = holm_adjust(diff["p_value_wald"])  # 7 endpoints x {BMI, WHtR}
-    diff["p_value_t_df_holm_14"] = holm_adjust(diff["p_value_t_df"])  # audit D12: preferred (design df)
+    diff["p_value_t_df_holm_14"] = holm_adjust(diff["p_value_t_df"])  # primary: 7 endpoints x {BMI, WHtR}
+    diff["p_value_normal_ref_holm_14_supplementary"] = holm_adjust(diff["p_value_normal_ref_supplementary"])  # diagnostic only
+    diff["p_method"] = P_METHOD
     diff.to_csv(OUT_DIR / "nested_cv_auc_differences.csv", index=False)
     pd.DataFrame(cal_rows).to_csv(OUT_DIR / "nested_cv_calibration.csv", index=False)
     pd.DataFrame(nb_rows).to_csv(OUT_DIR / "nested_cv_normal_bmi.csv", index=False)

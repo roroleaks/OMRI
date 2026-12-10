@@ -1,5 +1,12 @@
 # OMRI — Independent Audit Report
 
+> **Update, 2026-12-10 — remediation R1–R3.** Three items this document leaves open were addressed afterwards; see `audit/OMRI_FINAL_REMEDIATION_REPORT.md`.
+> - **Confidence intervals (L1 / "5–9 % too narrow"):** all bootstrap intervals were recomputed as design-based *t* intervals with the design df of each sample. The warning was confirmed in direction but underestimated: intervals widened by a median 11 % (df 15) and 8 % (df 25). Interval values quoted below are the superseded percentile intervals.
+> - **Cholesterol-medication routing (C13):** verified against the NHANES codebooks; sensitivity analyses D1s–D4 were run. 2017–2020 also contains 281 treated adults without a reported diagnosis.
+> - **Laboratory assay comparability (C8):** checked against CDC/NCHS documentation. The triglyceride method changed between cycles; the official bridging equation was applied as a sensitivity analysis. HDL-C and insulin comparability is not verifiable from the documentation.
+>
+> The text below is kept as the record of the earlier audit stage.
+
 **Project:** Obesity–Metabolic Risk Composite Index (OMRI)
 **Repository audited:** `roroleaks/OMRI`, commit `e171b52` (branch `main`), with the deployed calculator at https://omri-five.vercel.app
 **Audit date:** 2026-12-09

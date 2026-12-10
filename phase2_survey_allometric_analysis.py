@@ -600,11 +600,16 @@ def run_survey_bootstrap(cohort: pd.DataFrame, B: int = 500, seed: int = 2026120
             })
 
     allo_b_df = pd.DataFrame(allo_boot)
+    # Remediation R1: the replicate SD referred to t with the design df (#PSUs - #strata) gives the
+    # design-based CI half-width; p2_5 / p97_5 are the pre-remediation percentile limits.
+    ddf = cohort.groupby("SDMVSTRA")["SDMVPSU"].nunique().sum() - cohort["SDMVSTRA"].nunique()
     allo_summary = pd.DataFrame({
         "mean": allo_b_df.mean(),
         "sd": allo_b_df.std(),
         "p2_5": allo_b_df.quantile(0.025),
         "p97_5": allo_b_df.quantile(0.975),
+        "design_df": ddf,
+        "t_halfwidth_design_df": stats.t.ppf(0.975, ddf) * allo_b_df.std(),
     })
     allo_summary.to_csv(OUT_DIR / "bootstrap_allometric_stability.csv")
 
@@ -619,6 +624,7 @@ def run_survey_bootstrap(cohort: pd.DataFrame, B: int = 500, seed: int = 2026120
                 "boot_sd": grp[col].std(),
                 "ci_2_5": grp[col].quantile(0.025),
                 "ci_97_5": grp[col].quantile(0.975),
+                "t_halfwidth_design_df": stats.t.ppf(0.975, ddf) * grp[col].std(),
                 "sign_consistency_pct": 100.0 * max((grp[col] > 0).mean(), (grp[col] < 0).mean()),
             })
     pd.DataFrame(met_rows).to_csv(OUT_DIR / "bootstrap_metabolic_stability.csv", index=False)

@@ -1,0 +1,151 @@
+endpoint,definition,cycle,model,metric,estimate,ci_low,ci_high,design_df
+Dyslipidemia,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9508699905793883,1.0516684824501357,15
+Dyslipidemia,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,3.1080500740145484e-17,-0.11616995485456236,0.11616995485456241,15
+Dyslipidemia,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.8515924516900821,1.1484075483099179,15
+Dyslipidemia,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.20513468468330373,0.1950071819662016,0.21526218740040587,15
+Dyslipidemia,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.17717217486989445,0.1381860284095796,0.2161583213302093,15
+Dyslipidemia,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0031882353292565,0.961454774883108,1.0467332024279379,25
+Dyslipidemia,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.007390183042311752,-0.09145065176700257,0.10623101785162606,25
+Dyslipidemia,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.8757561767012402,0.7435032266093016,1.0080091267931788,25
+Dyslipidemia,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.21452796695827694,0.20414689180723553,0.22490904210931836,25
+Dyslipidemia,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.14044859922525255,0.0985210795387191,0.182376118911786,25
+Dyslipidemia,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9514977501883576,1.0509746342564035,15
+Dyslipidemia,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-1.5235249546361685e-17,-0.11488679000923045,0.11488679000923042,15
+Dyslipidemia,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.8506603684477534,1.1493396315522466,15
+Dyslipidemia,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.20485128143859177,0.19461191739898662,0.21509064547819692,15
+Dyslipidemia,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.17838241651020192,0.13894109271218075,0.2178237403082231,15
+Dyslipidemia,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0301649579665948,0.9885761247223885,1.073503409684644,25
+Dyslipidemia,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.07001070469043412,-0.028649956878440047,0.1686713662593083,25
+Dyslipidemia,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9062201411545714,0.7629797661940736,1.0494605161150692,25
+Dyslipidemia,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.21286046631088862,0.20208014622559298,0.22364078639618426,25
+Dyslipidemia,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.14840631510261115,0.10508897407954243,0.19172365612567988,25
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,0.9999999999999999,0.9490775630623746,1.0536546631376622,15
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,2.2146732185359885e-17,-0.11443745014723646,0.11443745014723651,15
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.8560058698254203,1.1439941301745797,15
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.2094648321815344,0.19981512122881057,0.2191145431342582,15
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.15653448669600212,0.12137989579048063,0.1916890776015236,15
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,0.9969332402475656,0.9541637679957432,1.0416198129155374,25
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-0.006775184783426631,-0.1034044095872929,0.08985404002043963,25
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9165121930425721,0.772858207441471,1.0601661786436734,25
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.2156313683287282,0.2059820090471437,0.2252807276103127,25
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.13272600388832834,0.09361470835903718,0.1718372994176195,25
+Dyslipidemia,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9359688506181009,1.0684116243180677,15
+Dyslipidemia,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-3.1272428017246446e-17,-0.1158597101171507,0.11585971011715064,15
+Dyslipidemia,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.8517529416454233,1.1482470583545767,15
+Dyslipidemia,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.1986785930232591,0.1864132268736798,0.2109439591728384,15
+Dyslipidemia,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.12429277848401887,0.09168347735974808,0.15690207960828967,15
+Dyslipidemia,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.019145245776294,0.952925186494594,1.0899670264873569,25
+Dyslipidemia,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.03390876873826209,-0.08670590963589503,0.15452344711241922,25
+Dyslipidemia,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9303146110594506,0.7844163310530405,1.0762128910658606,25
+Dyslipidemia,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.20530970562760523,0.19745867064317452,0.21316074061203594,25
+Dyslipidemia,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.11177085349453864,0.07998549834468154,0.14355620864439572,25
+Dyslipidemia,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9196442543306702,1.0873769887550853,15
+Dyslipidemia,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-3.7429429432998487e-17,-0.14358944870653156,0.1435894487065315,15
+Dyslipidemia,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9999999999999999,0.8276884435031341,1.1723115564968656,15
+Dyslipidemia,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.1907590634065977,0.17532333774236386,0.20619478907083155,15
+Dyslipidemia,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.1332063074671268,0.09507299915677954,0.17133961577747409,15
+Dyslipidemia,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0542029647313675,0.9754322061287678,1.1393348342054799,25
+Dyslipidemia,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.09370818828145819,-0.04609717448985676,0.23351355105277313,25
+Dyslipidemia,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9025787628331137,0.7061255678424367,1.0990319578237906,25
+Dyslipidemia,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.20364205642857963,0.1922736370079854,0.21501047584917388,25
+Dyslipidemia,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.11206781936538057,0.06632558430374805,0.1578100544270131,25
+Non-waist MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9515108460624483,1.0509601694381203,15
+Non-waist MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,6.771074220549195e-17,-0.13919624982632942,0.13919624982632953,15
+Non-waist MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.8932856538847909,1.1067143461152091,15
+Non-waist MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.16988507588415958,0.16003962438746266,0.1797305273808565,15
+Non-waist MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.3190217267588926,0.28146157766421187,0.35658187585357337,15
+Non-waist MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.066872893254487,1.0214753402347065,1.1142880552551266,25
+Non-waist MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.1866608902873261,0.05880944789902423,0.31451233267562795,25
+Non-waist MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9200405130891826,0.8172430509411155,1.0228379752372496,25
+Non-waist MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.18022900371580247,0.16986932545982736,0.19058868197177758,25
+Non-waist MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.2786369420584336,0.23775440827548178,0.3195194758413854,25
+Non-waist MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9515108460624483,1.0509601694381203,15
+Non-waist MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,6.771074220549195e-17,-0.13919624982632942,0.13919624982632953,15
+Non-waist MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.8932856538847909,1.1067143461152091,15
+Non-waist MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.16988507588415958,0.16003962438746266,0.1797305273808565,15
+Non-waist MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.3190217267588926,0.28146157766421187,0.35658187585357337,15
+Non-waist MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0812116535264822,1.0393122587582064,1.124800203086452,25
+Non-waist MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.22716302990320925,0.10930598843498694,0.34502007137143154,25
+Non-waist MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9334735722519065,0.8320995199636598,1.0348476245401532,25
+Non-waist MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.17922121547899614,0.1692508301497601,0.18919160080823216,25
+Non-waist MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.28187058086108774,0.2426559180463319,0.32108524367584357,25
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,0.9999999999999999,0.9512752133943339,1.051220494258235,15
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-2.4654747719196655e-18,-0.13687155648851387,0.13687155648851387,15
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.8987421014117557,1.1012578985882444,15
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.17234897020393675,0.16285535441232926,0.18184258599554423,15
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.30858191766531906,0.2731815208887845,0.3439823144418536,15
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.063454205965283,1.020544987140543,1.108167559917185,25
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.1734731696861281,0.05520560382661349,0.2917407355456427,25
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9552062587025901,0.8539988529214586,1.0564136644837216,25
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.1797847545504314,0.17060697847591635,0.18896253062494647,25
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.2807283149340275,0.2443311184621452,0.31712551140590983,25
+Non-waist MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9351872167936389,1.0693046077218384,15
+Non-waist MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-2.1872369510746045e-17,-0.1560347529281587,0.15603475292815863,15
+Non-waist MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.898577180606285,1.101422819393715,15
+Non-waist MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.18447445840280896,0.1745483967721631,0.19440052003345482,15
+Non-waist MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.2473511443463804,0.21460850585702404,0.2800937828357367,15
+Non-waist MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.088867376285886,1.0352231786340618,1.1452913609450928,25
+Non-waist MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.20693858777575772,0.08196217707089777,0.3319149984806177,25
+Non-waist MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9633118462917863,0.7991350464794209,1.1274886461041518,25
+Non-waist MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.1926488292985982,0.18151229979545247,0.20378535880174392,25
+Non-waist MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.22729643771485242,0.18034042886139645,0.2742524465683084,25
+Non-waist MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9200342507766444,1.0869160568270722,15
+Non-waist MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,3.544060315251654e-17,-0.16443860494535686,0.16443860494535692,15
+Non-waist MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.8685545389124933,1.1314454610875067,15
+Non-waist MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.17946638706477233,0.16486501566311434,0.19406775846643032,15
+Non-waist MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.21464654585418697,0.17372975281954864,0.2555633388888253,15
+Non-waist MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.1063871726111165,1.0429133284298537,1.1737241651339705,25
+Non-waist MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.21144808284733527,0.08417328184551923,0.3387228838491513,25
+Non-waist MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9611878049015854,0.8136662620584156,1.1087093477447552,25
+Non-waist MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.19341613452059103,0.18284735322710644,0.20398491581407563,25
+Non-waist MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.19906972167079762,0.15363707858184225,0.24450236475975298,25
+Full MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9437047603122506,1.0596534446526715,15
+Full MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-2.4103446272546765e-17,-0.15804105299497634,0.15804105299497628,15
+Full MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.9139160150497416,1.0860839849502584,15
+Full MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.14842678637642479,0.13723970736056768,0.1596138653922819,15
+Full MetS,D1 original,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.38350032386448774,0.3489988197751832,0.41800182795379226,15
+Full MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0542121526151118,1.0006231675086155,1.1106711285613111,25
+Full MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.1481142134920205,-0.000675265793059765,0.29690369277710077,25
+Full MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9724586521929863,0.8645420365596074,1.0803752678263652,25
+Full MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.1548569148525686,0.1438849990618669,0.16582883064327034,25
+Full MetS,D1 original,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.3683400612266474,0.32246912953335827,0.41421099291993657,25
+Full MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9437047603122506,1.0596534446526715,15
+Full MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-2.4103446272546765e-17,-0.15804105299497634,0.15804105299497628,15
+Full MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.9139160150497416,1.0860839849502584,15
+Full MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.14842678637642479,0.13723970736056768,0.1596138653922819,15
+Full MetS,D1s strict missing,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.38350032386448774,0.3489988197751832,0.41800182795379226,15
+Full MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0664956571461586,1.0175280566357439,1.1178197783285198,25
+Full MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.18118758205110494,0.04598177558813113,0.3163933885140787,25
+Full MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9958049570959076,0.9002847741929085,1.0913251399989066,25
+Full MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.153019095251762,0.14310869870884801,0.16292949179467597,25
+Full MetS,D1s strict missing,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.3772443274430991,0.33683965308808755,0.41764900179811065,25
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9411538413499917,1.0625255469027246,15
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-6.385314272577358e-18,-0.16257695689657756,0.16257695689657756,15
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.9192711654359482,1.0807288345640518,15
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.1484431165284736,0.1371026965688824,0.15978353648806481,15
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.37988471951565583,0.347118928630757,0.41265051040055467,15
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0573235552862064,1.0060647426193694,1.111193994983301,25
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.15407493117918045,0.014867390823187665,0.29328247153517323,25
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9611366840291421,0.8587185913505105,1.0635547767077735,25
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.15616472013734992,0.14604022307316147,0.16628921720153836,25
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.360893514589647,0.3187981491478327,0.4029888800314613,25
+Full MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0,0.9380856757189789,1.066000713883162,15
+Full MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,-1.2867988994722772e-16,-0.15122702826710904,0.15122702826710877,15
+Full MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.9039214340087915,1.0960785659912085,15
+Full MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.14904573247020228,0.1357554133796148,0.16233605156078976,15
+Full MetS,D3 laboratory only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.346441284425569,0.3072679959277301,0.3856145729234079,15
+Full MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0626539624982152,0.986289648477615,1.1449308484137328,25
+Full MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.14889786189720358,-0.03582497110591257,0.33362069490031976,25
+Full MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.934581830706393,0.7951586726449653,1.0740049887678207,25
+Full MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.16010141750607765,0.14911579583884252,0.17108703917331278,25
+Full MetS,D3 laboratory only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.3214962060253287,0.2693751174453515,0.3736172946053059,25
+Full MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0000000000000002,0.9150133645239512,1.0928802122144574,15
+Full MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,5.872693129646285e-17,-0.1794968248854162,0.17949682488541632,15
+Full MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,1.0,0.8568525733090036,1.1431474266909964,15
+Full MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.14159248208255698,0.12352401049913558,0.15966095366597838,15
+Full MetS,D4 untreated only,2021_2023,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.30041155811377307,0.24678198238315893,0.3540411338443872,15
+Full MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),O_E_ratio,1.0812791714827361,0.9929032695194896,1.1775211972543946,25
+Full MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_intercept,0.16637629149959557,-0.02040789671302337,0.35316047971221454,25
+Full MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),calibration_slope,0.9722087728676629,0.8639694989115805,1.0804480468237454,25
+Full MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),brier,0.15296726404224928,0.14226984376992552,0.16366468431457304,25
+Full MetS,D4 untreated only,2017_2020,AgeSex+OMRI (fitted on 2021-2023 under this definition),scaled_brier,0.29899306507284273,0.25377072853493216,0.3442154016107533,25

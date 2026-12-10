@@ -1,0 +1,31 @@
+endpoint,definition,cycle,n_D1,n_definition,excluded_vs_D1,reclassified_1_to_0,reclassified_0_to_1
+Dyslipidemia,D1 original,2021_2023,2772,2772,0,0,0
+Dyslipidemia,D1 original,2017_2020,3687,3687,0,0,0
+Dyslipidemia,D1s strict missing,2021_2023,2772,2769,3,0,0
+Dyslipidemia,D1s strict missing,2017_2020,3687,3592,95,0,0
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2021_2023,2772,2772,0,56,0
+Dyslipidemia,D2 harmonised (BPQ080=1 required),2017_2020,3687,3687,0,62,0
+Dyslipidemia,D3 laboratory only,2021_2023,2772,2772,0,473,0
+Dyslipidemia,D3 laboratory only,2017_2020,3687,3687,0,476,0
+Dyslipidemia,D4 untreated only,2021_2023,2772,1985,787,0,0
+Dyslipidemia,D4 untreated only,2017_2020,3687,2750,937,0,0
+Non-waist MetS,D1 original,2021_2023,2731,2731,0,0,0
+Non-waist MetS,D1 original,2017_2020,3413,3413,0,0,0
+Non-waist MetS,D1s strict missing,2021_2023,2731,2731,0,0,0
+Non-waist MetS,D1s strict missing,2017_2020,3413,3369,44,0,0
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2021_2023,2731,2731,0,14,0
+Non-waist MetS,D2 harmonised (BPQ080=1 required),2017_2020,3413,3413,0,9,0
+Non-waist MetS,D3 laboratory only,2021_2023,2731,2731,0,165,0
+Non-waist MetS,D3 laboratory only,2017_2020,3413,3413,0,131,0
+Non-waist MetS,D4 untreated only,2021_2023,2731,1952,779,0,0
+Non-waist MetS,D4 untreated only,2017_2020,3413,2547,866,0,0
+Full MetS,D1 original,2021_2023,2731,2731,0,0,0
+Full MetS,D1 original,2017_2020,3413,3413,0,0,0
+Full MetS,D1s strict missing,2021_2023,2731,2731,0,0,0
+Full MetS,D1s strict missing,2017_2020,3413,3385,28,0,0
+Full MetS,D2 harmonised (BPQ080=1 required),2021_2023,2731,2731,0,24,0
+Full MetS,D2 harmonised (BPQ080=1 required),2017_2020,3413,3413,0,16,0
+Full MetS,D3 laboratory only,2021_2023,2731,2731,0,193,0
+Full MetS,D3 laboratory only,2017_2020,3413,3413,0,171,0
+Full MetS,D4 untreated only,2021_2023,2731,1952,779,0,0
+Full MetS,D4 untreated only,2017_2020,3413,2547,866,0,0

@@ -5,7 +5,7 @@
 **Conventions.**
 
 - **Survey design:** all estimates are survey-weighted. Strata (`SDMVSTRA`) and PSUs (`SDMVPSU`) are respected throughout.
-- **Confidence intervals:** 95 % percentile intervals from a Rao-Wu rescaling bootstrap of PSUs within strata (m_h = n_h − 1, weights × n_h/m_h). Model predictions are held fixed in the bootstrap. B = 500 unless the table says otherwise.
+- **Confidence intervals:** 95 % design-based *t* intervals from a Rao-Wu rescaling bootstrap of PSUs within strata (m_h = n_h − 1, weights × n_h/m_h): g⁻¹(g(est) ± t(design df, 0.975) × SD of g over replicates), with g = identity, log (O/E, OR) or logit (proportions), and df = 15 (2021–2023) or 25 (2017–2020) (remediation R1, `audit/OMRI_CONFIDENCE_INTERVAL_REMEDIATION.md`). Model predictions are held fixed in the bootstrap. B = 500 unless the table says otherwise.
 - **p-values:** bootstrap Wald statistics referred to *t* with the design df (15 for 2021–2023, 25 for 2017–2020). Holm adjustment is applied over the 14 comparisons (7 endpoints × {BMI, WHtR}).
 - **Models:** "AgeSex+X" is a survey-weighted logistic model with a 4-df natural cubic age spline × sex plus index X. "Pure" scores have no fitted model.
 
@@ -36,37 +36,37 @@ Source: `nested_cv_auc.csv` (`run_nested_psu_cv`). Five folds of whole PSUs, ass
 
 | Endpoint | n (events) | A. OMRI apparent | B. OMRI frozen-Z, OOF logit | **C. OMRI nested** | C. BMI nested | C. WHtR nested | C. Age × Sex only | Optimism A − C |
 |---|---|---|---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 2,746 (1,314) | 0.825 | 0.821 | 0.820 (0.793–0.841) | 0.804 (0.782–0.821) | 0.823 (0.800–0.841) | 0.541 | 0.005 |
-| Non-waist MetS (≥ 2 of 4) | 2,731 (1,460) | 0.825 | 0.821 | 0.820 (0.802–0.836) | 0.795 (0.779–0.808) | 0.809 (0.790–0.825) | 0.744 | 0.004 |
-| Full MetS (≥ 3 of 5) | 2,731 (1,248) | 0.862 | 0.857 | 0.857 (0.840–0.871) | 0.823 (0.807–0.837) | 0.841 (0.823–0.856) | 0.727 | 0.005 |
-| Dysglycemia | 5,621 (2,230) | 0.789 | 0.785 | 0.785 (0.767–0.803) | 0.773 (0.757–0.790) | 0.781 (0.764–0.798) | 0.730 | 0.004 |
-| Diabetes | 5,621 (938) | 0.811 | 0.805 | 0.805 (0.788–0.824) | 0.779 (0.758–0.801) | 0.794 (0.776–0.814) | 0.717 | 0.007 |
-| Dyslipidemia | 2,772 (1,423) | 0.743 | 0.733 | 0.733 (0.709–0.755) | 0.698 (0.677–0.718) | 0.715 (0.692–0.734) | 0.625 | 0.010 |
-| Hypertension | 5,835 (3,088) | 0.791 | 0.788 | 0.788 (0.776–0.800) | 0.787 (0.775–0.800) | 0.788 (0.775–0.801) | 0.746 | 0.003 |
+| HOMA-IR ≥ 2.5 | 2,746 (1,314) | 0.825 | 0.821 | 0.820 (0.795–0.846) | 0.804 (0.782–0.825) | 0.823 (0.801–0.845) | 0.541 | 0.005 |
+| Non-waist MetS (≥ 2 of 4) | 2,731 (1,460) | 0.825 | 0.821 | 0.820 (0.802–0.839) | 0.795 (0.779–0.810) | 0.809 (0.790–0.829) | 0.744 | 0.004 |
+| Full MetS (≥ 3 of 5) | 2,731 (1,248) | 0.862 | 0.857 | 0.857 (0.840–0.874) | 0.823 (0.806–0.839) | 0.841 (0.824–0.858) | 0.727 | 0.005 |
+| Dysglycemia | 5,621 (2,230) | 0.789 | 0.785 | 0.785 (0.763–0.806) | 0.773 (0.753–0.793) | 0.781 (0.760–0.802) | 0.730 | 0.004 |
+| Diabetes | 5,621 (938) | 0.811 | 0.805 | 0.805 (0.785–0.825) | 0.779 (0.756–0.803) | 0.794 (0.773–0.815) | 0.717 | 0.007 |
+| Dyslipidemia | 2,772 (1,423) | 0.743 | 0.733 | 0.733 (0.707–0.759) | 0.698 (0.675–0.720) | 0.715 (0.691–0.738) | 0.625 | 0.010 |
+| Hypertension | 5,835 (3,088) | 0.791 | 0.788 | 0.788 (0.775–0.801) | 0.787 (0.774–0.801) | 0.788 (0.774–0.803) | 0.746 | 0.003 |
 
 **Pure scores, no age/sex model** (OMRI-Anthro nested; BMI and WHtR have no fitted parameters):
 
 | Endpoint | OMRI-Anthro apparent | OMRI-Anthro nested | BMI | WHtR |
 |---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 0.818 | 0.817 (0.790–0.837) | 0.802 (0.781–0.818) | 0.809 (0.786–0.826) |
-| Non-waist MetS (≥ 2 of 4) | 0.707 | 0.707 (0.675–0.731) | 0.690 (0.664–0.709) | 0.749 (0.719–0.772) |
-| Full MetS (≥ 3 of 5) | 0.776 | 0.775 (0.749–0.795) | 0.754 (0.734–0.772) | 0.812 (0.791–0.828) |
-| Dysglycemia | 0.656 | 0.656 (0.632–0.676) | 0.650 (0.634–0.663) | 0.709 (0.690–0.726) |
-| Diabetes | 0.707 | 0.707 (0.678–0.733) | 0.687 (0.665–0.710) | 0.743 (0.723–0.762) |
-| Dyslipidemia | 0.698 | 0.696 (0.666–0.721) | 0.661 (0.638–0.681) | 0.704 (0.676–0.727) |
-| Hypertension | 0.649 | 0.649 (0.625–0.669) | 0.660 (0.640–0.678) | 0.705 (0.684–0.723) |
+| HOMA-IR ≥ 2.5 | 0.818 | 0.817 (0.791–0.843) | 0.802 (0.781–0.823) | 0.809 (0.788–0.830) |
+| Non-waist MetS (≥ 2 of 4) | 0.707 | 0.707 (0.677–0.737) | 0.690 (0.665–0.715) | 0.749 (0.720–0.778) |
+| Full MetS (≥ 3 of 5) | 0.776 | 0.775 (0.751–0.799) | 0.754 (0.731–0.777) | 0.812 (0.790–0.833) |
+| Dysglycemia | 0.656 | 0.656 (0.632–0.680) | 0.650 (0.633–0.666) | 0.709 (0.688–0.729) |
+| Diabetes | 0.707 | 0.707 (0.676–0.737) | 0.687 (0.661–0.713) | 0.743 (0.720–0.765) |
+| Dyslipidemia | 0.698 | 0.696 (0.666–0.727) | 0.661 (0.638–0.684) | 0.704 (0.676–0.733) |
+| Hypertension | 0.649 | 0.649 (0.624–0.673) | 0.660 (0.639–0.682) | 0.705 (0.684–0.726) |
 
 **Paired AUC differences, nested out-of-fold** (`nested_cv_auc_differences.csv`):
 
 | Endpoint | OMRI − BMI (95 % CI) | p_Holm (t₁₅) | OMRI − WHtR (95 % CI) | p_Holm (t₁₅) |
 |---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | +0.017 (-0.001, +0.031) | 0.34 | -0.003 (-0.011, +0.003) | 1.00 |
-| Non-waist MetS (≥ 2 of 4) | +0.026 (+0.017, +0.033) | < 0.001 | +0.011 (+0.008, +0.015) | < 0.001 |
-| Full MetS (≥ 3 of 5) | +0.034 (+0.026, +0.040) | < 0.001 | +0.016 (+0.012, +0.019) | < 0.001 |
-| Dysglycemia | +0.012 (+0.006, +0.018) | 0.010 | +0.004 (+0.000, +0.007) | 0.34 |
-| Diabetes | +0.025 (+0.015, +0.035) | 0.003 | +0.010 (+0.004, +0.017) | 0.072 |
-| Dyslipidemia | +0.035 (+0.020, +0.048) | 0.002 | +0.018 (+0.012, +0.024) | < 0.001 |
-| Hypertension | +0.001 (-0.004, +0.004) | 1.00 | -0.000 (-0.003, +0.003) | 1.00 |
+| HOMA-IR ≥ 2.5 | +0.017 (-0.001, +0.035) | 0.34 | -0.003 (-0.010, +0.005) | 1.00 |
+| Non-waist MetS (≥ 2 of 4) | +0.026 (+0.017, +0.035) | < 0.001 | +0.011 (+0.007, +0.015) | < 0.001 |
+| Full MetS (≥ 3 of 5) | +0.034 (+0.026, +0.042) | < 0.001 | +0.016 (+0.012, +0.020) | < 0.001 |
+| Dysglycemia | +0.012 (+0.005, +0.018) | 0.010 | +0.004 (-0.000, +0.008) | 0.34 |
+| Diabetes | +0.025 (+0.014, +0.037) | 0.003 | +0.010 (+0.003, +0.018) | 0.072 |
+| Dyslipidemia | +0.035 (+0.020, +0.050) | 0.002 | +0.018 (+0.011, +0.025) | < 0.001 |
+| Hypertension | +0.001 (-0.004, +0.005) | 1.00 | -0.000 (-0.003, +0.003) | 1.00 |
 
 **Internal calibration** of the OMRI-Clinical analogue (non-waist MetS, pooled out-of-fold predictions, `nested_cv_calibration.csv`): observed 0.477, mean predicted 0.477, O/E 1.000, calibration-in-the-large +0.001, calibration slope 0.971.
 
@@ -78,13 +78,13 @@ Source: `stage3_frozen_validation_metrics.csv` (`run_stage3_frozen_temporal_vali
 
 | Endpoint | n (events) | **AgeSex+OMRI frozen** | AgeSex+OMRI refitted (contrast only) | AgeSex+BMI frozen | AgeSex+WHtR frozen | Age × Sex only | Pure OMRI-Anthro | Pure BMI | Pure WHtR |
 |---|---|---|---|---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 3,672 (1,920) | 0.821 (0.799–0.842) | 0.826 | 0.809 (0.784–0.833) | 0.817 (0.798–0.837) | 0.544 | 0.814 | 0.805 | 0.809 |
-| Non-waist MetS (≥ 2 of 4) | 3,413 (1,907) | 0.807 (0.786–0.826) | 0.811 | 0.794 (0.772–0.815) | 0.800 (0.778–0.822) | 0.737 | 0.695 | 0.697 | 0.740 |
-| Full MetS (≥ 3 of 5) | 3,413 (1,613) | 0.856 (0.837–0.874) | 0.861 | 0.838 (0.817–0.858) | 0.847 (0.827–0.867) | 0.728 | 0.774 | 0.774 | 0.821 |
-| Dysglycemia | 7,999 (3,548) | 0.792 (0.777–0.806) | 0.797 | 0.784 (0.766–0.800) | 0.790 (0.773–0.805) | 0.746 | 0.647 | 0.657 | 0.708 |
-| Diabetes | 7,999 (1,520) | 0.810 (0.793–0.825) | 0.815 | 0.791 (0.779–0.803) | 0.802 (0.788–0.815) | 0.738 | 0.680 | 0.674 | 0.728 |
-| Dyslipidemia | 3,687 (1,828) | 0.717 (0.688–0.745) | 0.720 | 0.702 (0.677–0.728) | 0.714 (0.685–0.742) | 0.631 | 0.676 | 0.666 | 0.698 |
-| Hypertension | 7,856 (4,301) | 0.793 (0.780–0.806) | 0.797 | 0.788 (0.774–0.801) | 0.791 (0.778–0.804) | 0.759 | 0.630 | 0.649 | 0.697 |
+| HOMA-IR ≥ 2.5 | 3,672 (1,920) | 0.821 (0.798–0.843) | 0.826 | 0.809 (0.784–0.834) | 0.817 (0.796–0.838) | 0.544 | 0.814 | 0.805 | 0.809 |
+| Non-waist MetS (≥ 2 of 4) | 3,413 (1,907) | 0.807 (0.786–0.828) | 0.811 | 0.794 (0.771–0.817) | 0.800 (0.777–0.823) | 0.737 | 0.695 | 0.697 | 0.740 |
+| Full MetS (≥ 3 of 5) | 3,413 (1,613) | 0.856 (0.835–0.876) | 0.861 | 0.838 (0.816–0.860) | 0.847 (0.826–0.869) | 0.728 | 0.774 | 0.774 | 0.821 |
+| Dysglycemia | 7,999 (3,548) | 0.792 (0.777–0.807) | 0.797 | 0.784 (0.766–0.802) | 0.790 (0.773–0.806) | 0.746 | 0.647 | 0.657 | 0.708 |
+| Diabetes | 7,999 (1,520) | 0.810 (0.792–0.828) | 0.815 | 0.791 (0.778–0.805) | 0.802 (0.787–0.817) | 0.738 | 0.680 | 0.674 | 0.728 |
+| Dyslipidemia | 3,687 (1,828) | 0.717 (0.686–0.748) | 0.720 | 0.702 (0.674–0.730) | 0.714 (0.683–0.745) | 0.631 | 0.676 | 0.666 | 0.698 |
+| Hypertension | 7,856 (4,301) | 0.793 (0.779–0.807) | 0.797 | 0.788 (0.773–0.802) | 0.791 (0.777–0.805) | 0.759 | 0.630 | 0.649 | 0.697 |
 
 The "refitted" column is the original code's in-sample refit in 2017–2020 (defect D2), kept for contrast only (`stage3_external_validation_auc.csv`).
 
@@ -92,17 +92,17 @@ The "refitted" column is the original code's in-sample refit in 2017–2020 (def
 
 ### 3.1 Temporal validation, paired differences (`stage3_external_transported_auc_differences.csv`)
 
-| Endpoint | OMRI − BMI (95 % CI) | p_Holm (t₂₅) | p_Holm (z) | OMRI − WHtR (95 % CI) | p_Holm (t₂₅) | p_Holm (z) |
+| Endpoint | OMRI − BMI (95 % CI) | p_Holm (t₂₅), primary | p_Holm (z), supplementary | OMRI − WHtR (95 % CI) | p_Holm (t₂₅), primary | p_Holm (z), supplementary |
 |---|---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | +0.012 (-0.002, +0.025) | 0.51 | 0.45 | +0.003 (-0.004, +0.011) | 1.00 | 1.00 |
-| Non-waist MetS (≥ 2 of 4) | +0.012 (+0.004, +0.020) | 0.096 | 0.050 | +0.006 (+0.000, +0.011) | 0.26 | 0.19 |
-| Full MetS (≥ 3 of 5) | +0.018 (+0.009, +0.026) | 0.007 | < 0.001 | +0.008 (+0.002, +0.014) | 0.096 | 0.050 |
-| Dysglycemia | +0.008 (+0.001, +0.016) | 0.26 | 0.19 | +0.002 (-0.002, +0.007) | 1.00 | 1.00 |
-| Diabetes | +0.019 (+0.010, +0.026) | 0.002 | < 0.001 | +0.008 (+0.002, +0.014) | 0.13 | 0.082 |
-| Dyslipidemia | +0.015 (+0.004, +0.024) | 0.091 | 0.045 | +0.003 (-0.003, +0.010) | 1.00 | 1.00 |
-| Hypertension | +0.005 (+0.002, +0.008) | 0.089 | 0.043 | +0.002 (-0.001, +0.005) | 1.00 | 1.00 |
+| HOMA-IR ≥ 2.5 | +0.012 (-0.002, +0.026) | 0.51 | 0.45 | +0.003 (-0.005, +0.012) | 1.00 | 1.00 |
+| Non-waist MetS (≥ 2 of 4) | +0.012 (+0.003, +0.021) | 0.096 | 0.050 | +0.006 (+0.000, +0.012) | 0.26 | 0.19 |
+| Full MetS (≥ 3 of 5) | +0.018 (+0.009, +0.027) | 0.007 | < 0.001 | +0.008 (+0.002, +0.015) | 0.096 | 0.050 |
+| Dysglycemia | +0.008 (+0.000, +0.016) | 0.26 | 0.19 | +0.002 (-0.002, +0.007) | 1.00 | 1.00 |
+| Diabetes | +0.019 (+0.010, +0.027) | 0.002 | < 0.001 | +0.008 (+0.002, +0.015) | 0.13 | 0.082 |
+| Dyslipidemia | +0.015 (+0.004, +0.026) | 0.091 | 0.045 | +0.003 (-0.003, +0.010) | 1.00 | 1.00 |
+| Hypertension | +0.005 (+0.002, +0.009) | 0.089 | 0.043 | +0.002 (-0.002, +0.005) | 1.00 | 1.00 |
 
-`p_Holm (t₂₅)` is the preferred value (design-df reference, D12). `p_Holm (z)` is the normal-reference value the code used originally, kept for traceability.
+`p_Holm (t₂₅)` is the primary inferential result (design-df reference, the same SE and reference distribution as the CI). `p_Holm (z)` is the pre-audit normal-reference value, shown only as a supplementary diagnostic of how much the design df matter; it is not used for any conclusion.
 
 ### 3.2 Internal (nested) paired differences
 
@@ -112,13 +112,15 @@ See §1.
 
 | Endpoint | NRI vs BMI | IDI vs BMI | NRI vs WHtR | IDI vs WHtR |
 |---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 0.22 (0.11, 0.33); p_Holm 0.004 | 0.028 (0.016, 0.040); p_Holm < 0.001 | 0.07 (-0.07, 0.20); p_Holm 0.33 | 0.001 (-0.007, 0.009); p_Holm 1.00 |
-| Non-waist MetS (≥ 2 of 4) | 0.46 (0.36, 0.55); p_Holm < 0.001 | 0.035 (0.026, 0.042); p_Holm < 0.001 | 0.37 (0.29, 0.44); p_Holm < 0.001 | 0.016 (0.010, 0.021); p_Holm < 0.001 |
-| Full MetS (≥ 3 of 5) | 0.58 (0.50, 0.65); p_Holm < 0.001 | 0.057 (0.048, 0.066); p_Holm < 0.001 | 0.47 (0.39, 0.54); p_Holm < 0.001 | 0.026 (0.019, 0.032); p_Holm < 0.001 |
-| Dysglycemia | 0.27 (0.19, 0.35); p_Holm < 0.001 | 0.016 (0.011, 0.021); p_Holm < 0.001 | 0.11 (0.04, 0.17); p_Holm 0.021 | 0.002 (-0.001, 0.006); p_Holm 0.65 |
-| Diabetes | 0.49 (0.40, 0.58); p_Holm < 0.001 | 0.029 (0.021, 0.037); p_Holm < 0.001 | 0.32 (0.23, 0.41); p_Holm < 0.001 | 0.011 (0.004, 0.017); p_Holm 0.048 |
-| Dyslipidemia | 0.43 (0.31, 0.54); p_Holm < 0.001 | 0.037 (0.027, 0.046); p_Holm < 0.001 | 0.32 (0.25, 0.38); p_Holm < 0.001 | 0.018 (0.014, 0.023); p_Holm < 0.001 |
-| Hypertension | 0.08 (0.02, 0.13); p_Holm 0.066 | 0.004 (0.001, 0.008); p_Holm 0.11 | 0.06 (-0.01, 0.11); p_Holm 0.20 | -0.000 (-0.003, 0.003); p_Holm 1.00 |
+| HOMA-IR ≥ 2.5 | 0.22 (0.10, 0.33); p_Holm 0.004 | 0.028 (0.015, 0.041); p_Holm < 0.001 | 0.07 (-0.07, 0.21); p_Holm 0.33 | 0.001 (-0.009, 0.010); p_Holm 1.00 |
+| Non-waist MetS (≥ 2 of 4) | 0.46 (0.35, 0.56); p_Holm < 0.001 | 0.035 (0.026, 0.043); p_Holm < 0.001 | 0.37 (0.29, 0.45); p_Holm < 0.001 | 0.016 (0.010, 0.021); p_Holm < 0.001 |
+| Full MetS (≥ 3 of 5) | 0.58 (0.50, 0.67); p_Holm < 0.001 | 0.057 (0.048, 0.067); p_Holm < 0.001 | 0.47 (0.39, 0.54); p_Holm < 0.001 | 0.026 (0.019, 0.032); p_Holm < 0.001 |
+| Dysglycemia | 0.27 (0.18, 0.36); p_Holm < 0.001 | 0.016 (0.010, 0.021); p_Holm < 0.001 | 0.11 (0.04, 0.18); p_Holm 0.021 | 0.002 (-0.001, 0.006); p_Holm 0.65 |
+| Diabetes | 0.49 (0.40, 0.59); p_Holm < 0.001 | 0.029 (0.021, 0.038); p_Holm < 0.001 | 0.32 (0.22, 0.42); p_Holm < 0.001 | 0.011 (0.003, 0.019); p_Holm 0.048 |
+| Dyslipidemia | 0.43 (0.31, 0.55); p_Holm < 0.001 | 0.037 (0.027, 0.046); p_Holm < 0.001 | 0.32 (0.24, 0.39); p_Holm < 0.001 | 0.018 (0.013, 0.024); p_Holm < 0.001 |
+| Hypertension | 0.08 (0.01, 0.14); p_Holm 0.066 | 0.004 (0.000, 0.008); p_Holm 0.11 | 0.06 (-0.01, 0.12); p_Holm 0.20 | -0.000 (-0.003, 0.003); p_Holm 1.00 |
+
+`p_Holm`: primary design-df *t*₂₅ p values (`nri_p_t_df_holm_14`, `idi_p_t_df_holm_14`), Holm-adjusted over the 14 comparisons. The pre-audit normal-reference values are kept in the CSV only as `*_normal_ref_supplementary` diagnostics.
 
 Continuous (category-free) NRI is known to be inflated: it reports large gains where the AUC differences are small. These values should not be read as evidence of clinically meaningful reclassification.
 
@@ -128,13 +130,13 @@ Continuous (category-free) NRI is known to be inflated: it reports large gains w
 
 | Endpoint | OMRI intercept | OMRI slope | OMRI O/E | OMRI Brier | OMRI scaled Brier | BMI intercept | WHtR intercept | Age × Sex intercept |
 |---|---|---|---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | -0.02 (-0.13–0.11) | 1.00 (0.88–1.14) | 0.99 (0.95–1.04) | 0.173 | 0.308 | 0.02 | -0.01 | 0.04 |
-| Non-waist MetS (≥ 2 of 4) | 0.19 (0.08–0.30) | 0.92 (0.83–1.02) | 1.07 (1.03–1.11) | 0.180 | 0.279 | 0.20 | 0.19 | 0.20 |
-| Full MetS (≥ 3 of 5) | 0.15 (0.01–0.28) | 0.97 (0.89–1.08) | 1.05 (1.00–1.10) | 0.155 | 0.368 | 0.16 | 0.16 | 0.15 |
-| Dysglycemia | 0.02 (-0.07–0.11) | 1.03 (0.96–1.11) | 1.01 (0.96–1.06) | 0.175 | 0.236 | 0.03 | 0.03 | 0.04 |
-| Diabetes | 0.04 (-0.05–0.13) | 1.00 (0.92–1.08) | 1.03 (0.96–1.10) | 0.103 | 0.157 | 0.06 | 0.05 | 0.06 |
-| Dyslipidemia | 0.01 (-0.07–0.10) | 0.88 (0.76–1.00) | 1.00 (0.97–1.04) | 0.215 | 0.140 | 0.03 | 0.02 | 0.04 |
-| Hypertension | 0.03 (-0.06–0.12) | 1.03 (0.96–1.11) | 1.01 (0.97–1.05) | 0.185 | 0.259 | 0.04 | 0.04 | 0.05 |
+| HOMA-IR ≥ 2.5 | -0.02 (-0.15–0.10) | 1.00 (0.87–1.13) | 0.99 (0.95–1.04) | 0.173 | 0.308 | 0.02 | -0.01 | 0.04 |
+| Non-waist MetS (≥ 2 of 4) | 0.19 (0.06–0.31) | 0.92 (0.82–1.02) | 1.07 (1.02–1.11) | 0.180 | 0.279 | 0.20 | 0.19 | 0.20 |
+| Full MetS (≥ 3 of 5) | 0.15 (-0.00–0.30) | 0.97 (0.87–1.08) | 1.05 (1.00–1.11) | 0.155 | 0.368 | 0.16 | 0.16 | 0.15 |
+| Dysglycemia | 0.02 (-0.09–0.12) | 1.03 (0.95–1.11) | 1.01 (0.96–1.06) | 0.175 | 0.236 | 0.03 | 0.03 | 0.04 |
+| Diabetes | 0.04 (-0.05–0.14) | 1.00 (0.91–1.08) | 1.03 (0.96–1.10) | 0.103 | 0.157 | 0.06 | 0.05 | 0.06 |
+| Dyslipidemia | 0.01 (-0.09–0.11) | 0.88 (0.74–1.01) | 1.00 (0.96–1.05) | 0.215 | 0.140 | 0.03 | 0.02 | 0.04 |
+| Hypertension | 0.03 (-0.07–0.12) | 1.03 (0.96–1.11) | 1.01 (0.97–1.05) | 0.185 | 0.259 | 0.04 | 0.04 | 0.05 |
 
 The calibration intercept is calibration-in-the-large: the intercept of a logistic model with logit(p) as an offset. 0 is perfect, and a positive value means under-prediction.
 
@@ -142,14 +144,14 @@ The calibration intercept is calibration-in-the-large: the intercept of a logist
 
 | Metric | 2021_2023 (derivation, apparent) — n 2,731 (1,460 events) | 2017_2020 (frozen model, temporal validation) — n 3,413 (1,907 events) |
 |---|---|---|
-| AUC | 0.825 (0.807–0.839) | 0.807 (0.788–0.825) |
-| Observed prevalence | 0.477 (0.446–0.512) | 0.512 (0.487–0.539) |
-| Mean predicted | 0.477 (0.454–0.501) | 0.480 (0.461–0.502) |
-| O/E | 1.000 (0.956–1.041) | 1.067 (1.030–1.109) |
-| Calibration intercept | 0.000 (-0.125–0.112) | 0.187 (0.083–0.309) |
-| Calibration slope | 1.000 (0.907–1.098) | 0.920 (0.832–1.015) |
-| Brier score | 0.170 (0.162–0.179) | 0.180 (0.171–0.189) |
-| Scaled Brier | 0.319 (0.283–0.347) | 0.279 (0.242–0.314) |
+| AUC | 0.825 (0.806–0.843) | 0.807 (0.787–0.826) |
+| Observed prevalence | 0.477 (0.440–0.514) | 0.512 (0.485–0.540) |
+| Mean predicted | 0.477 (0.450–0.504) | 0.480 (0.459–0.502) |
+| O/E | 1.000 (0.954–1.048) | 1.067 (1.023–1.112) |
+| Calibration intercept | 0.000 (-0.131–0.131) | 0.187 (0.064–0.309) |
+| Calibration slope | 1.000 (0.896–1.104) | 0.920 (0.823–1.017) |
+| Brier score | 0.170 (0.160–0.179) | 0.180 (0.171–0.190) |
+| Scaled Brier | 0.319 (0.284–0.355) | 0.279 (0.241–0.316) |
 | Mean absolute decile error | 0.020 | 0.033 |
 | Max absolute decile error | 0.050 | 0.066 |
 
@@ -163,7 +165,7 @@ In the derivation cohort, O/E = 1 and an intercept of 0 hold by construction (ma
 |---|---|---|---|---|---|---|---|---|---|---|
 | Mean predicted | 5.0 % | 12.4 % | 21.7 % | 31.8 % | 44.0 % | 54.1 % | 64.8 % | 72.8 % | 80.8 % | 89.2 % |
 | Observed | 5.2 % | 12.9 % | 20.3 % | 26.9 % | 46.5 % | 54.7 % | 69.7 % | 74.2 % | 79.0 % | 87.3 % |
-| Observed 95 % CI | 1.2–8.9 | 5.4–19.5 | 15.7–25.1 | 19.1–36.2 | 37.9–54.0 | 48.5–60.5 | 63.6–74.9 | 70.6–78.1 | 74.0–84.4 | 83.6–91.5 |
+| Observed 95 % CI | 0.5–9.9 | 6.6–24.0 | 15.6–25.9 | 18.4–37.5 | 37.5–55.7 | 47.9–61.3 | 63.0–75.7 | 69.7–78.3 | 72.3–84.4 | 82.2–91.1 |
 
 *2017_2020 (frozen model, temporal validation)*
 
@@ -171,22 +173,22 @@ In the derivation cohort, O/E = 1 and an intercept of 0 hold by construction (ma
 |---|---|---|---|---|---|---|---|---|---|---|
 | Mean predicted | 5.2 % | 13.0 % | 22.9 % | 32.9 % | 44.3 % | 54.4 % | 64.0 % | 73.2 % | 81.0 % | 89.1 % |
 | Observed | 6.4 % | 17.5 % | 29.5 % | 37.5 % | 49.1 % | 57.7 % | 69.6 % | 72.6 % | 81.9 % | 90.3 % |
-| Observed 95 % CI | 2.8–9.8 | 11.1–24.8 | 22.3–35.9 | 28.7–48.2 | 42.4–55.6 | 50.6–65.4 | 63.9–76.2 | 65.5–79.8 | 74.6–89.2 | 86.8–93.6 |
+| Observed 95 % CI | 3.1–12.5 | 10.8–27.1 | 22.4–37.6 | 27.9–48.1 | 41.9–56.4 | 49.2–65.7 | 62.5–75.9 | 64.0–79.8 | 71.9–88.9 | 85.8–93.4 |
 
 **By subgroup** (`omri_clinical_calibration_subgroups.csv`):
 
 | Cohort | Subgroup | n | Observed | Mean predicted | O/E (95 % CI) | Intercept (95 % CI) |
 |---|---|---|---|---|---|---|
-| 2021_2023 (derivation, apparent) | Men | 1,242 | 51.7 % | 51.7 % | 1.00 (0.95–1.06) | 0.00 (-0.16–0.17) |
-| 2021_2023 (derivation, apparent) | Women | 1,489 | 43.7 % | 43.7 % | 1.00 (0.95–1.06) | -0.00 (-0.13–0.15) |
-| 2021_2023 (derivation, apparent) | Age 18-39 | 713 | 24.9 % | 24.4 % | 1.02 (0.90–1.15) | 0.03 (-0.18–0.24) |
-| 2021_2023 (derivation, apparent) | Age 40-59 | 774 | 51.1 % | 51.9 % | 0.98 (0.92–1.06) | -0.04 (-0.22–0.16) |
-| 2021_2023 (derivation, apparent) | Age 60-80 | 1,244 | 72.4 % | 72.1 % | 1.00 (0.96–1.05) | 0.01 (-0.17–0.22) |
-| 2017_2020 (frozen model, temporal validation) | Men | 1,700 | 53.6 % | 51.0 % | 1.05 (0.99–1.10) | 0.15 (-0.03–0.30) |
-| 2017_2020 (frozen model, temporal validation) | Women | 1,713 | 48.9 % | 45.1 % | 1.08 (1.00–1.17) | 0.23 (-0.01–0.48) |
-| 2017_2020 (frozen model, temporal validation) | Age 18-39 | 1,109 | 29.5 % | 25.1 % | 1.17 (1.05–1.28) | 0.28 (0.09–0.44) |
-| 2017_2020 (frozen model, temporal validation) | Age 40-59 | 1,123 | 54.4 % | 51.9 % | 1.05 (0.97–1.13) | 0.13 (-0.08–0.35) |
-| 2017_2020 (frozen model, temporal validation) | Age 60-80 | 1,181 | 76.0 % | 73.6 % | 1.03 (0.99–1.08) | 0.15 (-0.05–0.38) |
+| 2021_2023 (derivation, apparent) | Men | 1,242 | 51.7 % | 51.7 % | 1.00 (0.94–1.06) | 0.00 (-0.17–0.17) |
+| 2021_2023 (derivation, apparent) | Women | 1,489 | 43.7 % | 43.7 % | 1.00 (0.94–1.06) | -0.00 (-0.16–0.16) |
+| 2021_2023 (derivation, apparent) | Age 18-39 | 713 | 24.9 % | 24.4 % | 1.02 (0.89–1.17) | 0.03 (-0.19–0.26) |
+| 2021_2023 (derivation, apparent) | Age 40-59 | 774 | 51.1 % | 51.9 % | 0.98 (0.91–1.06) | -0.04 (-0.24–0.16) |
+| 2021_2023 (derivation, apparent) | Age 60-80 | 1,244 | 72.4 % | 72.1 % | 1.00 (0.95–1.06) | 0.01 (-0.21–0.24) |
+| 2017_2020 (frozen model, temporal validation) | Men | 1,700 | 53.6 % | 51.0 % | 1.05 (0.99–1.11) | 0.15 (-0.02–0.31) |
+| 2017_2020 (frozen model, temporal validation) | Women | 1,713 | 48.9 % | 45.1 % | 1.08 (0.99–1.19) | 0.23 (-0.04–0.50) |
+| 2017_2020 (frozen model, temporal validation) | Age 18-39 | 1,109 | 29.5 % | 25.1 % | 1.17 (1.06–1.30) | 0.28 (0.10–0.47) |
+| 2017_2020 (frozen model, temporal validation) | Age 40-59 | 1,123 | 54.4 % | 51.9 % | 1.05 (0.96–1.14) | 0.13 (-0.10–0.35) |
+| 2017_2020 (frozen model, temporal validation) | Age 60-80 | 1,181 | 76.0 % | 73.6 % | 1.03 (0.99–1.08) | 0.15 (-0.08–0.38) |
 
 ### 4.3 Recalibration candidates — evaluated, **not applied** (`omri_clinical_recalibration_evaluation.csv`)
 
@@ -210,69 +212,69 @@ Source: `stage3_frozen_validation_thresholds.csv`. No threshold was tuned on any
 
 | Endpoint | Rule | Sensitivity | Specificity | PPV | NPV | % positive |
 |---|---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.76 (0.73–0.79) | 0.72 (0.68–0.75) | 0.72 | 0.76 | 51 % |
-| HOMA-IR ≥ 2.5 | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.71 (0.68–0.74) | 0.75 (0.71–0.80) | 0.73 | 0.73 | 47 % |
-| HOMA-IR ≥ 2.5 | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.73 (0.70–0.76) | 0.75 (0.72–0.79) | 0.74 | 0.75 | 48 % |
-| HOMA-IR ≥ 2.5 | OMRI-Anthro ≥ 50 | 0.74 (0.71–0.77) | 0.73 (0.70–0.76) | 0.72 | 0.75 | 50 % |
+| HOMA-IR ≥ 2.5 | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.76 (0.72–0.79) | 0.72 (0.68–0.75) | 0.72 | 0.76 | 51 % |
+| HOMA-IR ≥ 2.5 | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.71 (0.67–0.74) | 0.75 (0.70–0.80) | 0.73 | 0.73 | 47 % |
+| HOMA-IR ≥ 2.5 | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.73 (0.70–0.77) | 0.75 (0.72–0.79) | 0.74 | 0.75 | 48 % |
+| HOMA-IR ≥ 2.5 | OMRI-Anthro ≥ 50 | 0.74 (0.71–0.78) | 0.73 (0.70–0.76) | 0.72 | 0.75 | 50 % |
 | HOMA-IR ≥ 2.5 | OMRI-Anthro ≥ 75 | 0.45 (0.41–0.49) | 0.93 (0.91–0.94) | 0.85 | 0.64 | 26 % |
-| HOMA-IR ≥ 2.5 | BMI ≥ 25 | 0.91 (0.88–0.93) | 0.46 (0.42–0.49) | 0.61 | 0.84 | 72 % |
-| HOMA-IR ≥ 2.5 | BMI ≥ 30 | 0.64 (0.60–0.67) | 0.83 (0.80–0.85) | 0.78 | 0.71 | 40 % |
-| HOMA-IR ≥ 2.5 | WHtR ≥ 0.5 | 0.95 (0.93–0.97) | 0.32 (0.28–0.36) | 0.57 | 0.88 | 81 % |
-| HOMA-IR ≥ 2.5 | WHtR ≥ 0.6 | 0.68 (0.65–0.72) | 0.77 (0.74–0.80) | 0.74 | 0.72 | 45 % |
+| HOMA-IR ≥ 2.5 | BMI ≥ 25 | 0.91 (0.88–0.93) | 0.46 (0.41–0.50) | 0.61 | 0.84 | 72 % |
+| HOMA-IR ≥ 2.5 | BMI ≥ 30 | 0.64 (0.60–0.68) | 0.83 (0.80–0.85) | 0.78 | 0.71 | 40 % |
+| HOMA-IR ≥ 2.5 | WHtR ≥ 0.5 | 0.95 (0.92–0.97) | 0.32 (0.28–0.36) | 0.57 | 0.88 | 81 % |
+| HOMA-IR ≥ 2.5 | WHtR ≥ 0.6 | 0.68 (0.64–0.72) | 0.77 (0.74–0.80) | 0.74 | 0.72 | 45 % |
 | Non-waist MetS (≥ 2 of 4) | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.75 (0.71–0.79) | 0.71 (0.68–0.74) | 0.73 | 0.73 | 52 % |
-| Non-waist MetS (≥ 2 of 4) | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.73 (0.69–0.77) | 0.72 (0.69–0.75) | 0.73 | 0.72 | 51 % |
+| Non-waist MetS (≥ 2 of 4) | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.73 (0.68–0.77) | 0.72 (0.69–0.75) | 0.73 | 0.72 | 51 % |
 | Non-waist MetS (≥ 2 of 4) | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.72 (0.68–0.76) | 0.72 (0.69–0.75) | 0.73 | 0.71 | 50 % |
-| Non-waist MetS (≥ 2 of 4) | OMRI-Anthro ≥ 50 | 0.63 (0.59–0.68) | 0.65 (0.61–0.68) | 0.65 | 0.63 | 50 % |
+| Non-waist MetS (≥ 2 of 4) | OMRI-Anthro ≥ 50 | 0.63 (0.59–0.68) | 0.65 (0.60–0.69) | 0.65 | 0.63 | 50 % |
 | Non-waist MetS (≥ 2 of 4) | OMRI-Anthro ≥ 75 | 0.35 (0.31–0.39) | 0.85 (0.82–0.87) | 0.70 | 0.55 | 25 % |
-| Non-waist MetS (≥ 2 of 4) | BMI ≥ 25 | 0.85 (0.83–0.88) | 0.42 (0.38–0.45) | 0.61 | 0.73 | 72 % |
+| Non-waist MetS (≥ 2 of 4) | BMI ≥ 25 | 0.85 (0.83–0.88) | 0.42 (0.38–0.46) | 0.61 | 0.73 | 72 % |
 | Non-waist MetS (≥ 2 of 4) | BMI ≥ 30 | 0.53 (0.49–0.56) | 0.74 (0.70–0.78) | 0.68 | 0.60 | 40 % |
-| Non-waist MetS (≥ 2 of 4) | WHtR ≥ 0.5 | 0.94 (0.93–0.96) | 0.33 (0.28–0.37) | 0.59 | 0.84 | 81 % |
-| Non-waist MetS (≥ 2 of 4) | WHtR ≥ 0.6 | 0.60 (0.56–0.63) | 0.72 (0.67–0.76) | 0.69 | 0.63 | 44 % |
-| Full MetS (≥ 3 of 5) | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.78 (0.75–0.82) | 0.77 (0.73–0.80) | 0.72 | 0.82 | 47 % |
-| Full MetS (≥ 3 of 5) | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.76 (0.72–0.79) | 0.75 (0.71–0.78) | 0.69 | 0.80 | 47 % |
-| Full MetS (≥ 3 of 5) | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.75 (0.71–0.79) | 0.77 (0.73–0.80) | 0.71 | 0.80 | 46 % |
+| Non-waist MetS (≥ 2 of 4) | WHtR ≥ 0.5 | 0.94 (0.92–0.96) | 0.33 (0.28–0.37) | 0.59 | 0.84 | 81 % |
+| Non-waist MetS (≥ 2 of 4) | WHtR ≥ 0.6 | 0.60 (0.56–0.64) | 0.72 (0.67–0.76) | 0.69 | 0.63 | 44 % |
+| Full MetS (≥ 3 of 5) | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.78 (0.74–0.82) | 0.77 (0.73–0.81) | 0.72 | 0.82 | 47 % |
+| Full MetS (≥ 3 of 5) | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.76 (0.72–0.80) | 0.75 (0.71–0.78) | 0.69 | 0.80 | 47 % |
+| Full MetS (≥ 3 of 5) | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.75 (0.71–0.79) | 0.77 (0.72–0.80) | 0.71 | 0.80 | 46 % |
 | Full MetS (≥ 3 of 5) | OMRI-Anthro ≥ 50 | 0.73 (0.69–0.78) | 0.68 (0.64–0.72) | 0.64 | 0.77 | 50 % |
 | Full MetS (≥ 3 of 5) | OMRI-Anthro ≥ 75 | 0.41 (0.37–0.46) | 0.87 (0.84–0.89) | 0.70 | 0.66 | 25 % |
-| Full MetS (≥ 3 of 5) | BMI ≥ 25 | 0.92 (0.90–0.94) | 0.43 (0.40–0.46) | 0.55 | 0.87 | 72 % |
-| Full MetS (≥ 3 of 5) | BMI ≥ 30 | 0.62 (0.59–0.66) | 0.77 (0.74–0.81) | 0.68 | 0.73 | 40 % |
-| Full MetS (≥ 3 of 5) | WHtR ≥ 0.5 | 0.99 (0.98–1.00) | 0.32 (0.28–0.36) | 0.52 | 0.97 | 81 % |
-| Full MetS (≥ 3 of 5) | WHtR ≥ 0.6 | 0.71 (0.68–0.74) | 0.75 (0.72–0.79) | 0.68 | 0.77 | 44 % |
-| Dysglycemia | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.78 (0.75–0.80) | 0.66 (0.63–0.68) | 0.56 | 0.85 | 49 % |
+| Full MetS (≥ 3 of 5) | BMI ≥ 25 | 0.92 (0.89–0.93) | 0.43 (0.39–0.46) | 0.55 | 0.87 | 72 % |
+| Full MetS (≥ 3 of 5) | BMI ≥ 30 | 0.62 (0.58–0.66) | 0.77 (0.74–0.81) | 0.68 | 0.73 | 40 % |
+| Full MetS (≥ 3 of 5) | WHtR ≥ 0.5 | 0.99 (0.97–1.00) | 0.32 (0.28–0.37) | 0.52 | 0.97 | 81 % |
+| Full MetS (≥ 3 of 5) | WHtR ≥ 0.6 | 0.71 (0.67–0.74) | 0.75 (0.71–0.79) | 0.68 | 0.77 | 44 % |
+| Dysglycemia | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.78 (0.75–0.80) | 0.66 (0.63–0.69) | 0.56 | 0.85 | 49 % |
 | Dysglycemia | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.78 (0.76–0.81) | 0.65 (0.62–0.67) | 0.55 | 0.85 | 51 % |
-| Dysglycemia | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.78 (0.76–0.79) | 0.67 (0.64–0.69) | 0.56 | 0.85 | 49 % |
+| Dysglycemia | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.78 (0.76–0.80) | 0.67 (0.64–0.69) | 0.56 | 0.85 | 49 % |
 | Dysglycemia | OMRI-Anthro ≥ 50 | 0.67 (0.64–0.70) | 0.57 (0.54–0.60) | 0.46 | 0.76 | 51 % |
-| Dysglycemia | OMRI-Anthro ≥ 75 | 0.37 (0.34–0.40) | 0.79 (0.76–0.81) | 0.49 | 0.70 | 27 % |
+| Dysglycemia | OMRI-Anthro ≥ 75 | 0.37 (0.34–0.41) | 0.79 (0.76–0.81) | 0.49 | 0.70 | 27 % |
 | Dysglycemia | BMI ≥ 25 | 0.86 (0.84–0.87) | 0.34 (0.32–0.36) | 0.41 | 0.81 | 73 % |
-| Dysglycemia | BMI ≥ 30 | 0.55 (0.52–0.59) | 0.67 (0.64–0.69) | 0.47 | 0.73 | 41 % |
-| Dysglycemia | WHtR ≥ 0.5 | 0.95 (0.93–0.96) | 0.24 (0.22–0.26) | 0.40 | 0.89 | 83 % |
-| Dysglycemia | WHtR ≥ 0.6 | 0.66 (0.64–0.68) | 0.65 (0.61–0.68) | 0.51 | 0.78 | 46 % |
-| Diabetes | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.80 (0.77–0.83) | 0.68 (0.65–0.70) | 0.29 | 0.95 | 39 % |
+| Dysglycemia | BMI ≥ 30 | 0.55 (0.52–0.59) | 0.67 (0.63–0.69) | 0.47 | 0.73 | 41 % |
+| Dysglycemia | WHtR ≥ 0.5 | 0.95 (0.93–0.96) | 0.24 (0.21–0.26) | 0.40 | 0.89 | 83 % |
+| Dysglycemia | WHtR ≥ 0.6 | 0.66 (0.63–0.69) | 0.65 (0.61–0.68) | 0.51 | 0.78 | 46 % |
+| Diabetes | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.80 (0.76–0.83) | 0.68 (0.65–0.70) | 0.29 | 0.95 | 39 % |
 | Diabetes | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.80 (0.77–0.84) | 0.66 (0.63–0.68) | 0.28 | 0.95 | 41 % |
-| Diabetes | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.79 (0.76–0.83) | 0.68 (0.65–0.70) | 0.29 | 0.95 | 39 % |
-| Diabetes | OMRI-Anthro ≥ 50 | 0.76 (0.73–0.78) | 0.53 (0.50–0.55) | 0.21 | 0.93 | 51 % |
+| Diabetes | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.79 (0.75–0.83) | 0.68 (0.65–0.70) | 0.29 | 0.95 | 39 % |
+| Diabetes | OMRI-Anthro ≥ 50 | 0.76 (0.73–0.79) | 0.53 (0.50–0.56) | 0.21 | 0.93 | 51 % |
 | Diabetes | OMRI-Anthro ≥ 75 | 0.46 (0.42–0.50) | 0.76 (0.74–0.78) | 0.24 | 0.89 | 27 % |
 | Diabetes | BMI ≥ 25 | 0.90 (0.88–0.92) | 0.30 (0.28–0.32) | 0.18 | 0.95 | 73 % |
-| Diabetes | BMI ≥ 30 | 0.64 (0.60–0.67) | 0.63 (0.60–0.65) | 0.22 | 0.91 | 41 % |
-| Diabetes | WHtR ≥ 0.5 | 0.97 (0.96–0.99) | 0.20 (0.18–0.22) | 0.17 | 0.98 | 83 % |
-| Diabetes | WHtR ≥ 0.6 | 0.75 (0.72–0.79) | 0.59 (0.56–0.61) | 0.23 | 0.93 | 46 % |
-| Dyslipidemia | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.68 (0.64–0.72) | 0.64 (0.59–0.68) | 0.64 | 0.68 | 51 % |
-| Dyslipidemia | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.60 (0.56–0.64) | 0.67 (0.63–0.71) | 0.63 | 0.65 | 46 % |
-| Dyslipidemia | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.63 (0.59–0.67) | 0.67 (0.62–0.71) | 0.64 | 0.66 | 48 % |
-| Dyslipidemia | OMRI-Anthro ≥ 50 | 0.63 (0.59–0.66) | 0.62 (0.58–0.66) | 0.60 | 0.64 | 50 % |
+| Diabetes | BMI ≥ 30 | 0.64 (0.59–0.68) | 0.63 (0.60–0.65) | 0.22 | 0.91 | 41 % |
+| Diabetes | WHtR ≥ 0.5 | 0.97 (0.95–0.99) | 0.20 (0.18–0.22) | 0.17 | 0.98 | 83 % |
+| Diabetes | WHtR ≥ 0.6 | 0.75 (0.72–0.79) | 0.59 (0.56–0.62) | 0.23 | 0.93 | 46 % |
+| Dyslipidemia | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.68 (0.63–0.72) | 0.64 (0.59–0.69) | 0.64 | 0.68 | 51 % |
+| Dyslipidemia | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.60 (0.55–0.65) | 0.67 (0.63–0.71) | 0.63 | 0.65 | 46 % |
+| Dyslipidemia | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.63 (0.58–0.68) | 0.67 (0.62–0.71) | 0.64 | 0.66 | 48 % |
+| Dyslipidemia | OMRI-Anthro ≥ 50 | 0.63 (0.59–0.66) | 0.62 (0.57–0.66) | 0.60 | 0.64 | 50 % |
 | Dyslipidemia | OMRI-Anthro ≥ 75 | 0.34 (0.31–0.38) | 0.83 (0.79–0.86) | 0.65 | 0.58 | 26 % |
-| Dyslipidemia | BMI ≥ 25 | 0.84 (0.82–0.87) | 0.39 (0.36–0.42) | 0.56 | 0.73 | 72 % |
-| Dyslipidemia | BMI ≥ 30 | 0.51 (0.48–0.54) | 0.70 (0.67–0.74) | 0.61 | 0.61 | 40 % |
-| Dyslipidemia | WHtR ≥ 0.5 | 0.93 (0.91–0.95) | 0.30 (0.25–0.34) | 0.55 | 0.83 | 81 % |
-| Dyslipidemia | WHtR ≥ 0.6 | 0.58 (0.55–0.62) | 0.67 (0.63–0.71) | 0.62 | 0.64 | 45 % |
-| Hypertension | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.77 (0.75–0.80) | 0.69 (0.66–0.71) | 0.70 | 0.76 | 54 % |
-| Hypertension | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.76 (0.73–0.78) | 0.69 (0.67–0.71) | 0.70 | 0.75 | 53 % |
+| Dyslipidemia | BMI ≥ 25 | 0.84 (0.82–0.87) | 0.39 (0.36–0.43) | 0.56 | 0.73 | 72 % |
+| Dyslipidemia | BMI ≥ 30 | 0.51 (0.48–0.55) | 0.70 (0.66–0.74) | 0.61 | 0.61 | 40 % |
+| Dyslipidemia | WHtR ≥ 0.5 | 0.93 (0.91–0.95) | 0.30 (0.26–0.34) | 0.55 | 0.83 | 81 % |
+| Dyslipidemia | WHtR ≥ 0.6 | 0.58 (0.54–0.62) | 0.67 (0.63–0.72) | 0.62 | 0.64 | 45 % |
+| Hypertension | AgeSex+OMRI, p ≥ 2021–2023 prevalence | 0.77 (0.74–0.80) | 0.69 (0.66–0.71) | 0.70 | 0.76 | 54 % |
+| Hypertension | AgeSex+BMI, p ≥ 2021–2023 prevalence | 0.76 (0.73–0.78) | 0.69 (0.66–0.72) | 0.70 | 0.75 | 53 % |
 | Hypertension | AgeSex+WHtR, p ≥ 2021–2023 prevalence | 0.76 (0.73–0.78) | 0.69 (0.66–0.71) | 0.69 | 0.75 | 53 % |
-| Hypertension | OMRI-Anthro ≥ 50 | 0.62 (0.60–0.65) | 0.59 (0.56–0.62) | 0.59 | 0.62 | 51 % |
+| Hypertension | OMRI-Anthro ≥ 50 | 0.62 (0.59–0.65) | 0.59 (0.56–0.62) | 0.59 | 0.62 | 51 % |
 | Hypertension | OMRI-Anthro ≥ 75 | 0.33 (0.31–0.36) | 0.78 (0.76–0.81) | 0.59 | 0.56 | 27 % |
 | Hypertension | BMI ≥ 25 | 0.83 (0.81–0.84) | 0.37 (0.34–0.40) | 0.55 | 0.69 | 73 % |
-| Hypertension | BMI ≥ 30 | 0.52 (0.50–0.55) | 0.69 (0.67–0.71) | 0.61 | 0.61 | 41 % |
+| Hypertension | BMI ≥ 30 | 0.52 (0.50–0.55) | 0.69 (0.66–0.72) | 0.61 | 0.61 | 41 % |
 | Hypertension | WHtR ≥ 0.5 | 0.93 (0.91–0.94) | 0.27 (0.24–0.30) | 0.54 | 0.79 | 83 % |
-| Hypertension | WHtR ≥ 0.6 | 0.61 (0.58–0.64) | 0.68 (0.65–0.70) | 0.64 | 0.65 | 46 % |
+| Hypertension | WHtR ≥ 0.6 | 0.61 (0.58–0.64) | 0.68 (0.65–0.71) | 0.64 | 0.65 | 46 % |
 
 ## 6. Normal-BMI subgroup (18.5 ≤ BMI < 25 kg/m²)
 
@@ -280,21 +282,21 @@ Pure scores (no age/sex model). Source: `stage2_2021_normal_bmi_auc.csv`, `stage
 
 | Endpoint | Cohort | n (events) | OMRI-Anthro | BMI | WHtR | WHR | ABSI |
 |---|---|---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 2021–2023 | 760 (114) | 0.726 (0.672–0.771) | 0.494 (0.426–0.564) | 0.597 (0.545–0.654) | 0.620 | 0.625 |
-| HOMA-IR ≥ 2.5 | 2017–2020 | 941 (170) | 0.687 (0.612–0.762) | 0.641 (0.573–0.715) | 0.669 (0.606–0.741) | 0.658 | 0.623 |
-| Non-waist MetS (≥ 2 of 4) | 2021–2023 | 762 (245) | 0.657 (0.613–0.705) | 0.574 (0.519–0.635) | 0.777 (0.732–0.817) | 0.776 | 0.785 |
-| Non-waist MetS (≥ 2 of 4) | 2017–2020 | 878 (291) | 0.646 (0.570–0.727) | 0.612 (0.540–0.676) | 0.761 (0.704–0.813) | 0.792 | 0.784 |
-| Dysglycemia | 2021–2023 | 1,497 (366) | 0.596 (0.560–0.628) | 0.546 (0.519–0.580) | 0.706 (0.666–0.744) | 0.734 | 0.731 |
-| Dysglycemia | 2017–2020 | 1,999 (567) | 0.561 (0.513–0.603) | 0.572 (0.528–0.615) | 0.711 (0.674–0.748) | 0.723 | 0.718 |
-| Dyslipidemia | 2021–2023 | 770 (254) | 0.656 (0.608–0.710) | 0.551 (0.512–0.589) | 0.711 (0.674–0.748) | 0.675 | 0.703 |
-| Dyslipidemia | 2017–2020 | 946 (280) | 0.650 (0.576–0.714) | 0.562 (0.512–0.615) | 0.717 (0.654–0.771) | 0.716 | 0.740 |
+| HOMA-IR ≥ 2.5 | 2021–2023 | 760 (114) | 0.726 (0.673–0.779) | 0.494 (0.415–0.573) | 0.597 (0.541–0.654) | 0.620 | 0.625 |
+| HOMA-IR ≥ 2.5 | 2017–2020 | 941 (170) | 0.687 (0.602–0.772) | 0.641 (0.563–0.720) | 0.669 (0.591–0.747) | 0.658 | 0.623 |
+| Non-waist MetS (≥ 2 of 4) | 2021–2023 | 762 (245) | 0.657 (0.606–0.709) | 0.574 (0.504–0.645) | 0.777 (0.727–0.826) | 0.776 | 0.785 |
+| Non-waist MetS (≥ 2 of 4) | 2017–2020 | 878 (291) | 0.646 (0.562–0.729) | 0.612 (0.543–0.681) | 0.761 (0.702–0.819) | 0.792 | 0.784 |
+| Dysglycemia | 2021–2023 | 1,497 (366) | 0.596 (0.557–0.635) | 0.546 (0.514–0.579) | 0.706 (0.661–0.750) | 0.734 | 0.731 |
+| Dysglycemia | 2017–2020 | 1,999 (567) | 0.561 (0.513–0.609) | 0.572 (0.522–0.622) | 0.711 (0.669–0.753) | 0.723 | 0.718 |
+| Dyslipidemia | 2021–2023 | 770 (254) | 0.656 (0.599–0.713) | 0.551 (0.508–0.595) | 0.711 (0.669–0.753) | 0.675 | 0.703 |
+| Dyslipidemia | 2017–2020 | 946 (280) | 0.650 (0.578–0.722) | 0.562 (0.512–0.613) | 0.717 (0.656–0.777) | 0.716 | 0.740 |
 
 **Nested check, 2021–2023** (`nested_cv_normal_bmi.csv`; A = frozen spec applied in-sample, C = fully nested, PSU-grouped out-of-fold; BMI and WHtR have no fitted parameters):
 
 | Endpoint | n (events) | OMRI-Anthro A. apparent | OMRI-Anthro C. nested | BMI | WHtR |
 |---|---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | 760 (114) | 0.726 (0.677–0.771) | 0.726 (0.680–0.773) | 0.494 (0.421–0.566) | 0.597 (0.541–0.655) |
-| Non-waist MetS (≥ 2 of 4) | 762 (245) | 0.657 (0.614–0.705) | 0.660 (0.614–0.709) | 0.574 (0.517–0.635) | 0.777 (0.732–0.816) |
+| HOMA-IR ≥ 2.5 | 760 (114) | 0.726 (0.674–0.778) | 0.726 (0.676–0.777) | 0.494 (0.415–0.573) | 0.597 (0.539–0.656) |
+| Non-waist MetS (≥ 2 of 4) | 762 (245) | 0.657 (0.606–0.708) | 0.660 (0.606–0.713) | 0.574 (0.505–0.644) | 0.777 (0.728–0.825) |
 
 **Odds ratio per SD of Z-OMRI (Age × Sex-adjusted), normal-BMI, re-estimated in each cohort** (`stage2_*_normal_bmi_quartiles.csv`; these are associations, not frozen-model validation):
 
@@ -322,8 +324,8 @@ Pure scores (no age/sex model). Source: `stage2_2021_normal_bmi_auc.csv`, `stage
 | 2021–2023 | (c) prevalence non-waist MetS: Taylor SE vs Rao-Wu bootstrap SE (exact enumeration of all 32768 replicates) | 0.01711 vs 0.01726 (ratio 1.009) |
 | 2021–2023 | (c) prevalence hypertension: Taylor SE vs Rao-Wu bootstrap SE (exact enumeration of all 32768 replicates) | 0.01076 vs 0.01084 (ratio 1.008) |
 | 2021–2023 | (d) logit coefficient of BMI for non-waist MetS: Taylor SE vs bootstrap SE (B=500) | 0.00923 vs 0.00936 (ratio 1.014); design df 15 |
-| 2021–2023 | (e) same seed, two runs: identical percentile CI | True |
-| 2021–2023 | (e) AUC(BMI) for non-waist MetS: Monte Carlo SD of 95% CI limits over 20 seeds (B=500) | AUC 0.6897; lower limit SD 0.0011 (range 0.6642-0.6680); upper limit SD 0.0009 (range 0.7086-0.7118) |
+| 2021–2023 | (e) same seed, two runs: identical 95% CI (design-based t interval since remediation R1) | True |
+| 2021–2023 | (e) AUC(BMI) for non-waist MetS: Monte Carlo SD of 95% CI limits (design-based t interval, R1) over 20 seeds (B=500) | AUC 0.6897; lower limit SD 0.0007 (range 0.6626-0.6654); upper limit SD 0.0007 (range 0.7139-0.7168) |
 | 2017–2020 | (a) every replicate is a union of whole PSUs, m_h = n_h - 1 draws per stratum | True |
 | 2017–2020 | (b) mean replicate total weight / full-sample total (B=300) | 1.0 |
 | 2017–2020 | (b) same without the n_h/m_h rescaling (pre-D11 behaviour) | 0.5094 |
@@ -331,8 +333,8 @@ Pure scores (no age/sex model). Source: `stage2_2021_normal_bmi_auc.csv`, `stage
 | 2017–2020 | (c) prevalence non-waist MetS: Taylor SE vs Rao-Wu bootstrap SE (Monte Carlo, B=20000) | 0.01338 vs 0.01341 (ratio 1.002) |
 | 2017–2020 | (c) prevalence hypertension: Taylor SE vs Rao-Wu bootstrap SE (Monte Carlo, B=20000) | 0.01296 vs 0.01298 (ratio 1.001) |
 | 2017–2020 | (d) logit coefficient of BMI for non-waist MetS: Taylor SE vs bootstrap SE (B=500) | 0.01152 vs 0.01189 (ratio 1.032); design df 25 |
-| 2017–2020 | (e) same seed, two runs: identical percentile CI | True |
-| 2017–2020 | (e) AUC(BMI) for non-waist MetS: Monte Carlo SD of 95% CI limits over 20 seeds (B=500) | AUC 0.6968; lower limit SD 0.0016 (range 0.6668-0.6734); upper limit SD 0.0014 (range 0.7228-0.7280) |
+| 2017–2020 | (e) same seed, two runs: identical 95% CI (design-based t interval since remediation R1) | True |
+| 2017–2020 | (e) AUC(BMI) for non-waist MetS: Monte Carlo SD of 95% CI limits (design-based t interval, R1) over 20 seeds (B=500) | AUC 0.6968; lower limit SD 0.0008 (range 0.6651-0.6684); upper limit SD 0.0008 (range 0.7252-0.7285) |
 
 ### 7.2 Phase 2 coefficient stability (B = 500, 2021–2023)
 
@@ -397,20 +399,20 @@ The 'before' values are from the preserved Part 1 outputs (no n_h/m_h rescaling)
 
 | Endpoint | Comparison | Difference | 95 % CI before D11 | 95 % CI after D11 |
 |---|---|---|---|---|
-| HOMA-IR ≥ 2.5 | OMRI − BMI | +0.0116 | (-0.0026, +0.0265) | (-0.0015, +0.0254) |
-| HOMA-IR ≥ 2.5 | OMRI − WHtR | +0.0034 | (-0.0048, +0.0119) | (-0.0041, +0.0114) |
-| Non-waist MetS (≥ 2 of 4) | OMRI − BMI | +0.0124 | (+0.0033, +0.0205) | (+0.0038, +0.0204) |
-| Non-waist MetS (≥ 2 of 4) | OMRI − WHtR | +0.0063 | (+0.0005, +0.0119) | (+0.0005, +0.0113) |
-| Full MetS (≥ 3 of 5) | OMRI − BMI | +0.0179 | (+0.0088, +0.0262) | (+0.0094, +0.0259) |
-| Full MetS (≥ 3 of 5) | OMRI − WHtR | +0.0084 | (+0.0021, +0.0140) | (+0.0024, +0.0137) |
-| Dysglycemia | OMRI − BMI | +0.0079 | (+0.0008, +0.0157) | (+0.0011, +0.0156) |
-| Dysglycemia | OMRI − WHtR | +0.0023 | (-0.0016, +0.0067) | (-0.0017, +0.0067) |
-| Diabetes | OMRI − BMI | +0.0186 | (+0.0107, +0.0264) | (+0.0105, +0.0264) |
-| Diabetes | OMRI − WHtR | +0.0081 | (+0.0019, +0.0143) | (+0.0018, +0.0143) |
-| Dyslipidemia | OMRI − BMI | +0.0150 | (+0.0025, +0.0238) | (+0.0041, +0.0245) |
-| Dyslipidemia | OMRI − WHtR | +0.0033 | (-0.0034, +0.0094) | (-0.0030, +0.0095) |
-| Hypertension | OMRI − BMI | +0.0053 | (+0.0017, +0.0086) | (+0.0016, +0.0083) |
-| Hypertension | OMRI − WHtR | +0.0019 | (-0.0013, +0.0049) | (-0.0014, +0.0048) |
+| HOMA-IR ≥ 2.5 | OMRI − BMI | +0.0116 | (-0.0026, +0.0265) | (-0.0025, +0.0258) |
+| HOMA-IR ≥ 2.5 | OMRI − WHtR | +0.0034 | (-0.0048, +0.0119) | (-0.0049, +0.0117) |
+| Non-waist MetS (≥ 2 of 4) | OMRI − BMI | +0.0124 | (+0.0033, +0.0205) | (+0.0033, +0.0215) |
+| Non-waist MetS (≥ 2 of 4) | OMRI − WHtR | +0.0063 | (+0.0005, +0.0119) | (+0.0004, +0.0123) |
+| Full MetS (≥ 3 of 5) | OMRI − BMI | +0.0179 | (+0.0088, +0.0262) | (+0.0087, +0.0272) |
+| Full MetS (≥ 3 of 5) | OMRI − WHtR | +0.0084 | (+0.0021, +0.0140) | (+0.0022, +0.0146) |
+| Dysglycemia | OMRI − BMI | +0.0079 | (+0.0008, +0.0157) | (+0.0003, +0.0156) |
+| Dysglycemia | OMRI − WHtR | +0.0023 | (-0.0016, +0.0067) | (-0.0022, +0.0068) |
+| Diabetes | OMRI − BMI | +0.0186 | (+0.0107, +0.0264) | (+0.0101, +0.0272) |
+| Diabetes | OMRI − WHtR | +0.0081 | (+0.0019, +0.0143) | (+0.0016, +0.0146) |
+| Dyslipidemia | OMRI − BMI | +0.0150 | (+0.0025, +0.0238) | (+0.0042, +0.0258) |
+| Dyslipidemia | OMRI − WHtR | +0.0033 | (-0.0034, +0.0094) | (-0.0033, +0.0100) |
+| Hypertension | OMRI − BMI | +0.0053 | (+0.0017, +0.0086) | (+0.0016, +0.0090) |
+| Hypertension | OMRI − WHtR | +0.0019 | (-0.0013, +0.0049) | (-0.0017, +0.0054) |
 
 ### 8.4 Design-df reference for bootstrap tests (D12)
 
@@ -457,17 +459,17 @@ In 2021–2023, the zero correlations of ε_W with the other two residuals hold 
 
 ## 9. Analyses not completed
 
-The raw NHANES files **were available**, and every analysis listed above was executed on them. The following were **not** run. None of them was blocked by missing raw NHANES data; each is either outside the repair scope or needs data that NHANES does not provide.
+The raw NHANES files **were available**, and every analysis listed above was executed on them. The following were **not** run, except the two marked Done (added by the 2026-12-10 remediation). None of them was blocked by missing raw NHANES data; each is either outside the repair scope or needs data that NHANES does not provide.
 
 | Analysis | Status | What it needs |
 |---|---|---|
 | Validation in an independent (non-NHANES, non-US) population | Not possible here | External cohort data |
 | Prospective outcomes (incident diabetes, CVD, mortality) | Not possible here | Longitudinal data, e.g. NHANES–NDI linkage |
-| Cross-cycle laboratory assay comparability | Not done | Review of CDC laboratory documentation |
+| Cross-cycle laboratory assay comparability | Done (remediation R3): see `audit/OMRI_LAB_ASSAY_COMPARABILITY.md` | HDL-C and insulin comparability not verifiable from CDC/NCHS documentation |
 | Decision-curve analysis | Not done | Feasible with current data; a defined clinical decision |
 | Calibration and AUC by race/ethnicity | Not done | Feasible with current data (`RIDRETH3`) |
 | Bootstrap that refits the models in each replicate | Not done | Feasible; adds derivation uncertainty to the CIs |
-| Lipid-medication routing sensitivity (C13) | Not done | Feasible; changes an outcome definition, so needs the authors' decision |
+| Lipid-medication routing sensitivity (C13) | Done (remediation R2): see `audit/OMRI_CHOLESTEROL_ROUTING_REMEDIATION.md` | Individual-level item equivalence not verifiable (2021–2023 lacks BPQ060/BPQ090D) |
 | Adopting a recalibrated OMRI-Clinical | Evaluated (§4.3), not applied | The authors' decision; a further cohort to validate it |
 
 ## 10. Source files
@@ -475,28 +477,28 @@ The raw NHANES files **were available**, and every analysis listed above was exe
 | Key | Path | SHA-256 |
 |---|---|---|
 | part6/design.csv | `audit/part6_outputs/design.csv` | `b02ebbe83c7a8ca2…` |
-| nested_cv_auc.csv | `NHANES_2021_2023_phase3/nested_cv_auc.csv` | `9551b7dc04d6bbad…` |
-| nested_cv_auc_differences.csv | `NHANES_2021_2023_phase3/nested_cv_auc_differences.csv` | `cf842fc802ac0a1d…` |
+| nested_cv_auc.csv | `NHANES_2021_2023_phase3/nested_cv_auc.csv` | `45dce02b70f5095e…` |
+| nested_cv_auc_differences.csv | `NHANES_2021_2023_phase3/nested_cv_auc_differences.csv` | `b002fa0f3b75503b…` |
 | nested_cv_calibration.csv | `NHANES_2021_2023_phase3/nested_cv_calibration.csv` | `e802fe0c3027d23e…` |
-| nested_cv_normal_bmi.csv | `NHANES_2021_2023_phase3/nested_cv_normal_bmi.csv` | `93d7a09ceacae662…` |
+| nested_cv_normal_bmi.csv | `NHANES_2021_2023_phase3/nested_cv_normal_bmi.csv` | `9041f9046415043a…` |
 | nested_cv_repeated_folds.csv | `NHANES_2021_2023_phase3/nested_cv_repeated_folds.csv` | `04a057d8cd77daa2…` |
 | nested_cv_fold_parameters.csv | `NHANES_2021_2023_phase3/nested_cv_fold_parameters.csv` | `7b7f4579c34595e0…` |
-| stage3_frozen_validation_metrics.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_metrics.csv` | `559729d058cd576f…` |
-| stage3_external_validation_auc.csv | `NHANES_2021_2023_phase3/stage3_external_validation_auc.csv` | `5af6c835aba668c2…` |
-| stage3_external_transported_auc_differences.csv | `NHANES_2021_2023_phase3/stage3_external_transported_auc_differences.csv` | `a99828550b351b41…` |
-| stage3_frozen_validation_nri_idi.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_nri_idi.csv` | `2ea73371f9775228…` |
-| stage3_frozen_validation_thresholds.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_thresholds.csv` | `613d3718716471d1…` |
-| omri_clinical_calibration_metrics.csv | `NHANES_2021_2023_phase3/omri_clinical_calibration_metrics.csv` | `076c943d2c768ba3…` |
-| omri_clinical_calibration_deciles.csv | `NHANES_2021_2023_phase3/omri_clinical_calibration_deciles.csv` | `53a1e397392ca435…` |
-| omri_clinical_calibration_subgroups.csv | `NHANES_2021_2023_phase3/omri_clinical_calibration_subgroups.csv` | `7fc051e7d835cfad…` |
+| stage3_frozen_validation_metrics.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_metrics.csv` | `18acc29f1b3f3cfa…` |
+| stage3_external_validation_auc.csv | `NHANES_2021_2023_phase3/stage3_external_validation_auc.csv` | `9afaf61a324ba5ab…` |
+| stage3_external_transported_auc_differences.csv | `NHANES_2021_2023_phase3/stage3_external_transported_auc_differences.csv` | `d37943250a64a235…` |
+| stage3_frozen_validation_nri_idi.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_nri_idi.csv` | `eae6a13242ab42f8…` |
+| stage3_frozen_validation_thresholds.csv | `NHANES_2021_2023_phase3/stage3_frozen_validation_thresholds.csv` | `7f9511dfa96e5722…` |
+| omri_clinical_calibration_metrics.csv | `NHANES_2021_2023_phase3/omri_clinical_calibration_metrics.csv` | `fc596ae36fbc6892…` |
+| omri_clinical_calibration_deciles.csv | `NHANES_2021_2023_phase3/omri_clinical_calibration_deciles.csv` | `4b6982f2d4c3fed2…` |
+| omri_clinical_calibration_subgroups.csv | `NHANES_2021_2023_phase3/omri_clinical_calibration_subgroups.csv` | `ad9c4e373a9ab9ee…` |
 | omri_clinical_recalibration_evaluation.csv | `NHANES_2021_2023_phase3/omri_clinical_recalibration_evaluation.csv` | `ddb1c63b4aa43529…` |
-| stage2_2021_normal_bmi_auc.csv | `NHANES_2021_2023_phase3/stage2_2021_normal_bmi_auc.csv` | `b1bc0fa37eb61617…` |
-| stage2_2017_normal_bmi_auc.csv | `NHANES_2021_2023_phase3/stage2_2017_normal_bmi_auc.csv` | `801edc92857fa391…` |
+| stage2_2021_normal_bmi_auc.csv | `NHANES_2021_2023_phase3/stage2_2021_normal_bmi_auc.csv` | `74c5c39b738d0f9b…` |
+| stage2_2017_normal_bmi_auc.csv | `NHANES_2021_2023_phase3/stage2_2017_normal_bmi_auc.csv` | `088159c84e865bac…` |
 | stage2_2021_normal_bmi_quartiles.csv | `NHANES_2021_2023_phase3/stage2_2021_normal_bmi_quartiles.csv` | `214d574ec8b9c95f…` |
 | stage2_2017_normal_bmi_quartiles.csv | `NHANES_2021_2023_phase3/stage2_2017_normal_bmi_quartiles.csv` | `d2dd8d410f0bef67…` |
 | interpretation_checks.csv | `NHANES_2021_2023_phase3/interpretation_checks.csv` | `d0957b33f727df2b…` |
-| phase2/bootstrap_metabolic_stability.csv | `NHANES_2021_2023_phase2/bootstrap_metabolic_stability.csv` | `19e1fbc27f09ca9a…` |
-| phase2/bootstrap_allometric_stability.csv | `NHANES_2021_2023_phase2/bootstrap_allometric_stability.csv` | `88db5446229570d6…` |
-| part6/bootstrap_checks.csv | `audit/part6_outputs/bootstrap_checks.csv` | `c4a44dfbf9cd3a27…` |
+| phase2/bootstrap_metabolic_stability.csv | `NHANES_2021_2023_phase2/bootstrap_metabolic_stability.csv` | `2bb46890b7105866…` |
+| phase2/bootstrap_allometric_stability.csv | `NHANES_2021_2023_phase2/bootstrap_allometric_stability.csv` | `df300a31c2f1cb68…` |
+| part6/bootstrap_checks.csv | `audit/part6_outputs/bootstrap_checks.csv` | `903bdd561b203742…` |
 | part6/pregnancy_sensitivity.csv | `audit/part6_outputs/pregnancy_sensitivity.csv` | `02eabb1b0a8013f6…` |
 | repaired_outputs (pre-D11)/stage3_external_transported_auc_differences.csv | `audit/repaired_outputs/NHANES_2021_2023_phase3/stage3_external_transported_auc_differences.csv` | `d1e5415b742339f6…` |

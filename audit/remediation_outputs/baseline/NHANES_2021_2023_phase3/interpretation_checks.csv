@@ -1,0 +1,29 @@
+cohort,check,item,value
+2021_2023,residual linear r,z_eps_W vs z_eps_WC_W,3.702811639144054e-12
+2021_2023,residual linear r,z_eps_W vs z_eps_HC_W,2.442859465390826e-12
+2021_2023,residual linear r,z_eps_WC_W vs z_eps_HC_W,-0.01912313251606394
+2021_2023,residual r of absolute values,z_eps_W vs z_eps_WC_W,0.06202774446111175
+2021_2023,residual r of absolute values,z_eps_W vs z_eps_HC_W,0.11679045748849548
+2021_2023,residual r of absolute values,z_eps_WC_W vs z_eps_HC_W,0.0718204007121984
+2021_2023,OMRI-Anthro band weighted share,"[0,25)",0.26284746491033484
+2021_2023,OMRI-Anthro band weighted share,"[25,50)",0.242916278241488
+2021_2023,OMRI-Anthro band weighted share,"[50,75)",0.23532926998966172
+2021_2023,OMRI-Anthro band weighted share,"[75,100)",0.2589069868585156
+2021_2023,Z_OMRI shape,weighted skewness,0.10579391453867175
+2021_2023,Z_OMRI shape,weighted kurtosis,2.743821605881822
+2021_2023,age top-code (RIDAGEYR = 80),n,288.0
+2021_2023,age top-code (RIDAGEYR = 80),weighted share,0.04035561629730451
+2017_2020,residual linear r,z_eps_W vs z_eps_WC_W,0.012308322917098187
+2017_2020,residual linear r,z_eps_W vs z_eps_HC_W,0.019372718202021397
+2017_2020,residual linear r,z_eps_WC_W vs z_eps_HC_W,-0.001698972590351792
+2017_2020,residual r of absolute values,z_eps_W vs z_eps_WC_W,0.08498752612068321
+2017_2020,residual r of absolute values,z_eps_W vs z_eps_HC_W,0.10924280691124699
+2017_2020,residual r of absolute values,z_eps_WC_W vs z_eps_HC_W,0.08175922411238372
+2017_2020,OMRI-Anthro band weighted share,"[0,25)",0.24719040383882235
+2017_2020,OMRI-Anthro band weighted share,"[25,50)",0.24333481181840014
+2017_2020,OMRI-Anthro band weighted share,"[50,75)",0.23994593682252066
+2017_2020,OMRI-Anthro band weighted share,"[75,100)",0.26952884752025696
+2017_2020,Z_OMRI shape,weighted skewness,0.09143370097371815
+2017_2020,Z_OMRI shape,weighted kurtosis,2.7693701160514657
+2017_2020,age top-code (RIDAGEYR = 80),n,476.0
+2017_2020,age top-code (RIDAGEYR = 80),weighted share,0.039289798414347224
