@@ -1,0 +1,13 @@
+endpoint,definition,n,OR_per_SD_Z_OMRI,ci_low,ci_high,design_df,method
+Hypertension,B1 original,5835,1.9228776163495114,1.8017453589245431,2.052153657087804,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Hypertension,B1s strict unknown,5832,1.9218753616889905,1.8015703146289972,2.050214124796913,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Hypertension,B3 measurement only,5804,1.5431246040572317,1.4580317176637143,1.6331836370901254,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Hypertension,B4 untreated only,4069,1.6478088358721104,1.5065159571625566,1.8023532685921726,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Non-waist MetS,B1 original,2731,2.660255162165398,2.331213784391448,3.035739396880348,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Non-waist MetS,B1s strict unknown,2731,2.660255162165398,2.331213784391448,3.035739396880348,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Non-waist MetS,B3 measurement only,2731,2.4588209967569306,2.1958545185244254,2.7532792555653525,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Non-waist MetS,B4 untreated only,1924,2.4725244184914055,2.088520937502736,2.9271322543436327,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Full MetS,B1 original,2731,4.342647363291819,3.6892402849086445,5.111780384446381,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Full MetS,B1s strict unknown,2731,4.342647363291819,3.6892402849086445,5.111780384446381,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Full MetS,B3 measurement only,2731,4.03991913574784,3.441466392515064,4.742439635289895,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"
+Full MetS,B4 untreated only,1924,4.027318967909524,3.300987363748917,4.913468693458931,15,"survey logit, Taylor SE, t(design df); age x sex adjusted; 2021-2023"

@@ -1,0 +1,57 @@
+cycle,endpoint,group,n,events,non_events,fraction_of_strata_with_2_psus_represented,reliability
+2021_2023,Non-waist MetS,All adults,2731,1460,1271,1.0,adequate
+2021_2023,Non-waist MetS,Mexican American,209,113,96,0.7333333333333333,limited
+2021_2023,Non-waist MetS,Other Hispanic,273,132,141,0.8666666666666667,adequate
+2021_2023,Non-waist MetS,Non-Hispanic White,1670,901,769,1.0,adequate
+2021_2023,Non-waist MetS,Non-Hispanic Black,263,154,109,0.8666666666666667,adequate
+2021_2023,Non-waist MetS,Non-Hispanic Asian,152,79,73,0.6666666666666666,limited
+2021_2023,Non-waist MetS,"Other race, incl. multiracial",164,81,83,0.8666666666666667,limited
+2021_2023,Full MetS,All adults,2731,1248,1483,1.0,adequate
+2021_2023,Full MetS,Mexican American,209,93,116,0.7333333333333333,limited
+2021_2023,Full MetS,Other Hispanic,273,114,159,0.8666666666666667,adequate
+2021_2023,Full MetS,Non-Hispanic White,1670,786,884,1.0,adequate
+2021_2023,Full MetS,Non-Hispanic Black,263,129,134,0.8666666666666667,adequate
+2021_2023,Full MetS,Non-Hispanic Asian,152,57,95,0.6666666666666666,limited
+2021_2023,Full MetS,"Other race, incl. multiracial",164,69,95,0.8666666666666667,limited
+2021_2023,Diabetes,All adults,5621,938,4683,1.0,adequate
+2021_2023,Diabetes,Mexican American,407,82,325,0.9333333333333333,limited
+2021_2023,Diabetes,Other Hispanic,588,101,487,1.0,adequate
+2021_2023,Diabetes,Non-Hispanic White,3318,489,2829,1.0,adequate
+2021_2023,Diabetes,Non-Hispanic Black,633,151,482,0.9333333333333333,adequate
+2021_2023,Diabetes,Non-Hispanic Asian,308,48,260,0.8666666666666667,limited
+2021_2023,Diabetes,"Other race, incl. multiracial",367,67,300,1.0,limited
+2021_2023,Hypertension,All adults,5835,3088,2747,1.0,adequate
+2021_2023,Hypertension,Mexican American,412,173,239,0.9333333333333333,adequate
+2021_2023,Hypertension,Other Hispanic,596,273,323,1.0,adequate
+2021_2023,Hypertension,Non-Hispanic White,3433,1847,1586,1.0,adequate
+2021_2023,Hypertension,Non-Hispanic Black,683,441,242,0.9333333333333333,adequate
+2021_2023,Hypertension,Non-Hispanic Asian,327,153,174,0.8666666666666667,adequate
+2021_2023,Hypertension,"Other race, incl. multiracial",384,201,183,1.0,adequate
+2017_2020,Non-waist MetS,All adults,3413,1907,1506,1.0,adequate
+2017_2020,Non-waist MetS,Mexican American,438,237,201,0.6666666666666666,adequate
+2017_2020,Non-waist MetS,Other Hispanic,344,205,139,0.9583333333333334,adequate
+2017_2020,Non-waist MetS,Non-Hispanic White,1183,678,505,1.0,adequate
+2017_2020,Non-waist MetS,Non-Hispanic Black,847,468,379,0.875,adequate
+2017_2020,Non-waist MetS,Non-Hispanic Asian,413,221,192,0.8333333333333334,adequate
+2017_2020,Non-waist MetS,"Other race, incl. multiracial",188,98,90,0.9583333333333334,limited
+2017_2020,Full MetS,All adults,3413,1613,1800,1.0,adequate
+2017_2020,Full MetS,Mexican American,438,208,230,0.6666666666666666,adequate
+2017_2020,Full MetS,Other Hispanic,344,174,170,0.9583333333333334,adequate
+2017_2020,Full MetS,Non-Hispanic White,1183,585,598,1.0,adequate
+2017_2020,Full MetS,Non-Hispanic Black,847,400,447,0.875,adequate
+2017_2020,Full MetS,Non-Hispanic Asian,413,157,256,0.8333333333333334,adequate
+2017_2020,Full MetS,"Other race, incl. multiracial",188,89,99,0.9583333333333334,limited
+2017_2020,Diabetes,All adults,7999,1520,6479,1.0,adequate
+2017_2020,Diabetes,Mexican American,971,205,766,0.7916666666666666,adequate
+2017_2020,Diabetes,Other Hispanic,829,164,665,0.9583333333333334,adequate
+2017_2020,Diabetes,Non-Hispanic White,2816,448,2368,1.0,adequate
+2017_2020,Diabetes,Non-Hispanic Black,2038,442,1596,1.0,adequate
+2017_2020,Diabetes,Non-Hispanic Asian,961,181,780,0.9583333333333334,adequate
+2017_2020,Diabetes,"Other race, incl. multiracial",384,80,304,1.0,limited
+2017_2020,Hypertension,All adults,7856,4301,3555,1.0,adequate
+2017_2020,Hypertension,Mexican American,892,387,505,0.7916666666666666,adequate
+2017_2020,Hypertension,Other Hispanic,782,390,392,0.9583333333333334,adequate
+2017_2020,Hypertension,Non-Hispanic White,2787,1535,1252,1.0,adequate
+2017_2020,Hypertension,Non-Hispanic Black,2082,1343,739,1.0,adequate
+2017_2020,Hypertension,Non-Hispanic Asian,929,454,475,0.9583333333333334,adequate
+2017_2020,Hypertension,"Other race, incl. multiracial",384,192,192,1.0,adequate

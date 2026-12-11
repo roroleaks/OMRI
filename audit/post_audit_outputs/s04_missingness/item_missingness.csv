@@ -1,0 +1,25 @@
+cycle,population,variable,n,n_missing,pct_missing,comment_codes_among_missing
+2021_2023,eligible adults,BMXWT,6296,89.0,1.4135959339263025,no comment recorded: 60; Could not obtain: 29
+2021_2023,eligible adults,BMXHT,6296,75.0,1.1912325285895806,no comment recorded: 53; Could not obtain: 22
+2021_2023,eligible adults,BMXWAIST,6296,313.0,4.97141041931385,Could not obtain: 255; no comment recorded: 58
+2021_2023,eligible adults,BMXHIP,6296,373.0,5.924396442185515,Could not obtain: 315; no comment recorded: 58
+2021_2023,excluded adults,number of body measures missing,398,,,1 missing: 92; 2 missing: 221; 3 missing: 24; 4 missing: 61
+2021_2023,excluded adults,missingness pattern,398,,,WAIST+HIP: 218; HIP: 68; WT+HT+WAIST+HIP: 61; WT+WAIST+HIP: 18; WAIST: 10; WT: 8; HT: 6; HT+WAIST+HIP: 6; WT+HIP: 1; HT+HIP: 1; WT+HT: 1
+2021_2023,cohort members with positive WT_PHLEB,LBXGH (HbA1c),5644,25.0,0.4429482636428065,
+2021_2023,cohort members with positive WT_PHLEB,LBDHDD (HDL cholesterol),5644,286.0,5.067328136073707,
+2021_2023,cohort members with positive WT_FAST,LBXGLU (Fasting glucose),2887,0.0,0.0,
+2021_2023,cohort members with positive WT_FAST,TRIG (Triglycerides),2887,115.0,3.98337374437132,
+2021_2023,cohort members with positive WT_FAST,LBXIN (Fasting insulin),2887,141.0,4.883962590924836,
+2021_2023,cohort members with positive WT_MEC,SBP (Systolic BP (mean of readings)),5898,94.0,1.5937605968124788,
+2017_2020,eligible adults,BMXWT,8878,153.0,1.7233611173687768,no comment recorded: 140; Could not obtain: 13
+2017_2020,eligible adults,BMXHT,8878,160.0,1.8022077044379365,no comment recorded: 133; Could not obtain: 27
+2017_2020,eligible adults,BMXWAIST,8878,503.0,5.665690470826763,Could not obtain: 351; no comment recorded: 152
+2017_2020,eligible adults,BMXHIP,8878,492.0,5.541788691146655,Could not obtain: 341; no comment recorded: 151
+2017_2020,excluded adults,number of body measures missing,540,,,1 missing: 66; 2 missing: 318; 3 missing: 18; 4 missing: 138
+2017_2020,excluded adults,missingness pattern,540,,,WAIST+HIP: 317; WT+HT+WAIST+HIP: 138; WAIST: 30; HIP: 19; HT: 13; WT+WAIST+HIP: 10; HT+WAIST+HIP: 8; WT: 4; WT+HT: 1
+2017_2020,cohort members with positive WT_PHLEB,LBXGH (HbA1c),8338,385.0,4.617414248021108,
+2017_2020,cohort members with positive WT_PHLEB,LBDHDD (HDL cholesterol),8338,537.0,6.440393379707364,
+2017_2020,cohort members with positive WT_FAST,LBXGLU (Fasting glucose),3745,0.0,0.0,
+2017_2020,cohort members with positive WT_FAST,TRIG (Triglycerides),3745,58.0,1.548731642189586,
+2017_2020,cohort members with positive WT_FAST,LBXIN (Fasting insulin),3745,73.0,1.9492656875834447,
+2017_2020,cohort members with positive WT_MEC,SBP (Systolic BP (mean of readings)),8338,658.0,7.891580714799712,

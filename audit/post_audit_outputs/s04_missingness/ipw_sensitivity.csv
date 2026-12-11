@@ -1,0 +1,213 @@
+cycle,endpoint,weights,metric,estimate,ci_low,ci_high,design_df,models
+2021_2023,HOMA-IR >= 2.5,original weights,prevalence,0.4759440425104661,0.4462904572819453,0.5057682221509107,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,original weights,auc AgeSex+OMRI,0.8252250622197721,0.7996055701678387,0.8508445542717055,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,original weights,auc AgeSex+BMI,0.8101343674895642,0.7899607832437578,0.8303079517353706,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,original weights,auc AgeSex+WHtR,0.8285816828967626,0.8074024064500146,0.8497609593435106,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,original weights,AgeSex+OMRI O_E_ratio,1.0,0.9637025856014724,1.037664539808071,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,original weights,diff OMRI-AgeSex+BMI,0.015090694730207854,-0.003847166611373437,0.034028556071789146,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,original weights,diff OMRI-AgeSex+WHtR,-0.003356620676990496,-0.01123980112477385,0.004526559770792858,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,IPW-adjusted weights,prevalence,0.47629365340981605,0.4468958583905229,0.5058566427442286,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,IPW-adjusted weights,auc AgeSex+OMRI,0.8249571922829128,0.7997618423392432,0.8501525422265823,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,IPW-adjusted weights,auc AgeSex+BMI,0.8096423775341755,0.7896487319761697,0.8296360230921812,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,IPW-adjusted weights,auc AgeSex+WHtR,0.8281094697651524,0.8073110248989063,0.8489079146313986,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0013328016654701,0.9652852195995258,1.038726543546583,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.015314814748737304,-0.0034596791481053234,0.034089308645579935,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,HOMA-IR >= 2.5,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,-0.0031522774822396737,-0.010847370782315374,0.004542815817836027,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,prevalence,0.4770237977997047,0.440232174939788,0.5140664574500278,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,auc AgeSex+OMRI,0.8246264014510984,0.8053227172762699,0.843930085625927,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,auc AgeSex+BMI,0.8000599962320114,0.7838556383548778,0.816264354109145,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,auc AgeSex+WHtR,0.8134250894742071,0.7935595557496459,0.8332906231987683,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,auc OMRI-Clinical v1.1,0.8246264014510984,0.8053227172762699,0.843930085625927,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,v1.1 O_E_ratio,1.0,0.9515108460624483,1.0509601694381203,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,v1.1 calibration_intercept,6.771074220549195e-17,-0.1391962498263294,0.1391962498263295,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,v1.1 calibration_slope,1.0,0.8932856538847909,1.1067143461152091,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,AgeSex+OMRI O_E_ratio,1.0,0.9515108460624483,1.0509601694381203,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,diff OMRI-AgeSex+BMI,0.02456640521908704,0.01646237689556662,0.03267043354260746,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,original weights,diff OMRI-AgeSex+WHtR,0.011201311976891337,0.007125224895135222,0.015277399058647452,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,prevalence,0.4795113333308508,0.4426024751155447,0.516645218499043,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,auc AgeSex+OMRI,0.8252492208669642,0.8056980750703694,0.844800366663559,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,auc AgeSex+BMI,0.8010031779562643,0.7844180056238281,0.8175883502887005,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,auc AgeSex+WHtR,0.8140467819920709,0.7939540701060245,0.8341394938781174,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,auc OMRI-Clinical v1.1,0.8252492208669642,0.8056980750703694,0.844800366663559,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,v1.1 O_E_ratio,1.001209428797428,0.9528441402824891,1.0520296845354846,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,v1.1 calibration_intercept,0.0033997120409418285,-0.13620213970530076,0.14300156378718443,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,v1.1 calibration_slope,0.9986897110969569,0.8928577588098057,1.1045216633841082,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.001209428797428,0.9528441402824891,1.0520296845354846,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.024246042910699872,0.016275201022129506,0.032216884799270235,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Non-waist MetS,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.01120243887489325,0.007120378475685711,0.015284499274100789,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,original weights,prevalence,0.4038609444282346,0.3669058843683304,0.4419398557864845,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,original weights,auc AgeSex+OMRI,0.8616269142614283,0.843881260506244,0.8793725680166127,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,original weights,auc AgeSex+BMI,0.8286944562529094,0.8115938987872687,0.84579501371855,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,original weights,auc AgeSex+WHtR,0.8457384351748333,0.8276184597078283,0.8638584106418382,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,original weights,AgeSex+OMRI O_E_ratio,1.0,0.9437047603122506,1.0596534446526715,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,original weights,diff OMRI-AgeSex+BMI,0.03293245800851896,0.026121557971116753,0.03974335804592117,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,original weights,diff OMRI-AgeSex+WHtR,0.015888479086595075,0.012238878566183492,0.01953807960700666,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,IPW-adjusted weights,prevalence,0.4060693744912994,0.36846629138545295,0.44480709950510205,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,IPW-adjusted weights,auc AgeSex+OMRI,0.8613563492876498,0.8433084313397757,0.8794042672355239,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,IPW-adjusted weights,auc AgeSex+BMI,0.828335481628406,0.8111592026267791,0.8455117606300329,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,IPW-adjusted weights,auc AgeSex+WHtR,0.8453069969374952,0.8270782894291405,0.8635357044458499,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0009589158160377,0.9441633399907692,1.0611709952235733,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.033020867659243835,0.026114443864151717,0.039927291454335954,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Full MetS,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.01604935235015459,0.012331036201686801,0.019767668498622375,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,original weights,prevalence,0.34535580755103334,0.31421365931415984,0.3778837431511039,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,original weights,auc AgeSex+OMRI,0.7886039291522982,0.7687611080122599,0.8084467502923364,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,original weights,auc AgeSex+BMI,0.7774818228200491,0.7580508541282379,0.7969127915118602,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,original weights,auc AgeSex+WHtR,0.7853331828720864,0.7654683791986422,0.8051979865455307,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,original weights,AgeSex+OMRI O_E_ratio,1.0,0.9369642500066669,1.0672765796484598,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,original weights,diff OMRI-AgeSex+BMI,0.011122106332249082,0.004337614976997002,0.017906597687501163,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,original weights,diff OMRI-AgeSex+WHtR,0.0032707462802117337,-0.0010545035466739622,0.00759599610709743,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,IPW-adjusted weights,prevalence,0.3482473091643225,0.31769280403057637,0.38010337112844766,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,IPW-adjusted weights,auc AgeSex+OMRI,0.7883426544540132,0.7681091733930033,0.808576135515023,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,IPW-adjusted weights,auc AgeSex+BMI,0.7771502551396825,0.7572141727521834,0.7970863375271816,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,IPW-adjusted weights,auc AgeSex+WHtR,0.7850328063898493,0.7647297931114869,0.8053358196682117,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0036699878507014,0.9428232271249523,1.0684436016537835,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.011192399314330692,0.004340007314073835,0.018044791314587548,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dysglycemia,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.0033098480641639005,-0.0010679158134982358,0.007687611941826037,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,original weights,prevalence,0.13625411953392486,0.1223388396185728,0.15147899814525956,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,original weights,auc AgeSex+OMRI,0.8114516956396329,0.7931641099917441,0.8297392812875217,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,original weights,auc AgeSex+BMI,0.7872858071679014,0.7659042691510725,0.8086673451847304,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,original weights,auc AgeSex+WHtR,0.8011723133362164,0.7825675399987767,0.8197770866736561,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,original weights,AgeSex+OMRI O_E_ratio,0.9999999999999998,0.9105707101603494,1.098212350608007,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,original weights,diff OMRI-AgeSex+BMI,0.02416588847173151,0.013305412898124399,0.035026364045338626,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,original weights,diff OMRI-AgeSex+WHtR,0.010279382303416518,0.0029853664451332043,0.01757339816169983,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,IPW-adjusted weights,prevalence,0.1377576329362637,0.1240353017836876,0.15273339699928923,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,IPW-adjusted weights,auc AgeSex+OMRI,0.8100752894561912,0.7916921445403678,0.8284584343720146,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,IPW-adjusted weights,auc AgeSex+BMI,0.7861048917579491,0.7647328721863141,0.807476911329584,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,IPW-adjusted weights,auc AgeSex+WHtR,0.7999883695438895,0.7812177154405235,0.8187590236472555,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0049714213545562,0.9165722021044409,1.1018963431582598,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.023970397698242163,0.013304374004954562,0.03463642139152977,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Diabetes,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.010086919912301706,0.002940428115054806,0.017233411709548604,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,original weights,prevalence,0.4736277847486851,0.4419652387081173,0.5055038599315929,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,original weights,auc AgeSex+OMRI,0.7432003959995324,0.7159226313951121,0.7704781606039526,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,original weights,auc AgeSex+BMI,0.7100525928353566,0.6855941743069048,0.7345110113638084,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,original weights,auc AgeSex+WHtR,0.7263366117309499,0.7005840326179509,0.7520891908439489,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,original weights,AgeSex+OMRI O_E_ratio,1.0,0.9508699905793883,1.0516684824501357,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,original weights,diff OMRI-AgeSex+BMI,0.03314780316417576,0.01979138802481329,0.04650421830353823,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,original weights,diff OMRI-AgeSex+WHtR,0.016863784268582482,0.009858690282615944,0.02386887825454902,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,IPW-adjusted weights,prevalence,0.475663725623974,0.4436692201202097,0.5078592538308728,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,IPW-adjusted weights,auc AgeSex+OMRI,0.7432520645282297,0.7158024108227541,0.7707017182337053,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,IPW-adjusted weights,auc AgeSex+BMI,0.710390918660414,0.685263685114885,0.7355181522059431,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,IPW-adjusted weights,auc AgeSex+WHtR,0.7264049529246335,0.7003882947036213,0.7524216111456457,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0001046421605677,0.9510157344781442,1.0517273889479517,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.03286114586781563,0.019779102552697367,0.0459431891829339,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Dyslipidemia,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.0168471116035962,0.009987135785718144,0.023707087421474253,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,original weights,prevalence,0.4732275109875779,0.45068865112021056,0.4958760179666608,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,original weights,auc AgeSex+OMRI,0.791289649101791,0.7788638728308692,0.8037154253727128,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,original weights,auc AgeSex+BMI,0.7908390319614262,0.7781744323552758,0.8035036315675766,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,original weights,auc AgeSex+WHtR,0.7917121867144744,0.7784208716305714,0.8050035017983774,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,original weights,AgeSex+OMRI O_E_ratio,1.0000000000000002,0.957662240199371,1.04420949059432,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,original weights,diff OMRI-AgeSex+BMI,0.00045061714036476186,-0.004970969683935443,0.005872203964664967,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,original weights,diff OMRI-AgeSex+WHtR,-0.0004225376126834046,-0.0038040140778168347,0.0029589388524500254,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,IPW-adjusted weights,prevalence,0.4755034664255612,0.45353214006708265,0.49757003497952507,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,IPW-adjusted weights,auc AgeSex+OMRI,0.7919004403586637,0.7793550876220022,0.8044457930953252,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,IPW-adjusted weights,auc AgeSex+BMI,0.7914974438299387,0.7787460400675404,0.804248847592337,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,IPW-adjusted weights,auc AgeSex+WHtR,0.7923873025453118,0.7790804972320325,0.805694107858591,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.00142889861936,0.9594943917001377,1.045196144620509,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.00040299652872499703,-0.005023215112522717,0.005829208169972711,15,frozen: fitted on 2021-2023 original weights; never refitted
+2021_2023,Hypertension,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,-0.0004868621866480627,-0.0038539451809113862,0.002880220807615261,15,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,original weights,prevalence,0.48532471628498536,0.4554052947206949,0.5153496947614983,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,original weights,auc AgeSex+OMRI,0.820654047878682,0.7954858284538647,0.8458222673034993,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,original weights,auc AgeSex+BMI,0.809011429104553,0.7813363232072149,0.8366865350018912,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,original weights,auc AgeSex+WHtR,0.8172845457208753,0.7945460951523178,0.8400229962894328,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,original weights,AgeSex+OMRI O_E_ratio,0.9918030048350143,0.949159572705403,1.0363623027010997,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,original weights,diff OMRI-AgeSex+BMI,0.011642618774128977,-0.002355302279628357,0.025640539827886312,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,original weights,diff OMRI-AgeSex+WHtR,0.0033695021578067363,-0.004950302205827156,0.011689306521440629,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,IPW-adjusted weights,prevalence,0.48571305872019566,0.4561577287054655,0.5153686484246089,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,IPW-adjusted weights,auc AgeSex+OMRI,0.8199600297233595,0.7949413461275306,0.8449787133191883,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,IPW-adjusted weights,auc AgeSex+BMI,0.8081388163467352,0.7805962154300141,0.8356814172634563,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,IPW-adjusted weights,auc AgeSex+WHtR,0.8163893855890166,0.7939154104412048,0.8388633607368284,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,0.9924521102259827,0.9503537589780984,1.0364153156516376,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.011821213376624229,-0.0023032214203638768,0.025945648173612335,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,HOMA-IR >= 2.5,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.0035706441343428263,-0.004738513693366369,0.011879801962052022,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,prevalence,0.5124470875129261,0.4860935926034736,0.5387315640830703,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,auc AgeSex+OMRI,0.8066801892340014,0.7856133828979648,0.8277469955700381,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,auc AgeSex+BMI,0.794291004372128,0.7713257362611526,0.8172562724831033,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,auc AgeSex+WHtR,0.8003347779451154,0.77719782448858,0.8234717314016509,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,auc OMRI-Clinical v1.1,0.8066801892340014,0.7856133828979648,0.8277469955700381,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,v1.1 O_E_ratio,1.066872893254487,1.0214753402347065,1.1142880552551269,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,v1.1 calibration_intercept,0.1866608902873261,0.05880944789902423,0.31451233267562795,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,v1.1 calibration_slope,0.9200405130891826,0.8172430509411155,1.0228379752372496,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,AgeSex+OMRI O_E_ratio,1.066872893254487,1.0214753402347065,1.1142880552551269,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,diff OMRI-AgeSex+BMI,0.012389184861873459,0.003791895854325992,0.020986473869420926,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,original weights,diff OMRI-AgeSex+WHtR,0.006345411288885994,0.0005700407893834258,0.012120781788388562,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,prevalence,0.514607165075073,0.48814516676214936,0.5409875183140246,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,auc AgeSex+OMRI,0.8074784793303394,0.7869008299402187,0.8280561287204602,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,auc AgeSex+BMI,0.7951244272683062,0.7727536081274774,0.8174952464091351,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,auc AgeSex+WHtR,0.8011457936240108,0.7785721850684876,0.8237194021795341,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,auc OMRI-Clinical v1.1,0.8074784793303394,0.7869008299402187,0.8280561287204602,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,v1.1 O_E_ratio,1.0665631077506814,1.0220234772159216,1.11304376873376,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,v1.1 calibration_intercept,0.187035085333049,0.06057178427363652,0.31349838639246147,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,v1.1 calibration_slope,0.9205207901299423,0.8196930428489679,1.0213485374109166,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0665631077506814,1.0220234772159216,1.11304376873376,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.012354052062033216,0.0038515105232094123,0.02085659360085702,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Non-waist MetS,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.006332685706328611,0.000611978416105146,0.012053392996552077,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,original weights,prevalence,0.4304203831517339,0.40109920059401166,0.46023783426396636,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,original weights,auc AgeSex+OMRI,0.855756436096195,0.8353511101602794,0.8761617620321106,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,original weights,auc AgeSex+BMI,0.8378077044766414,0.8157735887528113,0.8598418202004716,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,original weights,auc AgeSex+WHtR,0.8473468597029011,0.8260877172710248,0.8686060021347775,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,original weights,AgeSex+OMRI O_E_ratio,1.0542121526151118,1.0006231675086155,1.1106711285613111,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,original weights,diff OMRI-AgeSex+BMI,0.01794873161955357,0.009161254274652081,0.026736208964455062,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,original weights,diff OMRI-AgeSex+WHtR,0.008409576393293872,0.0026298039083944074,0.014189348878193335,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,IPW-adjusted weights,prevalence,0.4325838645482517,0.4032553162637609,0.4623926510460266,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,IPW-adjusted weights,auc AgeSex+OMRI,0.8558479251420437,0.8356340654211081,0.8760617848629793,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,IPW-adjusted weights,auc AgeSex+BMI,0.8379303707665626,0.8162078105847119,0.8596529309484133,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,IPW-adjusted weights,auc AgeSex+WHtR,0.8474740488728189,0.8265076775213108,0.8684404202243269,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0545498516178589,1.001949012943538,1.1099121563882572,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.017917554375481037,0.009168991193055155,0.026666117557906918,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Full MetS,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.008373876269224811,0.0026223138300396883,0.014125438708409935,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,original weights,prevalence,0.3528428936167939,0.3359093560404546,0.3701542636578078,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,original weights,auc AgeSex+OMRI,0.7920243404141267,0.7760340242113533,0.8080146566169002,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,original weights,auc AgeSex+BMI,0.7840906975937798,0.7655748075669397,0.8026065876206199,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,original weights,auc AgeSex+WHtR,0.789749066659559,0.7727638915037294,0.8067342418153887,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,original weights,AgeSex+OMRI O_E_ratio,1.0078443528227752,0.9576371685152913,1.060683808974922,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,original weights,diff OMRI-AgeSex+BMI,0.00793364282034692,0.0003751330073895921,0.015492152633304248,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,original weights,diff OMRI-AgeSex+WHtR,0.002275273754567708,-0.002338709664035944,0.00688925717317136,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,IPW-adjusted weights,prevalence,0.3559346160053937,0.33918518594880337,0.3730442345367326,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,IPW-adjusted weights,auc AgeSex+OMRI,0.7920610106529482,0.7763300518681943,0.8077919694377022,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,IPW-adjusted weights,auc AgeSex+BMI,0.784349335794085,0.7661799692297433,0.8025187023584266,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,IPW-adjusted weights,auc AgeSex+WHtR,0.789912867899435,0.7732303196657908,0.8065954161330793,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0116552907303333,0.9616720075575012,1.0642364748268711,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.00771167485886326,0.0002241830871076867,0.015199166630618833,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dysglycemia,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.0021481427535131603,-0.002412853561092142,0.0067091390681184625,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,original weights,prevalence,0.1427438509403047,0.13535032490588209,0.15047096513420471,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,original weights,auc AgeSex+OMRI,0.809967151573702,0.7930606832416045,0.8268736199057996,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,original weights,auc AgeSex+BMI,0.7913459821177773,0.778522711394836,0.8041692528407186,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,original weights,auc AgeSex+WHtR,0.8018619428595225,0.7880276783237905,0.8156962073952545,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,original weights,AgeSex+OMRI O_E_ratio,1.0305777922553296,0.9588981098531071,1.1076156840611253,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,original weights,diff OMRI-AgeSex+BMI,0.018621169455924735,0.009661107053933759,0.027581231857915712,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,original weights,diff OMRI-AgeSex+WHtR,0.008105208714179524,0.0012647937607803712,0.014945623667578676,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,IPW-adjusted weights,prevalence,0.14440040974050564,0.1368484835026994,0.15229555398313452,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,IPW-adjusted weights,auc AgeSex+OMRI,0.809529208625861,0.7928404392005141,0.8262179780512079,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,IPW-adjusted weights,auc AgeSex+BMI,0.791170001774411,0.7784963187510983,0.8038436847977237,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,IPW-adjusted weights,auc AgeSex+WHtR,0.8017441008144245,0.7880527409516724,0.8154354606771765,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0377974025146988,0.9657501476886837,1.1152195536742922,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.018359206851449983,0.00959804837556224,0.027120365327337727,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Diabetes,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.007785107811436487,0.0011368487047765715,0.014433366918096402,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,original weights,prevalence,0.47953815069514916,0.45460488713115815,0.5045737671776748,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,original weights,auc AgeSex+OMRI,0.7171087606843375,0.6863787877487987,0.7478387336198763,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,original weights,auc AgeSex+BMI,0.7021174221506978,0.6744682798121062,0.7297665644892894,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,original weights,auc AgeSex+WHtR,0.7138019269242725,0.683293954875837,0.7443098989727079,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,original weights,AgeSex+OMRI O_E_ratio,1.0031882353292565,0.961454774883108,1.0467332024279379,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,original weights,diff OMRI-AgeSex+BMI,0.014991338533639653,0.0047630609971917245,0.025219616070087582,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,original weights,diff OMRI-AgeSex+WHtR,0.00330683376006502,-0.0029280895667427066,0.009541757086872747,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,IPW-adjusted weights,prevalence,0.4811614206337064,0.4561553674930184,0.5062622037675885,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,IPW-adjusted weights,auc AgeSex+OMRI,0.7173284825669798,0.687064402439776,0.7475925626941836,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,IPW-adjusted weights,auc AgeSex+BMI,0.7023982646986278,0.6753728863049088,0.7294236430923468,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,IPW-adjusted weights,auc AgeSex+WHtR,0.7140202418189622,0.6841108596631285,0.7439296239747959,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0018134368825249,0.9608542853596507,1.0445185889374629,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.014930217868352025,0.004639296516734441,0.02522113921996961,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Dyslipidemia,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.00330824074801761,-0.0029245401370243743,0.009541021633059595,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,original weights,prevalence,0.48433029614077094,0.458604250551536,0.5101396576178361,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,original weights,auc AgeSex+OMRI,0.7931722511312987,0.7793767644286158,0.8069677378339817,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,original weights,auc AgeSex+BMI,0.7878730889227255,0.7732807641513607,0.8024654136940902,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,original weights,auc AgeSex+WHtR,0.7912873155061577,0.777322871344376,0.8052517596679394,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,original weights,AgeSex+OMRI O_E_ratio,1.0100706882284944,0.9706573282625707,1.051084420332528,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,original weights,diff OMRI-AgeSex+BMI,0.005299162208573294,0.0013919594989787714,0.009206364918167816,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,original weights,diff OMRI-AgeSex+WHtR,0.0018849356251410265,-0.0016243165272947844,0.005394187777576838,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,IPW-adjusted weights,prevalence,0.4874062498624194,0.4624616200417376,0.5124137677607522,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,IPW-adjusted weights,auc AgeSex+OMRI,0.7944250628949239,0.7804532575511192,0.8083968682387286,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,IPW-adjusted weights,auc AgeSex+BMI,0.7892740809581124,0.7745813768688263,0.8039667850473984,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,IPW-adjusted weights,auc AgeSex+WHtR,0.7925825559134109,0.778481879698043,0.8066832321287788,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,IPW-adjusted weights,AgeSex+OMRI O_E_ratio,1.0123441549780041,0.9734084678847679,1.0528372434905198,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,IPW-adjusted weights,diff OMRI-AgeSex+BMI,0.005150981936811516,0.0012720614131115269,0.009029902460511505,25,frozen: fitted on 2021-2023 original weights; never refitted
+2017_2020,Hypertension,IPW-adjusted weights,diff OMRI-AgeSex+WHtR,0.0018425069815130035,-0.0016170302603250738,0.005302044223351081,25,frozen: fitted on 2021-2023 original weights; never refitted
