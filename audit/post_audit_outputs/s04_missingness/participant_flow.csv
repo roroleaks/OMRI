@@ -1,0 +1,33 @@
+cycle,step,description,n
+2021_2023,1,All participants in DEMO file,11933
+2021_2023,2,"Interviewed only (not examined, RIDSTATR = 1)",3073
+2021_2023,3,Examined at MEC (RIDSTATR = 2),8860
+2021_2023,4,Body-measures file records,8860
+2021_2023,5,Examined adults aged >= 18,6337
+2021_2023,6,  excluded: pregnant at exam (RIDEXPRG = 1),41
+2021_2023,7,  excluded: MEC weight missing or zero,0
+2021_2023,8,"Eligible adults (examined, >= 18, not pregnant, MEC weight > 0)",6296
+2021_2023,9,"  excluded: missing >= 1 of weight, height, waist, hip",398
+2021_2023,10,Anthropometric analysis cohort,5898
+2021_2023,11,  with positive fasting weight (fasting subsample),2887
+2021_2023,12,  non-waist / full MetS evaluable,2731
+2021_2023,13,  HOMA-IR evaluable,2746
+2021_2023,14,  dyslipidemia evaluable,2772
+2021_2023,15,  dysglycemia / diabetes evaluable (positive phlebotomy weight),5621
+2021_2023,16,  hypertension evaluable,5835
+2017_2020,1,All participants in DEMO file,15560
+2017_2020,2,"Interviewed only (not examined, RIDSTATR = 1)",1260
+2017_2020,3,Examined at MEC (RIDSTATR = 2),14300
+2017_2020,4,Body-measures file records,14300
+2017_2020,5,Examined adults aged >= 18,8965
+2017_2020,6,  excluded: pregnant at exam (RIDEXPRG = 1),87
+2017_2020,7,  excluded: MEC weight missing or zero,0
+2017_2020,8,"Eligible adults (examined, >= 18, not pregnant, MEC weight > 0)",8878
+2017_2020,9,"  excluded: missing >= 1 of weight, height, waist, hip",540
+2017_2020,10,Anthropometric analysis cohort,8338
+2017_2020,11,  with positive fasting weight (fasting subsample),3745
+2017_2020,12,  non-waist / full MetS evaluable,3413
+2017_2020,13,  HOMA-IR evaluable,3672
+2017_2020,14,  dyslipidemia evaluable,3687
+2017_2020,15,  dysglycemia / diabetes evaluable (positive phlebotomy weight),7999
+2017_2020,16,  hypertension evaluable,7856

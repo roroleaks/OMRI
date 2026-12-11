@@ -1,0 +1,25 @@
+endpoint,definition,cycle,n_B1,n_definition,excluded_vs_B1,added_vs_B1,reclassified_1_to_0,reclassified_0_to_1
+Hypertension,B1 original,2021_2023,5835,5835,0,0,0,0
+Hypertension,B1 original,2017_2020,7856,7856,0,0,0,0
+Hypertension,B1s strict unknown,2021_2023,5835,5832,3,0,0,0
+Hypertension,B1s strict unknown,2017_2020,7856,7853,3,0,0,0
+Hypertension,B3 measurement only,2021_2023,5835,5804,31,0,730,0
+Hypertension,B3 measurement only,2017_2020,7856,7680,176,0,864,0
+Hypertension,B4 untreated only,2021_2023,5835,4069,1766,0,0,0
+Hypertension,B4 untreated only,2017_2020,7856,5470,2386,0,0,0
+Non-waist MetS,B1 original,2021_2023,2731,2731,0,0,0,0
+Non-waist MetS,B1 original,2017_2020,3413,3413,0,0,0,0
+Non-waist MetS,B1s strict unknown,2021_2023,2731,2731,0,0,0,0
+Non-waist MetS,B1s strict unknown,2017_2020,3413,3413,0,0,0,0
+Non-waist MetS,B3 measurement only,2021_2023,2731,2731,0,0,125,0
+Non-waist MetS,B3 measurement only,2017_2020,3413,3413,0,0,108,0
+Non-waist MetS,B4 untreated only,2021_2023,2731,1924,807,0,0,0
+Non-waist MetS,B4 untreated only,2017_2020,3413,2411,1002,0,0,0
+Full MetS,B1 original,2021_2023,2731,2731,0,0,0,0
+Full MetS,B1 original,2017_2020,3413,3413,0,0,0,0
+Full MetS,B1s strict unknown,2021_2023,2731,2731,0,0,0,0
+Full MetS,B1s strict unknown,2017_2020,3413,3413,0,0,0,0
+Full MetS,B3 measurement only,2021_2023,2731,2731,0,0,142,0
+Full MetS,B3 measurement only,2017_2020,3413,3413,0,0,135,0
+Full MetS,B4 untreated only,2021_2023,2731,1924,807,0,0,0
+Full MetS,B4 untreated only,2017_2020,3413,2411,1002,0,0,0

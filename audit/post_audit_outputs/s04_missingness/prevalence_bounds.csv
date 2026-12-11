@@ -1,0 +1,41 @@
+cycle,endpoint,weight,population,n,weighted_prevalence_pct,ci_low,ci_high,design_df
+2021_2023,Non-waist MetS,WT_FAST,included adults (analysis cohort),2731,47.70237977997047,44.07488841971245,51.35427230978236,15
+2021_2023,Non-waist MetS,WT_FAST,all eligible adults with endpoint data (included + excluded),2826,48.09837333013195,44.49693555924458,51.7196805205119,15
+2021_2023,Non-waist MetS,WT_FAST,bound: excluded with missing endpoint all = 0,2889,46.928483102313905,43.16811590858535,50.724054318293895,15
+2021_2023,Non-waist MetS,WT_FAST,bound: excluded with missing endpoint all = 1,2889,49.36076957443277,46.02753165388955,52.699699851313184,15
+2021_2023,Dysglycemia,WT_PHLEB,included adults (analysis cohort),5621,34.53558075510333,31.447982320818056,37.759347467685075,15
+2021_2023,Dysglycemia,WT_PHLEB,all eligible adults with endpoint data (included + excluded),5968,35.123366529576714,31.949019370274318,38.43497350972385,15
+2021_2023,Dysglycemia,WT_PHLEB,bound: excluded with missing endpoint all = 0,5969,35.12176318112123,31.948119497326683,38.432622963739206,15
+2021_2023,Dysglycemia,WT_PHLEB,bound: excluded with missing endpoint all = 1,5969,35.12632808652156,31.951075315552668,38.438886639830486,15
+2021_2023,Diabetes,WT_PHLEB,included adults (analysis cohort),5621,13.625411953392486,12.298816059639847,15.070510645218604,15
+2021_2023,Diabetes,WT_PHLEB,all eligible adults with endpoint data (included + excluded),5968,14.393928544573129,12.887237512677133,16.044328433038288,15
+2021_2023,Diabetes,WT_PHLEB,bound: excluded with missing endpoint all = 0,5969,14.393271475351673,12.886682507460783,16.04355778395499,15
+2021_2023,Diabetes,WT_PHLEB,bound: excluded with missing endpoint all = 1,5969,14.397836380751993,12.890970467331123,16.048393278767904,15
+2021_2023,Dyslipidemia,WT_FAST,included adults (analysis cohort),2772,47.36277847486852,44.31123401764513,50.43415183992417,15
+2021_2023,Dyslipidemia,WT_FAST,all eligible adults with endpoint data (included + excluded),2919,47.706288757025355,44.258765186536834,51.17580713058144,15
+2021_2023,Dyslipidemia,WT_FAST,bound: excluded with missing endpoint all = 0,2930,47.48599584238517,44.005474089341675,50.99111575048651,15
+2021_2023,Dyslipidemia,WT_FAST,bound: excluded with missing endpoint all = 1,2930,47.94776497257713,44.561389240728026,51.35310536238135,15
+2021_2023,Hypertension,WT_MEC,included adults (analysis cohort),5835,47.32275109875779,45.03669591255381,49.62008700667692,15
+2021_2023,Hypertension,WT_MEC,all eligible adults with endpoint data (included + excluded),6153,48.10580159729581,45.90784761276274,50.3111113391035,15
+2021_2023,Hypertension,WT_MEC,bound: excluded with missing endpoint all = 0,6233,47.38183448235825,45.17165773870949,49.60231874692964,15
+2021_2023,Hypertension,WT_MEC,bound: excluded with missing endpoint all = 1,6233,48.88678209969142,46.71797904622277,51.059784345747886,15
+2017_2020,Non-waist MetS,WT_FAST,included adults (analysis cohort),3413,51.24470875129259,48.48808297179576,53.99378375878011,25
+2017_2020,Non-waist MetS,WT_FAST,all eligible adults with endpoint data (included + excluded),3508,51.54180090257315,48.67038814064534,54.40307021211107,25
+2017_2020,Non-waist MetS,WT_FAST,bound: excluded with missing endpoint all = 0,3592,50.75106597502137,47.91238121234351,53.58491614233735,25
+2017_2020,Non-waist MetS,WT_FAST,bound: excluded with missing endpoint all = 1,3592,52.285228370794954,49.44565775336715,55.110103646310584,25
+2017_2020,Dysglycemia,WT_PHLEB,included adults (analysis cohort),7999,35.28428936167938,33.50184197286764,37.10864962626625,25
+2017_2020,Dysglycemia,WT_PHLEB,all eligible adults with endpoint data (included + excluded),8453,35.756259430753175,33.998858253553756,37.55281520591407,25
+2017_2020,Dysglycemia,WT_PHLEB,bound: excluded with missing endpoint all = 0,8539,35.493377524757605,33.747880982355824,37.27835583674107,25
+2017_2020,Dysglycemia,WT_PHLEB,bound: excluded with missing endpoint all = 1,8539,36.228582801206294,34.474664100116904,38.01995800579557,25
+2017_2020,Diabetes,WT_PHLEB,included adults (analysis cohort),7999,14.274385094030476,13.518964696092372,15.064664167324077,25
+2017_2020,Diabetes,WT_PHLEB,all eligible adults with endpoint data (included + excluded),8453,14.785998476546943,13.956820284375334,15.65547523609577,25
+2017_2020,Diabetes,WT_PHLEB,bound: excluded with missing endpoint all = 0,8539,14.677291035571747,13.854336839964871,15.540310659689249,25
+2017_2020,Diabetes,WT_PHLEB,bound: excluded with missing endpoint all = 1,8539,15.412496312020435,14.558803349594488,16.306693957993627,25
+2017_2020,Dyslipidemia,WT_FAST,included adults (analysis cohort),3687,47.953815069514896,45.341743766596856,50.57712198993023,25
+2017_2020,Dyslipidemia,WT_FAST,all eligible adults with endpoint data (included + excluded),3857,47.874902969256645,45.22346340128207,50.53837025077448,25
+2017_2020,Dyslipidemia,WT_FAST,bound: excluded with missing endpoint all = 0,3866,47.80880420719627,45.16082462929589,50.46915635199524,25
+2017_2020,Dyslipidemia,WT_FAST,bound: excluded with missing endpoint all = 1,3866,47.94686978636366,45.29827272500259,50.60705909980774,25
+2017_2020,Hypertension,WT_MEC,included adults (analysis cohort),7856,48.43302961407709,45.7699699223148,51.10501810420489,25
+2017_2020,Hypertension,WT_MEC,all eligible adults with endpoint data (included + excluded),8217,49.20669814550862,46.60559207985332,51.81210622311801,25
+2017_2020,Hypertension,WT_MEC,bound: excluded with missing endpoint all = 0,8396,48.35531024456445,45.84361816566434,50.87533944447258,25
+2017_2020,Hypertension,WT_MEC,bound: excluded with missing endpoint all = 1,8396,50.08553790264979,47.45844382393186,52.71215978456848,25

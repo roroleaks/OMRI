@@ -1,0 +1,3 @@
+cycle,n_eligible,n_included,min_inclusion_probability,max_ipw_factor_normalised,p99_ipw_factor_normalised,kish_effective_n_original,kish_effective_n_ipw,inclusion_model
+2021_2023,6296,5898,0.7653240389087234,1.3066027040938224,1.2136383221419353,3871.924665536313,3908.848318224356,"1 + cr(age, df=4, constraints='center') * female + C(race) (weighted by MEC weight; re-estimated in every replicate)"
+2017_2020,8878,8338,0.7139923629860743,1.400627141047607,1.2907215594621566,3536.5187699381368,3617.619278208621,"1 + cr(age, df=4, constraints='center') * female + C(race) (weighted by MEC weight; re-estimated in every replicate)"

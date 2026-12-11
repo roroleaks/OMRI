@@ -1,0 +1,36 @@
+cycle,population,item,n
+2021_2023,BPQ_L file,BPQ150 answered while BPQ020 != 1,0
+2021_2023,BPQ_L file,BPQ150 asked (BPQ020 == 1),2969
+2021_2023,BPQ_L file,BPQ150 == 1,2442
+2017_2020,P_BPQ file,BPQ040A answered while BPQ020 != 1,0
+2017_2020,P_BPQ file,BPQ050A answered while BPQ040A != 1,0
+2017_2020,P_BPQ file,BPQ040A asked (BPQ020 == 1),3597
+2017_2020,P_BPQ file,"BPQ040A == 2 (told high BP, never told to take a prescription; routed out of BPQ050A)",314
+2017_2020,P_BPQ file,BPQ050A == 1,2786
+2021_2023,anthropometric cohort,BP medication status = no (routed out: never told high BP),3765
+2021_2023,anthropometric cohort,BP medication status = yes,1760
+2021_2023,anthropometric cohort,BP medication status = no (asked),367
+2021_2023,anthropometric cohort,BP medication status = unknown,6
+2021_2023,hypertension sample (valid BP or medication),BP medication status = no (routed out: never told high BP),3709
+2021_2023,hypertension sample (valid BP or medication),BP medication status = yes,1760
+2021_2023,hypertension sample (valid BP or medication),BP medication status = no (asked),360
+2021_2023,hypertension sample (valid BP or medication),BP medication status = unknown,6
+2021_2023,non-waist / full MetS sample,BP medication status = no (routed out: never told high BP),1750
+2021_2023,non-waist / full MetS sample,BP medication status = yes,805
+2021_2023,non-waist / full MetS sample,BP medication status = no (asked),174
+2021_2023,non-waist / full MetS sample,BP medication status = unknown,2
+2017_2020,anthropometric cohort,BP medication status = no (routed out: never told high BP),5262
+2017_2020,anthropometric cohort,BP medication status = yes,2374
+2017_2020,anthropometric cohort,BP medication status = no (asked),420
+2017_2020,anthropometric cohort,BP medication status = no (routed out: never told to take a prescription),269
+2017_2020,anthropometric cohort,BP medication status = unknown,13
+2017_2020,hypertension sample (valid BP or medication),BP medication status = no (routed out: never told high BP),4837
+2017_2020,hypertension sample (valid BP or medication),BP medication status = yes,2374
+2017_2020,hypertension sample (valid BP or medication),BP medication status = no (asked),382
+2017_2020,hypertension sample (valid BP or medication),BP medication status = no (routed out: never told to take a prescription),251
+2017_2020,hypertension sample (valid BP or medication),BP medication status = unknown,12
+2017_2020,non-waist / full MetS sample,BP medication status = no (routed out: never told high BP),2120
+2017_2020,non-waist / full MetS sample,BP medication status = yes,995
+2017_2020,non-waist / full MetS sample,BP medication status = no (asked),184
+2017_2020,non-waist / full MetS sample,BP medication status = no (routed out: never told to take a prescription),107
+2017_2020,non-waist / full MetS sample,BP medication status = unknown,7
